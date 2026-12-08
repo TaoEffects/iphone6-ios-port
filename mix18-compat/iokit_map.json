@@ -1,0 +1,1797 @@
+{
+ "classes_ipad7c_only": {
+  "AGXAcceleratorG9P_A0": [
+   "com.apple.AGXG9P"
+  ],
+  "AppleA7IOPV2": [
+   "com.apple.driver.AppleA7IOP-AKFWrap-v2"
+  ],
+  "AppleAOPVoiceTriggerController": [
+   "com.apple.driver.AppleAOPVoiceTrigger"
+  ],
+  "AppleAVE2Driver": [
+   "com.apple.driver.AppleAVE2"
+  ],
+  "AppleBCM4750": [
+   "com.apple.driver.AppleEmbeddedGPS"
+  ],
+  "AppleBasebandD101": [
+   "com.apple.driver.AppleBasebandD101"
+  ],
+  "AppleBasebandPCI": [
+   "com.apple.driver.AppleBasebandPCI"
+  ],
+  "AppleBiometricServices": [
+   "com.apple.driver.AppleBiometricServices"
+  ],
+  "AppleCS42L83Audio": [
+   "com.apple.driver.AppleCS42L83Audio"
+  ],
+  "AppleCS46L0xDevice": [
+   "com.apple.driver.AppleMikeyBusAudio"
+  ],
+  "AppleCS46L10Audio": [
+   "com.apple.driver.AppleCS46L10Audio"
+  ],
+  "AppleCSI2CDevice": [
+   "com.apple.driver.AppleEmbeddedMikeyBus"
+  ],
+  "AppleCT711": [
+   "com.apple.driver.AppleALSColorSensor"
+  ],
+  "AppleD2365PMU": [
+   "com.apple.driver.AppleD2365PMU"
+  ],
+  "AppleD5500": [
+   "com.apple.driver.AppleD5500"
+  ],
+  "AppleEmbeddedKeyboard": [
+   "com.apple.driver.AppleHIDKeyboardEmbedded"
+  ],
+  "AppleH9CamIn": [
+   "com.apple.driver.AppleH9CameraInterface"
+  ],
+  "AppleHIDTransportDeviceDummy": [
+   "com.apple.driver.AppleHIDTransport"
+  ],
+  "AppleHIDTransportDeviceSPI": [
+   "com.apple.driver.AppleHIDTransportSPI"
+  ],
+  "AppleHPDecimator": [
+   "com.apple.driver.AppleT8010PDMAudio"
+  ],
+  "AppleHSAIDSerial": [
+   "com.apple.driver.AppleOrion"
+  ],
+  "AppleIPAppender": [
+   "com.apple.driver.AppleIPAppender"
+  ],
+  "AppleLMBacklight": [
+   "com.apple.driver.AppleLMBacklight"
+  ],
+  "AppleLockdownMode": [
+   "com.apple.driver.AppleLockdownMode"
+  ],
+  "AppleMAX98357Amp": [
+   "com.apple.driver.AppleMAX98357Amp"
+  ],
+  "AppleMesaSEPDriver": [
+   "com.apple.driver.AppleMesaSEPDriver"
+  ],
+  "ApplePMPv2": [
+   "com.apple.driver.ApplePMP"
+  ],
+  "AppleParadeDP805": [
+   "com.apple.driver.AppleDPDisplay"
+  ],
+  "AppleS5L8960XNCO": [
+   "com.apple.driver.AppleS5L8960XNCO"
+  ],
+  "AppleS8000AESAccelerator": [
+   "com.apple.driver.AppleS8000AES"
+  ],
+  "AppleS8000DWI": [
+   "com.apple.driver.AppleS8000DWI"
+  ],
+  "AppleSPUCT836": [
+   "com.apple.driver.AppleEmbeddedLightSensor"
+  ],
+  "AppleSPUHapticsManagerDriver": [
+   "com.apple.driver.AppleSPU"
+  ],
+  "AppleSPUSphereDriver": [
+   "com.apple.driver.AppleSPUSphere"
+  ],
+  "AppleSecondaryAudio": [
+   "com.apple.driver.AppleEmbeddedAudio"
+  ],
+  "AppleSmartIODMAController": [
+   "com.apple.driver.AppleT8010SmartIO"
+  ],
+  "AppleStockholmSPMI": [
+   "com.apple.driver.AppleStockholmControl"
+  ],
+  "AppleT8010CLPC": [
+   "com.apple.driver.AppleT8010CLPC"
+  ],
+  "AppleT8010IO": [
+   "com.apple.driver.AppleT8010"
+  ],
+  "AppleT8010PCIe": [
+   "com.apple.driver.AppleT8010PCIe"
+  ],
+  "AppleT8010PMGR": [
+   "com.apple.driver.AppleT8010PMGR"
+  ],
+  "AppleT8010SOCTuner": [
+   "com.apple.driver.AppleT8010SOCTuner"
+  ],
+  "AppleTemperatureStatistics": [
+   "com.apple.driver.AppleTemperatureSensor"
+  ],
+  "AppleUSBCDCCompositeDevice": [
+   "com.apple.driver.usb.cdc"
+  ],
+  "AppleUSBDeviceAudioDevice": [
+   "com.apple.driver.AppleUSBAudio"
+  ],
+  "AppleUSBECMData": [
+   "com.apple.driver.usb.cdc.ecm"
+  ],
+  "AppleUSBEthernetHostAQM": [
+   "com.apple.driver.AppleUSBEthernetHost"
+  ],
+  "AppleUSBNCMData": [
+   "com.apple.driver.usb.cdc.ncm"
+  ],
+  "AppleUSBTopCaseHIDDriver": [
+   "com.apple.driver.AppleUSBTopCaseDriver"
+  ],
+  "IISAudioIsolatedStreamECProxy": [
+   "com.apple.driver.IISAudioIsolatedStreamECProxy"
+  ],
+  "IOApplePartitionScheme": [
+   "com.apple.iokit.IOStorageFamily"
+  ],
+  "IOMikeyBusHIDDevice": [
+   "com.apple.iokit.IOMikeyBusFamily"
+  ],
+  "IOSCSIPeripheralDeviceNub": [
+   "com.apple.iokit.IOSCSIArchitectureModelFamily"
+  ],
+  "IOSCSIPeripheralDeviceType00": [
+   "com.apple.driver.SCSIDeviceSpecifics",
+   "com.apple.iokit.IOSCSIBlockCommandsDevice"
+  ],
+  "IOUSBMassStorageUASDriver": [
+   "com.apple.iokit.IOUSBMassStorageDriver"
+  ],
+  "IOUserEthernetResource": [
+   "com.apple.iokit.IOUserEthernet"
+  ],
+  "com_apple_driver_AppleUSBCardReaderSBC": [
+   "com.apple.driver.AppleUSBCardReader"
+  ],
+  "com_apple_driver_AppleUSBMassStorageInterfaceNub": [
+   "com.apple.driver.AppleUSBMassStorageInterfaceNub"
+  ],
+  "com_apple_filesystems_lifs": [
+   "com.apple.filesystems.lifs"
+  ]
+ },
+ "classes_j42d_only": {
+  "AGXAcceleratorG4P_B0": [
+   "com.apple.AGXG4P"
+  ],
+  "AGXFirmwareKextG4P": [
+   "com.apple.AGXFirmwareKextG4P"
+  ],
+  "ASPBlockStorage": [
+   "com.apple.driver.ASPSupportNodes"
+  ],
+  "AppleA7IOPV1": [
+   "com.apple.driver.AppleA7IOP-AKFWrap-v1"
+  ],
+  "AppleAVEDriver": [
+   "com.apple.driver.AppleAVEH7"
+  ],
+  "AppleBCMWLANBusInterfacePCIe": [
+   "com.apple.driver.AppleBCMWLANBusInterfacePCIe"
+  ],
+  "AppleBCMWLANCore": [
+   "com.apple.driver.AppleBCMWLANCore"
+  ],
+  "AppleD2186PMU": [
+   "com.apple.driver.AppleD2186PMU"
+  ],
+  "AppleEmbeddedBluetoothAudio": [
+   "com.apple.driver.AppleBluetoothRemote"
+  ],
+  "AppleExternalPowerMonitor": [
+   "com.apple.driver.AppleExternalPowerMonitor"
+  ],
+  "AppleHSICEthernetController": [
+   "com.apple.driver.AppleHSICEthernet"
+  ],
+  "AppleMCUNMI": [
+   "com.apple.driver.TiSerialFlasherIOCtrl"
+  ],
+  "AppleS5L8940XDWI": [
+   "com.apple.driver.AppleS5L8940XDWI"
+  ],
+  "AppleS5L8960XMemCacheController": [
+   "com.apple.driver.AppleS5L8960X"
+  ],
+  "AppleSTDP2700": [
+   "com.apple.driver.AppleSTDP2700"
+  ],
+  "AppleSmartIOAESAccelerator": [
+   "com.apple.driver.AppleT7000SmartIO"
+  ],
+  "AppleT7000CLPC": [
+   "com.apple.driver.AppleT7000CLPC"
+  ],
+  "AppleT7000IO": [
+   "com.apple.driver.AppleT7000"
+  ],
+  "AppleT7000PCIe": [
+   "com.apple.driver.AppleT7000PCIe"
+  ],
+  "AppleT7000PMGR": [
+   "com.apple.driver.AppleT7000PMGR"
+  ],
+  "AppleT7000SOCTuner": [
+   "com.apple.driver.AppleT7000SOCTuner"
+  ],
+  "AppleVXD393": [
+   "com.apple.driver.AppleVXD393"
+  ]
+ },
+ "uc_ipad7c_only": [
+  "!(theUserClient->isInactive())",
+  "\"/><key>IOProviderClass</key><string IDREF=\"26\"/><key>IOUserClientClass</key><st",
+  "\"ApplePMPUserClient: %s:%u REQUIRE failed: %s\" @%s:%d",
+  "%s::%s registerUserClient returned error 0x%x",
+  "(entitlement = copyClientEntitlement(inOwningTask, kAppleAOPAudioUserClientEntit",
+  "+ UserClient::clientMemoryForType(type: %d)",
+  "+ UserClient::method_Close()",
+  "+ UserClient::method_GetControlValue()",
+  "+ UserClient::method_Open()",
+  "+ UserClient::method_SetControlValue()",
+  "+ UserClient::method_StartHardware()",
+  "+ UserClient::method_StopHardware()",
+  "+ UserClient::method_StopHardware() -> 0x%x",
+  "+-UserClient::didTerminate(%p) {mProvider: %p} -> %s",
+  "+-UserClient::initWithTask(%p, ...) -> %s",
+  ",mesa</string></array><key>IOUserClientClass</key><string>AppleMesaUserClient</s",
+  "- UserClient::clientMemoryForType(type: %d) -> 0x%x",
+  "- UserClient::method_Close() -> 0x%x",
+  "- UserClient::method_GetControlValue() -> 0x%x",
+  "- UserClient::method_Open() -> 0x%x",
+  "- UserClient::method_SetControlValue() -> 0x%x",
+  "- UserClient::method_StartHardware() -> 0x%x",
+  "/Library/Caches/com.apple.xbs/Sources/AppleD5500/AppleD5500UserClient.cpp",
+  "/Library/Caches/com.apple.xbs/Sources/ApplePMP/ApplePMP/ApplePMPv2UserClient.cpp",
+  "/Library/Caches/com.apple.xbs/Sources/AppleSSE/AppleSSE/AppleSSEUserClient.cpp",
+  "/key><string>AppleMesaSEPDriver</string><key>IOUserClientClass</key><string>Appl",
+  "/key><string>IOReportUserClient</string></dict></dict><key>DTSDKBuild</key><stri",
+  "/string></array><key>IOUserClientClass</key><string>AppleSPUAppDriverUserClient<",
+  "/string><key>IOUserClientClass</key><string>AppleNVMeUpdateUC</string><key>IOPCI",
+  "106b,1185</string><key>IOProbeScore</key><integer IDREF=\"52\"/><key>IOUserClientC",
+  "</key><string>AppleAuthCPUserClient</string></dict></dict><key>CFBundleSignature",
+  "</key><string>AppleSPUProfileDriverUserClient</string><key>CFBundleIdentifier</k",
+  "<integer IDREF=\"1\"/><key>IOUserClientClass</key><string>ASIOKitUserClient</strin",
+  "<string>AppleARMIICDevice</string><key>IOUserClientClass</key><string>AppleOrion",
+  "<string>IOHIDEventServiceUserClient</string></dict><key>CFBundleIdentifier</key>",
+  "=\"61\"/><key>IOUserClientClass</key><string>AppleEmbeddedGPSControlUserClient</st",
+  "></array><key>IOUserClientClass</key><string>AppleSPUDispADCUserClient</string><",
+  "><key>IOProviderClass</key><string IDREF=\"53\"/><key>IOUserClientClass</key><stri",
+  "><string IDREF=\"17\"/><key>IOUserClientClass</key><string>AppleKeyStoreTestUserCl",
+  "><string>com.apple.iokit.IOTimeSyncFamily</string><key>IOUserClientClass</key><s",
+  ">IOTimeSyncClockManager</string><key>IOUserClientClass</key><string>IOTimeSyncgP",
+  "AGXDeviceUserClient",
+  "ASIOKitUserClient",
+  "AppleAOPAudioPCMAssetManagerUserClient",
+  "AppleAOPAudioUserClient",
+  "AppleAOPButtonHapticsServiceUserClient",
+  "AppleAOPVoiceTriggerUserClient",
+  "AppleAVE2UserClient",
+  "AppleActuatorDeviceUserClient",
+  "AppleBasebandPCIControlUserClient",
+  "AppleBasebandPCIControlUserClient.cpp",
+  "AppleBasebandPCITraceUserClient",
+  "AppleBasebandPCITraceUserClient.cpp",
+  "AppleBasebandPCIUserClient",
+  "AppleBasebandPCIUserClient.cpp",
+  "AppleBasebandUserClient",
+  "AppleBasebandUserClient: could not get baseband provider",
+  "AppleBiometricServices-UserClient",
+  "AppleBiometricServicesUserClient",
+  "AppleBiometricServicesUserClient::%s -> err:0x%x",
+  "AppleBiometricServicesUserClient::%s -> kIOReturnSuccess",
+  "AppleBiometricServicesUserClient::%s -> success:%d",
+  "AppleBiometricServicesUserClient::%s <- ",
+  "AppleBiometricServicesUserClient::%s <- inObj:%p, inRef:%p, inArg:%p",
+  "AppleBiometricServicesUserClient::%s <- owningTask:%p, securityToken:%p, type:%u",
+  "AppleBiometricServicesUserClient::%s <- provider:%p",
+  "AppleBiometricServicesUserClient::%s <- provider:%p --> super::stop",
+  "AppleBiometricServicesUserClient::%s <- selector:%u, arguments:%p, dispatch:%p, ",
+  "AppleBiometricServicesUserClient::%s: in md = %p out md = %p  out md size %d",
+  "AppleD5500:  AppleD5500UserClient::setResolutionInfo for contextID %d returned k",
+  "AppleD5500: AppleD5500::newUserClient creation failure - max number of decode cl",
+  "AppleD5500: AppleD5500::newUserClient() - index %d, m_hwContextIDCount %d m_numA",
+  "AppleD5500: AppleD5500::newUserClient() attach() failed ",
+  "AppleD5500: AppleD5500::newUserClient() failed ",
+  "AppleD5500: AppleD5500::newUserClient() start() failed ",
+  "AppleD5500: AppleD5500UserClient ERROR: m_PriorityQueue->RemoveClient %p failed",
+  "AppleD5500: AppleD5500UserClient:: CheckIfWeNeedToCancelSkipToNextIDR hwContextI",
+  "AppleD5500: AppleD5500UserClient:: ProcessHWResponse  hwContextID %d  contextID ",
+  "AppleD5500: AppleD5500UserClient:: ProcessHWResponse hwContextID %d contextID %d",
+  "AppleD5500: AppleD5500UserClient::CheckIfWeNeedToCancelSkipToNextIDR - WARNING -",
+  "AppleD5500: AppleD5500UserClient::CheckIfWeNeedToCancelSkipToNextIDR kVASetSkipT",
+  "AppleD5500: AppleD5500UserClient::CreateDecoder failed ",
+  "AppleD5500: AppleD5500UserClient::CreateDecoder input IOSurface map failed ",
+  "AppleD5500: AppleD5500UserClient::CreateDecoder m_PriorityQueue->AddClient faile",
+  "AppleD5500: AppleD5500UserClient::CreateDecoder unsupported codec type ",
+  "AppleD5500: AppleD5500UserClient::DeallocateUserClientKernelMemory() error deall",
+  "AppleD5500: AppleD5500UserClient::DecodeFrame (HEVC case) --  frameNumber %d sub",
+  "AppleD5500: AppleD5500UserClient::DecodeFrame --  frameNumber %d error %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrame --  frameNumber %d m_scalingError ",
+  "AppleD5500: AppleD5500UserClient::DecodeFrame --  frameNumber %d submitError %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrame unsupported drm codec type ",
+  "AppleD5500: AppleD5500UserClient::DecodeFrame: ERROR - pCommandBuffer->sMemInfo ",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- bad byte offset %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- bad dataLength %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- bad decrypt dataLength %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- bad decrypt input size %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- bad enableIOFenceMode %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- bad encryptedSliceCount %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- bad input size %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- bad output param offset %d",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- contextID %d frame #%d, decr",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- contextID %d frame #%d, setH",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- error input buffer is NULL o",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- error null AppleD5500DecodeF",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- error null input buffer base",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig -- null m_pDecryptDataBuffer",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig frame %d -- m_DecryptDataBuffer",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig kVASetDecryptDataOffset error: ",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig kVASetDisableSkipToIDR error: %",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig kVASetHandleCRAFrameAsBLA error",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig kVASetVRATypeAndDimensions erro",
+  "AppleD5500: AppleD5500UserClient::DecodeFrameFig unsupported codec type ",
+  "AppleD5500: AppleD5500UserClient::DecrementPendingFrameCounter - WARNING - expec",
+  "AppleD5500: AppleD5500UserClient::DestroyDecoder -- contextID %d, setDecodeSpeed",
+  "AppleD5500: AppleD5500UserClient::IncrementPendingFrameCounter - WARNING - expec",
+  "AppleD5500: AppleD5500UserClient::MapPixelBuffer NULL DECODER type ",
+  "AppleD5500: AppleD5500UserClient::MapPixelBuffer: bad buffer index %d",
+  "AppleD5500: AppleD5500UserClient::ProcessHWResponse doNotDropFrames error: %d ",
+  "AppleD5500: AppleD5500UserClient::ProcessHWResponse kVASetSkipToNextIDR error: %",
+  "AppleD5500: AppleD5500UserClient::ProcessHWResponse m_pProvider is NULL!",
+  "AppleD5500: AppleD5500UserClient::ProcessHWResponse m_pVXDDecoder is NULL!",
+  "AppleD5500: AppleD5500UserClient::SetCryptSession - Could not create DecryptData",
+  "AppleD5500: AppleD5500UserClient::SetCryptSession - setCryptRef failed",
+  "AppleD5500: AppleD5500UserClient::SetCryptSession -- error null crypt ref",
+  "AppleD5500: AppleD5500UserClient::SetCryptSession kVASetDecryptDataOffset error:",
+  "AppleD5500: AppleD5500UserClient::SetCryptSession kVASetDecryptSessionData error",
+  "AppleD5500: AppleD5500UserClient::StartDecode failed ",
+  "AppleD5500: AppleD5500UserClient::StartDecodeFig -- bad input size %d",
+  "AppleD5500: AppleD5500UserClient::StartDecodeFig -- error null input buffer",
+  "AppleD5500: AppleD5500UserClient::StartDecodeFig failed error: %d ",
+  "AppleD5500: AppleD5500UserClient::StopDecode unsupported codec type ",
+  "AppleD5500: AppleD5500UserClient::UnmapPixelBuffer NULL DECODER type ",
+  "AppleD5500: AppleD5500UserClient::clientClose() terminate() failed",
+  "AppleD5500: AppleD5500UserClient::clientDied() enter %d %d",
+  "AppleD5500: AppleD5500UserClient::clientDied() exit  %d %d",
+  "AppleD5500: AppleD5500UserClient::registerNotificationPort - entered with mach_p",
+  "AppleD5500: AppleD5500UserClient::start - m_pProvider->initializeDevice Failed",
+  "AppleD5500: AppleD5500UserClient::start() - IOLockAlloc failed!",
+  "AppleD5500: AppleD5500UserClient::start() - Invalid provider",
+  "AppleD5500: AppleD5500UserClient::withTask() user client failed",
+  "AppleD5500: AppleD5500UserClient[%p]::SetCallback() AppleD5500KernelCallbackInSt",
+  "AppleD5500: AppleD5500UserClient[%p]::SetCallback() AppleD5500KernelCallbackOutS",
+  "AppleD5500: AppleD5500UserClient[%p]::SetCallback() asyncReference NULL",
+  "AppleD5500: AppleD5500UserClient[%p]::SetCallback() asyncWakePort NULL",
+  "AppleD5500: AppleD5500UserClient[%p]::SetCallback() completionCallback in AppleD",
+  "AppleD5500: AppleD5500UserClient[%p]::SetCallback() completionRefCon in AppleD55",
+  "AppleD5500: AppleVXD393UserClient::DecodeFrameFig kVASetTileDecodeParams error: ",
+  "AppleD5500: blockForUserClient timeout",
+  "AppleD5500UserClient",
+  "AppleEmbeddedGPSControlUserClient",
+  "AppleH9CamInUserClient",
+  "AppleH9CamInUserClient::clientDied",
+  "AppleH9CamInUserClient::free - Freeing UserClient for process: %s (pid %d)",
+  "AppleH9CamInUserClient::init - New UserClient for process: %s (pid %d)",
+  "AppleH9CamInUserClient::init - process %s (pid %d) denied access ",
+  "AppleHDQGasGaugeControlUserClient",
+  "AppleHIDTransportBootloaderUserClient",
+  "AppleHIDTransportDeviceUserClient",
+  "AppleHIDTransportInterfaceUserClient",
+  "AppleHSAIDSerialUserClient",
+  "AppleIPAppenderUserClient",
+  "AppleLIFSUserClient",
+  "AppleMesaUserClientBase",
+  "AppleNVMeSMARTUserClient",
+  "AppleOrionMCUUserClient",
+  "ApplePMPThermalUserClient",
+  "ApplePMPUserClient",
+  "ApplePMPUserClient.cpp",
+  "ApplePMPv2UserClient",
+  "AppleSPUAppDriverUserClient",
+  "AppleSPUBattChannelUserClient",
+  "AppleSPUDispADCUserClient",
+  "AppleSPUFastpathDriverUserClient",
+  "AppleSPUGNSSDriverUserClient",
+  "AppleSPUHIDDeviceUserClient",
+  "AppleSPUHIDDriverUserClient",
+  "AppleSPUHapticsManagerUserClient",
+  "AppleSPUProfileDriverUserClient",
+  "AppleSPUUserClient",
+  "AppleSSEUserClient",
+  "AppleStockholmControlUserClient",
+  "AppleUSBSerialUserClient",
+  "Class</key><string IDREF=\"26\"/><key>IOUserClientClass</key><string>AUCUserClient",
+  "Class</key><string>AppleStockholmControlUserClient</string></dict><key>AppleStoc",
+  "Class</key><string>VADResourceArbiterUserClient</string><key>CFBundleIdentifier<",
+  "DetachUserClient",
+  "DriverUserClient</string><key>CFBundleIdentifier</key><string>com.apple.driver.A",
+  "ERROR: AppleBiometricServicesUserClient::%s: terminate() failed.",
+  "ERROR: IOBiometricUserClient::%s: AssertMacros: %s (value = 0x%lx), %s file: %s,",
+  "ID=\"216\" size=\"64\">0x15ba8</integer><key>IOUserClientClass</key><string>AppleSMC",
+  "IDResourceDeviceUserClient</string></dict><key>IOHIDEventServiceUserClient</key>",
+  "IOAudioCodecsUserClient</string></dict></dict><key>CFBundleSignature</key><strin",
+  "IOBiometricUserClient",
+  "IOBiometricUserClient::%s -> 0x%x",
+  "IOBiometricUserClient::%s <- ",
+  "IOBiometricUserClient::%s <- type:%lu, options:%lu, memory:%p",
+  "IOBiometricUserClient::%s: cleanUpSharedMemoryTransfer",
+  "IOGPUDeviceUserClient",
+  "IOGPUMemoryInfoUserClient",
+  "IOMikeyBusBulkPipeUserClient",
+  "IOMikeyBusDeviceUserClient",
+  "IOMikeyBusFunctionGroupUserClient",
+  "IONameMatch</key><array><string>authcp,2c</string></array><key>IOUserClientClass",
+  "IOProviderClass</key><string>IOAccessoryManagerHSAID</string><key>IOUserClientCl",
+  "IOReturn AppleH9CamIn::ISP_UserClientClose_gated(void *)",
+  "IOReturn IOGPUMemoryInfoUserClient::gather_memory_data(uint32_t, uint32_t *, uin",
+  "IOTimeSyncClockManagerUserClient::initWithTask: missing entitlement com.apple.pr",
+  "IOTimeSyncUserClient::initWithTask: missing entitlement com.apple.private.timesy",
+  "IOUSBMassStorageResourceUserClient",
+  "IOUSBMassStorageUserClient",
+  "IOUserClient::initWithTask(inOwningTask, inSecurityToken, inType, inProperties)",
+  "IOUserEthernetResourceUserClient",
+  "IOUserSerialUserClient",
+  "JEUserClient",
+  "Kv2UserClient",
+  "LDMAUserClient",
+  "LHPMUserClient",
+  "MCUUserClient</string></dict></dict><key>CFBundleSignature</key><string IDREF=\"8",
+  "NRMIICUserClient",
+  "NTraceUserClient",
+  "ONBCoreUserClient",
+  "ONameMatch</key><array><string>smc-acam</string></array><key>IOUserClientClass</",
+  "OSValueObject<IOMikeyBusBulkPipeUserClient::AsyncParams>",
+  "PControlUserClient",
+  "PH9CamInUserClient",
+  "PSharedUserClient2",
+  "QAppleHPMUserClient",
+  "QAppleIDVUserClient",
+  "QAppleMCCUserClient",
+  "RAppleLIFSUserClient",
+  "RBBControlUserClient",
+  "REF=\"43\"/><key>IOResourceMatch</key><string IDREF=\"17\"/><key>IOUserClientClass</",
+  "RSRSDriverUserClient",
+  "ReleaseUserClient",
+  "SApplePearlUserClient",
+  "SIPAppenderUserClient",
+  "SNBTimesyncUserClient",
+  "SSARServiceUserClient",
+  "TAppleOysterUserClient",
+  "TBongoDeviceUserClient",
+  "TFeatureLDCMUserClient",
+  "TPManagerUserClient</string></dict></dict><key>DTSDKBuild</key><string IDREF=\"28",
+  "UAudio2DeviceUserClient",
+  "UDeviceUserClient *, void *, IOExternalMethodArguments *)",
+  "UICEBBControlUserClient",
+  "UserClient *)",
+  "UserClient::clientClose() stopHardware",
+  "UserClient::init() - Freeing UserClient for process %s (pid %d)",
+  "UserClient::init() - New UserClient for process %s (pid %d)",
+  "UserClientClass</key><string>AppleBasebandPCIControlUserClient</string><key>chip",
+  "VAppleH10CamInUserClient",
+  "VSPUGNSSDriverUserClient",
+  "VoiceTriggerUserClient</string></dict></dict><key>CFBundleSignature</key><string",
+  "VppleSRSDriverUserClient",
+  "WAppleUSBSerialUserClient",
+  "WstrisGpioProbeUserClient",
+  "YNBDisplayControlUserClient",
+  "ZAppleTypeCRetimerUserClient",
+  "ZCellularDataPlaneUserClient",
+  "ZIOAccelMemoryInfoUserClient",
+  "ZppleUSBHostDeviceUserClient",
+  "[AppleMultitouchSPIUserClient",
+  "[BasebandPCIControlUserClient",
+  "[EmbeddedGPSControlUserClient",
+  "[VADResourceArbiterUserClient",
+  "\\ApplePhotonDetectorUserClient",
+  "]AppleCentauriManagerUserClient",
+  "^AppleStockholmControlUserClient",
+  "^ExternalAmpControllerUserClient",
+  "^IOAppleConvergedIPCBBUserClient",
+  "^IOPortTransportAIDBusUserClient",
+  "_AppleBiometricServicesUserClient",
+  "_AppleEffaceableStorageUserClient",
+  "`AppleHDQGasGaugeControlUserClient",
+  "aAppleSMCSensorDispatcherUserClient",
+  "aIOAppleConvergedIPCICEBBUserClient",
+  "adc</string></array><key>IOUserClientClass</key><string>AppleSPUBattChannelUserC",
+  "ass</key><string>AppleAuthCPUserClient</string></dict><key>AppleAuthCPDock</key>",
+  "ass</key><string>DIDeviceCreatorUserClient</string></dict></dict><key>CFBundleSi",
+  "bUserClient</string></dict><key>CFBundleIdentifier</key><string>com.apple.iokit.",
+  "cUserClient.cpp",
+  "ccessoryDock9Pin</string><key>IOUserClientClass</key><string>AppleAuthCPUserClie",
+  "ce</string><key>IOProviderMergeProperties</key><dict><key>UsbUserClientEnableRes",
+  "ceUserClient *, void *, IOExternalMethodArguments *)",
+  "ctiveUserClients %d",
+  "curity.AppleImage4</string><key>IOUserClientClass</key><string>AppleImage4UserCl",
+  "driver.AppleAOPVoiceTrigger</string><key>IOUserClientClass</key><string>AppleAOP",
+  "e</key><string>mDNSOffloadUserClient-Embedded</string><key>DTSDKName</key><strin",
+  "eBasebandD101</string><key>IOUserClientClass</key><string>AppleBasebandUserClien",
+  "eBiometricServicesUserClient</string><key>CFBundleIdentifier</key><string>com.ap",
+  "eSEPUserClient *, void *, IOExternalMethodArguments *)",
+  "eUserClient *, void *, IOExternalMethodArguments *)",
+  "empsensor,s5l8945x</string><key>IOUserClientClass</key><string>ApplePMGRTempUser",
+  "er</key><string>com.apple.driver.AppleStockholmControl</string><key>IOUserClient",
+  "erClass</key><string>IOPortTransportAIDBus</string><key>IOUserClientClass</key><",
+  "ey><string IDREF=\"7\"/><key>CFBundleExecutable</key><string>mDNSOffloadUserClient",
+  "ey><string>com.apple.security.AppleImage4</string><key>IOUserClientClass</key><s",
+  "ey>IOProviderClass</key><string>AppleSPUAppDriver</string><key>IOUserClientClass",
+  "ey>IOResourceMatch</key><string IDREF=\"17\"/><key>IOUserClientClass</key><string>",
+  "ey>IOUserClientClass</key><string>AppleAuthCPUserClient</string><key>IOAccessory",
+  "fier</key><string>com.apple.iokit.IOReportFamily</string><key>IOUserClientClass<",
+  "floadUserClient-Embedded</string><key>UIDeviceFamily</key><array><integer IDREF=",
+  "g ID=\"163\">gnss</string></array><key>IOUserClientClass</key><string>AppleSPUGNSS",
+  "g>/System/Library/Extensions/mDNSOffloadUserClient-Embedded.kext</string><key>DT",
+  "g><key>IOUserClientClass</key><string>IOUserEthernetResourceUserClient</string><",
+  "g>AppleAOPButtonHapticsServiceUserClient</string></dict><key>AppleAOPAudioLPMicI",
+  "gPTPPlugin</string><key>IOUserClientClass</key><string>IOTimeSyncDaemonUserClien",
+  "holmControlUserClient</string></dict><key>AppleHammerfestControl</key><dict><key",
+  "ientClass</key><string>AppleAOPAudioUserClient</string><key>IOPlatformPanicActio",
+  "ientClass</key><string>AppleHDQGasGaugeControlUserClient</string><key>HIDService",
+  "ientClass</key><string>AppleHSAIDSerialUserClient</string></dict><key>AppleOrion",
+  "ientClass</key><string>com_apple_driver_FairPlayIOKitUserClient</string><key>IOR",
+  "ifier</key><string>com.apple.driver.AppleDiskImages2</string><key>IOUserClientCl",
+  "ileIntegrityUserClient</string></dict></dict><key>DTSDKBuild</key><string IDREF=",
+  "ing><key>ProductID</key><integer IDREF=\"144\"/></dict><key>IOHIDLibUserClient</ke",
+  "ing>mDNSOffloadUserClient-Embedded</string><key>CFBundleInfoDictionaryVersion</k",
+  "key><string>AppleKeyStoreUserClient</string></dict><key>AppleKeyStoreTest</key><",
+  "key><string>AppleSMCACAMUserClient</string></dict><key>AppleSMCKeysEndpoint</key",
+  "key>IOUserClientClass</key><string>AppleCredentialManagerUserClient</string><key",
+  "kirshipDaleBasebandControlInterfaceUserClient",
+  "leSPULogDriverUserClient</string><key>CFBundleIdentifier</key><string>com.apple.",
+  "mInUserClient *)",
+  "methodConfigureUserClient",
+  "n</string></dict><key>HIDServiceSupport</key><true/><key>IOUserClientClass</key>",
+  "newLoggerUserClientGated",
+  "newUserClientGated",
+  "ng>AppleAPFSUserClient</string></dict><key>com.apple.filesystems.apfs</key><dict",
+  "notifyUserClients",
+  "ntClass</key><string>AppleAOPAudioPCMAssetManagerUserClient</string></dict><key>",
+  "ntClass</key><string>AppleAuthCPUserClient</string></dict><key>AppleAuthCPHSAID<",
+  "ntClass</key><string>AppleSPUHapticsManagerUserClient</string><key>CFBundleIdent",
+  "or,t8006</string></array><key>IOUserClientClass</key><string>AppleT700XTempSenso",
+  "oryManager</string><key>IOUserClientClass</key><string>AppleAuthCPUserClient</st",
+  "pUserClient != nullptr",
+  "pleSEPUserClient *, void *, IOExternalMethodArguments *)",
+  "ppleMobileFileIntegrity</string><key>IOUserClientClass</key><string>AppleMobileF",
+  "rClientClass</key><string>AppleMesaUserClient</string><key>IOCFPlugInTypes</key>",
+  "rUserClient</string><key>IOPlatformActiveAction</key><integer IDREF=\"212\"/><key>",
+  "ring>AppleSSEUserClient</string><key>CFBundleIdentifier</key><string>com.apple.d",
+  "ring>com.apple.iokit.IOHIDFamily</string><key>IOUserClientClass</key><string>IOH",
+  "s.lifs</string><key>IOUserClientClass</key><string>AppleLIFSUserClient</string><",
+  "s</key><string>AppleSPUAppDriver</string><key>IOUserClientClass</key><string>App",
+  "serClient/AppleBasebandPCIControlUserClient.cpp",
+  "serClient/AppleBasebandPCIUserClient.cpp",
+  "serClientClass</key><string>AppleIPAppenderUserClient</string><key>IOResourceMat",
+  "site.AADUserClientState",
+  "site.AGXDeviceUserClient",
+  "site.ASIOKitUserClient",
+  "site.AppleAOPAudioPCMAssetManagerUserClient",
+  "site.AppleAOPAudioUserClient",
+  "site.AppleAOPButtonHapticsServiceUserClient",
+  "site.AppleAOPVoiceTriggerUserClient",
+  "site.AppleAVE2UserClient",
+  "site.AppleActuatorDeviceUserClient",
+  "site.AppleBasebandPCIControlUserClient",
+  "site.AppleBasebandPCITraceUserClient",
+  "site.AppleBasebandPCIUserClient",
+  "site.AppleBasebandUserClient",
+  "site.AppleBiometricServicesUserClient",
+  "site.AppleD5500UserClient",
+  "site.AppleD5500UserClient*",
+  "site.AppleEmbeddedGPSControlUserClient",
+  "site.AppleH9CamInUserClient",
+  "site.AppleHDQGasGaugeControlUserClient",
+  "site.AppleHIDTransportBootloaderUserClient",
+  "site.AppleHIDTransportDeviceUserClient",
+  "site.AppleHIDTransportInterfaceUserClient",
+  "site.AppleHSAIDSerialUserClient",
+  "site.AppleIPAppenderUserClient",
+  "site.AppleLIFSUserClient",
+  "site.AppleMesaUserClientBase",
+  "site.AppleNVMeSMARTUserClient",
+  "site.AppleOrionMCUUserClient",
+  "site.ApplePMPThermalUserClient",
+  "site.ApplePMPUserClient",
+  "site.ApplePMPv2UserClient",
+  "site.AppleSPUAppDriverUserClient",
+  "site.AppleSPUBattChannelUserClient",
+  "site.AppleSPUDispADCUserClient",
+  "site.AppleSPUFastpathDriverUserClient",
+  "site.AppleSPUGNSSDriverUserClient",
+  "site.AppleSPUHIDDeviceUserClient",
+  "site.AppleSPUHIDDriverUserClient",
+  "site.AppleSPUHapticsManagerUserClient",
+  "site.AppleSPUProfileDriverUserClient",
+  "site.AppleSPUUserClient",
+  "site.AppleSSEUserClient",
+  "site.AppleStockholmControlUserClient",
+  "site.AppleUSBSerialUserClient",
+  "site.IOABPUserClientAsyncParamBlock",
+  "site.IOBiometricUserClient",
+  "site.IOGPUDeviceUserClient",
+  "site.IOGPUMemoryInfoUserClient",
+  "site.IOMikeyBusBulkPipeUserClient",
+  "site.IOMikeyBusDeviceUserClient",
+  "site.IOMikeyBusFunctionGroupUserClient",
+  "site.IOUSBMassStorageResourceUserClient",
+  "site.IOUserEthernetResourceUserClient",
+  "site.IOUserSerialUserClient",
+  "site.struct IOGPUDeviceUserClientPrivate",
+  "sor,mesa</string></array><key>IOUserClientClass</key><string>AppleMesaUserClient",
+  "sport/AppleHIDTransportBootloaderUserClient.cpp",
+  "sportInternalAuth</key><true/><key>IOUserClientClass</key><string>AppleAuthCPUse",
+  "static IOReturn AppleAOPAudioPCMAssetManagerUserClient::UpdatePCMAudioAsset(OSOb",
+  "static IOReturn AppleBasebandPCIUserClient::_mapSharedMemory(AppleBasebandPCIUse",
+  "static IOReturn AppleBasebandPCIUserClient::_unmapSharedMemory(AppleBasebandPCIU",
+  "static IOReturn AppleMobileFileIntegrityUserClient::loadCompilationServiceCodeDi",
+  "static IOReturn ApplePMPUserClient::_fastDieControllerDisable(OSObject *, void *",
+  "static IOReturn ApplePMPUserClient::_fastDieControllerEnable(OSObject *, void *,",
+  "static IOReturn ApplePMPUserClient::_fastDieControllerSetLifeTimeServoTempTarget",
+  "static IOReturn ApplePMPUserClient::_getDVFSDomainName(OSObject *, void *, IOExt",
+  "static IOReturn ApplePMPUserClient::_getDVFSStateName(OSObject *, void *, IOExte",
+  "static IOReturn ApplePMPUserClient::_getNumDVFSDomains(OSObject *, void *, IOExt",
+  "static IOReturn ApplePMPUserClient::_getNumDVFSStates(OSObject *, void *, IOExte",
+  "static IOReturn ApplePMPUserClient::_pBattDisable(OSObject *, void *, IOExternal",
+  "static IOReturn ApplePMPUserClient::_pBattEnable(OSObject *, void *, IOExternalM",
+  "static IOReturn ApplePMPUserClient::_ping(OSObject *, void *, IOExternalMethodAr",
+  "static IOReturn ApplePMPUserClient::_pmSendCommand(OSObject *, void *, IOExterna",
+  "static IOReturn ApplePMPUserClient::_pmuTelemetryDisable(OSObject *, void *, IOE",
+  "static IOReturn ApplePMPUserClient::_pmuTelemetryEnable(OSObject *, void *, IOEx",
+  "static IOReturn ApplePMPUserClient::_samplerConfigCustomReg(OSObject *, void *, ",
+  "static IOReturn ApplePMPUserClient::_samplerDisable(OSObject *, void *, IOExtern",
+  "static IOReturn ApplePMPUserClient::_samplerEnable(OSObject *, void *, IOExterna",
+  "static IOReturn ApplePMPUserClient::_setDVFSStates(OSObject *, void *, IOExterna",
+  "static IOReturn ApplePMPUserClient::_setProperty(OSObject *, void *, IOExternalM",
+  "static IOReturn AppleSEPUserClient::DispatchHiloAccumulateTestPattern(AppleSEPUs",
+  "static IOReturn AppleSEPUserClient::DispatchHiloAdvanceGainRestrictionPhase(Appl",
+  "static IOReturn AppleSEPUserClient::DispatchHiloCheckGainTestPattern(AppleSEPUse",
+  "static IOReturn AppleSEPUserClient::DispatchHiloGetDisasterRecoveryLthBackup(App",
+  "static IOReturn AppleSEPUserClient::DispatchHiloGetDisplayParams(AppleSEPUserCli",
+  "static IOReturn AppleSEPUserClient::DispatchHiloGetLthBackup(AppleSEPUserClient ",
+  "static IOReturn AppleSEPUserClient::DispatchHiloGetLthRaw(AppleSEPUserClient *, ",
+  "static IOReturn AppleSEPUserClient::DispatchHiloGetLthTransferAttestation(AppleS",
+  "static IOReturn AppleSEPUserClient::DispatchHiloGetLthTransferMessage(AppleSEPUs",
+  "static IOReturn AppleSEPUserClient::DispatchHiloLoadDisasterRecoveryLthBackup(Ap",
+  "static IOReturn AppleSEPUserClient::DispatchHiloLoadLthBackup(AppleSEPUserClient",
+  "static IOReturn AppleSEPUserClient::DispatchHiloLoadLthRaw(AppleSEPUserClient *,",
+  "static IOReturn AppleSEPUserClient::DispatchHiloLoadLthTransferMessage(AppleSEPU",
+  "static IOReturn AppleSEPUserClient::DispatchHiloSetGainParamSet(AppleSEPUserClie",
+  "static IOReturn AppleSEPUserClient::DispatchHiloTestGainRestriction(AppleSEPUser",
+  "static IOReturn AppleSEPUserClient::DispatchHiloTestLthTransferAttestation(Apple",
+  "static IOReturn AppleSEPUserClient::DispatchHiloUpdateTimer(AppleSEPUserClient *",
+  "static IOReturn IOGPUDeviceUserClient::s_async_signal_mtlLateEvalevent(IOGPUDevi",
+  "static IOReturn IOGPUDeviceUserClient::s_create_io_command_buffer(IOGPUDeviceUse",
+  "static IOReturn IOGPUDeviceUserClient::s_create_io_command_queue(IOGPUDeviceUser",
+  "static IOReturn IOGPUDeviceUserClient::s_create_vniodesc(IOGPUDeviceUserClient *",
+  "static IOReturn IOGPUDeviceUserClient::s_delete_command_queue(IOGPUDeviceUserCli",
+  "static IOReturn IOGPUDeviceUserClient::s_destroy_io_command_buffer(IOGPUDeviceUs",
+  "static IOReturn IOGPUDeviceUserClient::s_destroy_io_command_queue(IOGPUDeviceUse",
+  "static IOReturn IOGPUDeviceUserClient::s_group_add_resources(IOGPUDeviceUserClie",
+  "static IOReturn IOGPUDeviceUserClient::s_group_remove_resources(IOGPUDeviceUserC",
+  "static IOReturn IOGPUDeviceUserClient::s_io_command_buffer_barrier_complete(IOGP",
+  "static IOReturn IOGPUDeviceUserClient::s_io_command_buffer_complete(IOGPUDeviceU",
+  "static IOReturn IOGPUDeviceUserClient::s_new_command_queue(IOGPUDeviceUserClient",
+  "static IOReturn IOGPUDeviceUserClient::s_new_resource(IOGPUDeviceUserClient *, v",
+  "static IOReturn IOGPUDeviceUserClient::s_perform_io(IOGPUDeviceUserClient *, voi",
+  "static IOReturn IOGPUDeviceUserClient::s_query_mtlLateEvalevent(IOGPUDeviceUserC",
+  "static IOReturn IOGPUDeviceUserClient::s_set_io_notification_queue(IOGPUDeviceUs",
+  "static IOReturn IOGPUDeviceUserClient::s_submit_command_buffers(IOGPUDeviceUserC",
+  "static IOReturn IOGPUDeviceUserClient::s_submit_io_commands(IOGPUDeviceUserClien",
+  "static IOReturn IOGPUDeviceUserClient::s_try_cancel_io_command_buffer(IOGPUDevic",
+  "string><key>IOUserClientClass</key><string>CoreAnalyticsUserClient</string></dic",
+  "string>AppleAuthCPUserClient</string></dict><key>AppleAuthCPMGAID </key><dict><k",
+  "string>com.apple.driver.AppleAOPAudio</string><key>IOUserClientClass</key><strin",
+  "tClass</key><string>AppleAPFSUserClient</string></dict><key>AppleAPFSVolumeBSDCl",
+  "theUserClient",
+  "theUserClient->mProvider",
+  "theUserClient->mProvider->getTriggerData(theTriggerData)",
+  "theUserClient->mProvider->startHardware()",
+  "theUserClient->mProvider->stopHardware()",
+  "tring>AppleImage4UserClient</string></dict></dict><key>UIDeviceFamily</key><arra",
+  "tring>IOTimeSyncClockManagerUserClient</string></dict></dict><key>DTSDKBuild</ke",
+  "ugIns/IOHIDLib.plugin</string></dict><key>IOUserClientClass</key><string>IOHIDLi",
+  "ver.AppleStockholmControl</string><key>IOUserClientClass</key><string>AppleStock",
+  "viceSupport/Logger/AIDLoggerUserClient.cpp",
+  "virtual IOReturn AppleBasebandPCIControlUserClient::clientClose()",
+  "virtual IOReturn AppleBasebandPCIUserClient::abortChannel(abpDirection, IOABPCom",
+  "virtual IOReturn AppleBasebandPCIUserClient::clientClose()",
+  "virtual IOReturn AppleBasebandPCIUserClient::deregisterTimeEvent(abpTimeDomain, ",
+  "virtual IOReturn AppleBasebandPCIUserClient::read(IOMemoryDescriptor *, UInt64 *",
+  "virtual IOReturn AppleBasebandPCIUserClient::read(const void *, UInt32 *)",
+  "virtual IOReturn AppleBasebandPCIUserClient::read(mach_vm_address_t, mach_vm_siz",
+  "virtual IOReturn AppleBasebandPCIUserClient::registerRead(UInt32, void *, UInt32",
+  "virtual IOReturn AppleBasebandPCIUserClient::registerTimeEvent(abpTimeDomain, io",
+  "virtual IOReturn AppleBasebandPCIUserClient::sendImage(IOMemoryDescriptor *, UIn",
+  "virtual IOReturn AppleBasebandPCIUserClient::sendImage(const void *, UInt32, UIn",
+  "virtual IOReturn AppleBasebandPCIUserClient::sendImage(mach_vm_address_t, UInt32",
+  "virtual IOReturn AppleBasebandPCIUserClient::startChannel(abpDirection, IOABPCom",
+  "virtual IOReturn AppleBasebandPCIUserClient::timeSync(abpTimeDomain, mach_vm_add",
+  "virtual IOReturn AppleBasebandPCIUserClient::write(IOMemoryDescriptor *)",
+  "virtual IOReturn AppleBasebandPCIUserClient::write(const void *, UInt32)",
+  "virtual IOReturn AppleBasebandPCIUserClient::write(mach_vm_address_t, mach_vm_si",
+  "virtual bool AppleBasebandPCIControlUserClient::didTerminate(IOService *, IOOpti",
+  "virtual bool AppleBasebandPCIControlUserClient::initWithTask(task_t, void *, UIn",
+  "virtual bool AppleBasebandPCIControlUserClient::open(IOService *, IOOptionBits, ",
+  "virtual bool AppleBasebandPCIControlUserClient::start(IOService *)",
+  "virtual bool AppleBasebandPCIControlUserClient::terminate(IOOptionBits)",
+  "virtual bool AppleBasebandPCIControlUserClient::willTerminate(IOService *, IOOpt",
+  "virtual bool AppleBasebandPCIUserClient::didTerminate(IOService *, IOOptionBits,",
+  "virtual bool AppleBasebandPCIUserClient::initWithTask(task_t, void *, UInt32, OS",
+  "virtual bool AppleBasebandPCIUserClient::open(IOService *, IOOptionBits, void *)",
+  "virtual bool AppleBasebandPCIUserClient::start(IOService *)",
+  "virtual bool AppleBasebandPCIUserClient::terminate(IOOptionBits)",
+  "virtual bool AppleBasebandPCIUserClient::willTerminate(IOService *, IOOptionBits",
+  "virtual bool ApplePMPUserClient::start(IOService *)",
+  "virtual bool IOGPUDeviceUserClient::deviceUserClientStart()",
+  "virtual void AppleBasebandPCIControlUserClient::close(IOService *, IOOptionBits)",
+  "virtual void AppleBasebandPCIControlUserClient::free()",
+  "virtual void AppleBasebandPCIControlUserClient::stop(IOService *)",
+  "virtual void AppleBasebandPCIUserClient::close(IOService *, IOOptionBits)",
+  "virtual void AppleBasebandPCIUserClient::free()",
+  "virtual void AppleBasebandPCIUserClient::stop(IOService *)",
+  "y><key>IOProviderClass</key><string>IOAccessoryManager</string><key>IOUserClient"
+ ],
+ "uc_j42d_only": [
+  "\"32\"/><key>IOResourceMatch</key><string IDREF=\"20\"/><key>IOUserClientClass</key>",
+  "\"32\"/><key>IOUserClientClass</key><string>AUCUserClient</string></dict></dict><k",
+  "\"630\"/></dict><key>IOUserClientClass</key><string>IOTimeSyncgPTPManagerUserClien",
+  "%s: ERROR: invalid interfaceRole: %u provided to newUserClient",
+  "%s: ERROR: ivars->_asyncEventUserClient already instantiated. Cannot have more t",
+  "%s::%s ERROR: name <%s> role %u, type %u. Failed in startAsyncEventUserClientFor",
+  "%s::%s ERROR: name <%s> role %u. Failed in startAsyncEventUserClientForTask",
+  "/></dict><key>IOHIDLibUserClient</key><dict><key>IOClass</key><string>IOHIDProvi",
+  "/Library/Caches/com.apple.xbs/Sources/AppleStorageProcessorNodes/ASPUserClient.c",
+  "/Library/Caches/com.apple.xbs/Sources/AppleVXD393/AppleVXD393UserClient.cpp",
+  "/Library/Caches/com.apple.xbs/Sources/IO80211_kexts/IO80211Family/UserClients/IO",
+  "/array><key>IOProviderClass</key><string IDREF=\"43\"/><key>IOUserClientClass</key",
+  "/key><string>com.apple.iokit.IOHIDFamily</string><key>IOUserClientClass</key><st",
+  "2\"/><key>IOUserClientClass</key><string>AppleCredentialManagerUserClient</string",
+  "3\"/><key>IOResourceMatch</key><string IDREF=\"20\"/><key>IOUserClientClass</key><s",
+  "80211AsyncUserClientParameters.cpp",
+  "</key><string>AppleAuthCPUserClient</string></dict><key>AppleAuthCPMGAID </key><",
+  "<string>IOAudioCodecsUserClient</string></dict></dict><key>CFBundleSignature</ke",
+  "><string>AppleAPFSUserClient</string></dict><key>com.apple.filesystems.apfs</key",
+  "><string>mDNSOffloadUserClient-Embedded</string><key>CFBundleInfoDictionaryVersi",
+  ">com.apple.security.AppleImage4</string><key>IOUserClientClass</key><string>Appl",
+  "AGXSharedUserClient",
+  "ASPUserClient",
+  "ASPUserClient::%s - +kASPClearQosBuckets",
+  "ASPUserClient::%s - +kASPCoreDebugTunnel",
+  "ASPUserClient::%s - +kASPLowPriHoldoff",
+  "ASPUserClient::%s - +kASPRecommendContentDeletion",
+  "ASPUserClient::%s - +kASPSetQosParameters",
+  "ASPUserClient::%s - -KASPSetQosParameters",
+  "ASPUserClient::%s - -kASPClearQosBuckets",
+  "ASPUserClient::%s - -kASPCoreDebugTunnel",
+  "ASPUserClient::%s - -kASPLowPriHoldoff",
+  "ASPUserClient::%s - -kASPRecommendContentDeletion",
+  "ASPUserClient::%s - Closing provider",
+  "ASPUserClient::%s - Entry",
+  "ASPUserClient::%s - Entry  -  type = %llu, provider = %p",
+  "ASPUserClient::%s - Entry %llu",
+  "ASPUserClient::%s - Entry fWorkLoop %p",
+  "ASPUserClient::%s - Entry this = %p provider = %p",
+  "ASPUserClient::%s - Exit  -  Client has root privilege",
+  "ASPUserClient::%s - Exit  -  result = %s",
+  "ASPUserClient::%s - Exit  -  result = FALSE",
+  "ASPUserClient::%s - Exit  -  result = TRUE fTask is %p",
+  "ASPUserClient::%s - Exit  -  status = 0x%08X",
+  "ASPUserClient::%s - Unknown selector = %llu",
+  "ASPUserClient::%s - dataBuffer %p bufferSize 0x%llX",
+  "ASPUserClient::%s - kIOMessageServiceIsRequestingClose called",
+  "ASPUserClient::%s - kIOMessageServiceIsTerminated called",
+  "AVE ERROR: FindUserClientInfo Board failed",
+  "AVE ERROR: FindUserClientInfo CompleteFrames failed",
+  "AVE ERROR: FindUserClientInfo CreateContext failed",
+  "AVE ERROR: FindUserClientInfo DEBUGEnableFeatureGated failed",
+  "AVE ERROR: FindUserClientInfo DEBUGEnableVerboseGated failed",
+  "AVE ERROR: FindUserClientInfo DEBUG_PrintEncoderSession failed",
+  "AVE ERROR: FindUserClientInfo EncodeFrame failed",
+  "AVE ERROR: FindUserClientInfo EnqueueGated failed",
+  "AVE ERROR: FindUserClientInfo LoadContext failed",
+  "AVE ERROR: FindUserClientInfo LoadFW failed",
+  "AVE ERROR: FindUserClientInfo ResetMultipass failed",
+  "AVE ERROR: FindUserClientInfo RestoreContext failed",
+  "AVE ERROR: FindUserClientInfo SaveContext failed",
+  "AVE WARNING: FindUserClientInfo StopSession failed. ok if client died.",
+  "AVE: newUserClient (%p) type %d",
+  "AppleAVEUserClient",
+  "AppleBCMWLANUserClient",
+  "AppleExternalPowerMonitorUserClient",
+  "AppleTVIRUserClient",
+  "AppleVXD393:  AppleVXD393UserClient::setResolutionInfo for contextID %d returned",
+  "AppleVXD393: AppleD5500UserClient::start() - IOLockAlloc failed!",
+  "AppleVXD393: AppleVXD393::newUserClient() - index %d, m_hwContextIDCount %d m_nu",
+  "AppleVXD393: AppleVXD393::newUserClient() attach() failed ",
+  "AppleVXD393: AppleVXD393::newUserClient() creation failed, max Userclients limit",
+  "AppleVXD393: AppleVXD393::newUserClient() failed ",
+  "AppleVXD393: AppleVXD393::newUserClient() start() failed ",
+  "AppleVXD393: AppleVXD393UserClient ERROR: m_PriorityQueue->RemoveClient %p faile",
+  "AppleVXD393: AppleVXD393UserClient:: CheckIfWeNeedToCancelSkipToNextIDR hwContex",
+  "AppleVXD393: AppleVXD393UserClient:: ProcessHWResponse  hwContextID %d  contextI",
+  "AppleVXD393: AppleVXD393UserClient:: ProcessHWResponse hwContextID %d contextID ",
+  "AppleVXD393: AppleVXD393UserClient::CheckIfWeNeedToCancelSkipToNextIDR - WARNING",
+  "AppleVXD393: AppleVXD393UserClient::CheckIfWeNeedToCancelSkipToNextIDR kVASetSki",
+  "AppleVXD393: AppleVXD393UserClient::CreateDecoder failed ",
+  "AppleVXD393: AppleVXD393UserClient::CreateDecoder input IOSurface map failed ",
+  "AppleVXD393: AppleVXD393UserClient::CreateDecoder m_PriorityQueue->AddClient fai",
+  "AppleVXD393: AppleVXD393UserClient::CreateDecoder unsupported codec type ",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrame --  frameNumber %d error %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrame --  frameNumber %d m_scalingErro",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrame --  frameNumber %d submitError %",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrame unsupported drm codec type ",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrame: ERROR - pCommandBuffer->sMemInf",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- bad byte offset %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- bad dataLength %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- bad decrypt dataLength %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- bad decrypt input size %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- bad enableIOFenceMode %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- bad encryptedSliceCount %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- bad input size %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- bad output param offset %d",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- contextID %d frame #%d, de",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- contextID %d frame #%d, se",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- error input buffer is NULL",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- error null AppleD5500Decod",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- error null input buffer ba",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig -- null m_pDecryptDataBuffer",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig frame %d -- m_DecryptDataBuff",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig kVASetDecryptDataOffset error",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig kVASetDisableSkipToIDR error:",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig kVASetTileDecodeParams error:",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig kVASetVRATypeAndDimensions er",
+  "AppleVXD393: AppleVXD393UserClient::DecodeFrameFig unsupported codec type ",
+  "AppleVXD393: AppleVXD393UserClient::DecrementPendingFrameCounter - WARNING - exp",
+  "AppleVXD393: AppleVXD393UserClient::DestroyDecoder -- contextID %d, setDecodeSpe",
+  "AppleVXD393: AppleVXD393UserClient::DestroyDecoder error deallocating decrypt bu",
+  "AppleVXD393: AppleVXD393UserClient::DestroyDecoder error deallocating input buff",
+  "AppleVXD393: AppleVXD393UserClient::IncrementPendingFrameCounter - WARNING - exp",
+  "AppleVXD393: AppleVXD393UserClient::MapPixelBuffer NULL DECODER type ",
+  "AppleVXD393: AppleVXD393UserClient::MapPixelBuffer: bad buffer index %d",
+  "AppleVXD393: AppleVXD393UserClient::ProcessHWResponse doNotDropFrames error: %d ",
+  "AppleVXD393: AppleVXD393UserClient::ProcessHWResponse kVASetSkipToNextIDR error:",
+  "AppleVXD393: AppleVXD393UserClient::ProcessHWResponse m_pProvider is NULL!",
+  "AppleVXD393: AppleVXD393UserClient::ProcessHWResponse m_pVXDDecoder is NULL!",
+  "AppleVXD393: AppleVXD393UserClient::SetCryptSession - Could not create DecryptDa",
+  "AppleVXD393: AppleVXD393UserClient::SetCryptSession - setCryptRef failed",
+  "AppleVXD393: AppleVXD393UserClient::SetCryptSession -- error null crypt ref",
+  "AppleVXD393: AppleVXD393UserClient::SetCryptSession kVASetDecryptDataOffset erro",
+  "AppleVXD393: AppleVXD393UserClient::SetCryptSession kVASetDecryptSessionData err",
+  "AppleVXD393: AppleVXD393UserClient::StartDecode failed ",
+  "AppleVXD393: AppleVXD393UserClient::StartDecodeFig -- bad input size %d",
+  "AppleVXD393: AppleVXD393UserClient::StartDecodeFig -- error null input buffer",
+  "AppleVXD393: AppleVXD393UserClient::StartDecodeFig failed error: %d ",
+  "AppleVXD393: AppleVXD393UserClient::StopDecode unsupported codec type ",
+  "AppleVXD393: AppleVXD393UserClient::UnmapPixelBuffer NULL DECODER type ",
+  "AppleVXD393: AppleVXD393UserClient::clientClose() terminate() failed",
+  "AppleVXD393: AppleVXD393UserClient::clientDied() enter %d %d",
+  "AppleVXD393: AppleVXD393UserClient::clientDied() exit  %d %d",
+  "AppleVXD393: AppleVXD393UserClient::registerNotificationPort - entered with mach",
+  "AppleVXD393: AppleVXD393UserClient::start - m_pProvider->initializeDevice Failed",
+  "AppleVXD393: AppleVXD393UserClient::start() - Invalid provider",
+  "AppleVXD393: AppleVXD393UserClient::withTask() user client failed",
+  "AppleVXD393: AppleVXD393UserClient[%p]::SetCallback() AppleVXD393KernelCallbackI",
+  "AppleVXD393: AppleVXD393UserClient[%p]::SetCallback() AppleVXD393KernelCallbackO",
+  "AppleVXD393: AppleVXD393UserClient[%p]::SetCallback() asyncReference NULL",
+  "AppleVXD393: AppleVXD393UserClient[%p]::SetCallback() asyncWakePort NULL",
+  "AppleVXD393: AppleVXD393UserClient[%p]::SetCallback() completionCallback in Appl",
+  "AppleVXD393: AppleVXD393UserClient[%p]::SetCallback() completionRefCon in AppleV",
+  "AppleVXD393: blockForUserClient timeout",
+  "AppleVXD393UserClient",
+  "Class</key><string>AppleImage4UserClient</string></dict></dict><key>UIDeviceFami",
+  "ClientClass</key><string>AppleAuthCPUserClient</string></dict><key>AppleAuthCPDo",
+  "DBusTransportInternalAuth</key><true/><key>IOUserClientClass</key><string>AppleA",
+  "DaemonUserClient</string></dict><key>IOTimeSyncgPTPManager</key><dict><key>IOPro",
+  "EffacingMediaFilterUserClient",
+  "EncryptedMediaFilterUserClient",
+  "IO80211APIUserClient",
+  "IO80211APIUserClient CA: Failed @['%s'], ['%s']/pid['%d'], not Entitled w/['%s']",
+  "IO80211APIUserClient CA: Sent @['%s'], ['%s']/pid['%d'], not Entitled w/['%s']",
+  "IO80211APIUserClient CA: ['%s']/pid['%d'], not Entitled w/['%s']",
+  "IO80211APIUserClient failed in parent",
+  "IO80211APIUserClient init failed in checkEntitlement",
+  "IO80211APIUserClient: Invalid argument ... bailing",
+  "IO80211APIUserClient: Invalid ivars ... bailing",
+  "IO80211APIUserClient::%s(%d) _onWLANQueue(%d)",
+  "IO80211APIUserClient::checkProcessHasEntitlement %s found %s ",
+  "IO80211APIUserClient::commonStart() failed",
+  "IO80211APIUserClient::free",
+  "IO80211AsyncEventUserClient",
+  "IO80211AsyncUserClientParameters",
+  "IOAccelMemoryInfoUserClient",
+  "IOAccelSharedUserClient2",
+  "IOAccessoryBulkDataEndpoint</string><key>IOUserClientClass</key><string>IOAccess",
+  "IOAccessoryManager</string><key>IOUserClientClass</key><string>AppleAuthCPUserCl",
+  "IOGraphicsAccelerator::newUserClient()",
+  "IOImageLoaderUserClient",
+  "IOImageLoaderUserClient - imageDict",
+  "IOReturn IOAccelMemoryInfoUserClient::gather_memory_data(uint32_t, uint32_t *, u",
+  "IOReturn IOAccelSharedUserClient2::new_resource(IOAccelNewResourceArgs *, struct",
+  "Identifier</key><string>com.apple.security.AppleImage4</string><key>IOUserClient",
+  "J2UserClient",
+  "KPMUserClient",
+  "LAUCUserClient",
+  "LCECUserClient",
+  "LMCCUserClient",
+  "MobileFileIntegrityUserClient</string></dict></dict><key>DTSDKBuild</key><string",
+  "NPeppyUserClient",
+  "O9CamInUserClient",
+  "OProviderClass</key><string>IOPortTransportAIDBus</string><key>IOUserClientClass",
+  "P10CamInUserClient",
+  "QRSDriverUserClient",
+  "RUSBSerialUserClient",
+  "SPMPThermalUserClient",
+  "TiSerialFlasherIOCtrlUserClient",
+  "TimeSyncFamily</string><key>IOUserClientClass</key><string>IOTimeSyncClockManage",
+  "Tudio2DeviceUserClient",
+  "UServiceProxyUserClient",
+  "UserClientClass</key><string>AppleAuthCPUserClient</string></dict><key>AppleAuth",
+  "UserClientClass</key><string>IOHIDLibUserClient</string></dict><key>CFBundleIden",
+  "UserClientClass</key><string>com_apple_driver_FairPlayIOKitUserClient</string><k",
+  "WAppleSRSDriverUserClient",
+  "WDPServiceProxyUserClient",
+  "YAVDeviceConcreteUserClient",
+  "YDPDeviceConcreteUserClient",
+  "YSPUProfileDriverUserClient",
+  "ZDPServiceConcreteUserClient",
+  "[%s] %s in calling newUserClient, type[0x%08x], role[%u], ret[0x%08x]",
+  "[HDQGasGaugeControlUserClient",
+  "[ik] %s@%d: wifiFirmwareLoader UserClient, starting",
+  "[ik] %s@%d:AppleBCMWLANUserClient::clientClose",
+  "[ik] %s@%d:AppleBCMWLANUserClient::stop",
+  "[ppleConvergedIPCBBUserClient",
+  "\\AppleParavirtDeviceUserClient",
+  "\\SMCSensorDispatcherUserClient",
+  "\\VideoInterfaceProxyUserClient",
+  "]DCPAVControllerProxyUserClient",
+  "]xternalAmpControllerUserClient",
+  "^IOTimeSyncNetworkPortUserClient",
+  "_VideoInterfaceConcreteUserClient",
+  "apple.plugin.IOgPTPPlugin</string><key>IOUserClientClass</key><string>IOTimeSync",
+  "ath</key><string>/System/Library/Extensions/mDNSOffloadUserClient-Embedded.kext<",
+  "b,1185</string><key>IOProbeScore</key><integer IDREF=\"42\"/><key>IOUserClientClas",
+  "bUserClientEnableDataToggleReset</key><true/></dict><key>CFBundleIdentifier</key",
+  "com.apple.wifi.IO80211APIUserClient.UnentitledProcess",
+  "ct><key>UsbUserClientEnableReset</key><true/></dict><key>idVendor</key><integer ",
+  "driver.mDNSOffloadUserClient-Embedded</key><string IDREF=\"118\"/><key>com.apple.k",
+  "eImage4UserClient</string></dict></dict><key>DTSDKBuild</key><string IDREF=\"23\"/",
+  "entClass</key><string>AppleAuthCPUserClient</string></dict></dict><key>CFBundleS",
+  "entClass</key><string>DIDeviceCreatorUserClient</string></dict></dict><key>CFBun",
+  "er</key><string>com.apple.iokit.IOReportFamily</string><key>IOUserClientClass</k",
+  "ey><string>IOReportUserClient</string></dict></dict><key>CFBundleSignature</key>",
+  "formHaltRestartAction</key><integer IDREF=\"520\"/><key>IOUserClientClass</key><st",
+  "ib.plugin</string></dict><key>HIDServiceSupport</key><true/><key>IOUserClientCla",
+  "ing><key>IOUserClientClass</key><string>ApplePMGRTempUserClient</string><key>IOR",
+  "iver.mDNSOffloadUserClient-Embedded</string><key>UIDeviceFamily</key><array><int",
+  "lAirshipDaleBasebandControlInterfaceUserClient",
+  "loadUserClient-Embedded</key><string IDREF=\"28\"/><key>com.apple.driver.AppleARMP",
+  "m</string></array><key>IOUserClientClass</key><string>AppleSMCACAMUserClient</st",
+  "mActiveUserClients %d",
+  "ng IDREF=\"20\"/><key>IOUserClientClass</key><string>AppleKeyStoreTestUserClient</",
+  "ng>IOAccessoryDock9Pin</string><key>IOUserClientClass</key><string>AppleAuthCPUs",
+  "ng>mDNSOffloadUserClient-Embedded</string><key>DTSDKName</key><string>appletvos1",
+  "oryIDBusSystemStatesUserClient</string><key>IOAccessoryIDBusBulkDataEndpointFunc",
+  "pport/Logger/AIDLoggerUserClient.cpp",
+  "rClientClass</key><string>AppleAPFSUserClient</string></dict><key>AppleAPFSVolum",
+  "rClientClass</key><string>CoreAnalyticsUserClient</string></dict></dict><key>CFB",
+  "rUserClient</string></dict></dict><key>DTSDKBuild</key><string IDREF=\"23\"/><key>",
+  "ring><key>IOUserClientClass</key><string>AppleAuthCPUserClient</string><key>IOAc",
+  "ring>IOHIDResourceDeviceUserClient</string></dict><key>IOHIDEventServiceUserClie",
+  "river.AppleMobileFileIntegrity</string><key>IOUserClientClass</key><string>Apple",
+  "site.AGXSharedUserClient",
+  "site.ASPUserClient",
+  "site.AppleAVEUserClient",
+  "site.AppleBCMWLANUserClient",
+  "site.AppleBCMWLANUserClient_IVars",
+  "site.AppleExternalPowerMonitorUserClient",
+  "site.AppleTVIRUserClient",
+  "site.AppleVXD393UserClient",
+  "site.AppleVXD393UserClient*",
+  "site.EffacingMediaFilterUserClient",
+  "site.EncryptedMediaFilterUserClient",
+  "site.IO80211APIUserClient",
+  "site.IO80211APIUserClient_IVars",
+  "site.IO80211AsyncEventUserClient",
+  "site.IO80211AsyncEventUserClient_IVars",
+  "site.IO80211AsyncUserClientParameters",
+  "site.IO80211AsyncUserClientParameters_IVars",
+  "site.IOAccelMemoryInfoUserClient",
+  "site.IOAccelSharedUserClient2",
+  "site.IOImageLoaderUserClient",
+  "site.TiSerialFlasherIOCtrlUserClient",
+  "site.UserClientInfo",
+  "soryManager</string><key>IOUserClientClass</key><string>VADResourceArbiterUserCl",
+  "ss</key><string>IOHIDEventServiceUserClient</string></dict><key>CFBundleIdentifi",
+  "startAsyncEventUserClientForTask",
+  "static IOReturn IOAccelSharedUserClient2::s_new_resource(IOAccelSharedUserClient",
+  "tring>AppleKeyStoreUserClient</string></dict><key>AppleKeyStoreTest</key><dict><",
+  "uthCPUserClient</string></dict><key>MogulAuthI2CRelayInterface</key><dict><key>I",
+  "virtual IOReturn IO80211APIUserClient::clientClose()",
+  "virtual IOReturn IOAccelCommandQueue2::connectClient(IOUserClient *)",
+  "virtual IOReturn IOAccelContext2::connectClient(IOUserClient *)",
+  "void IOAccelSharedUserClientList::removeSharedUserClient(IOAccelSharedUserClient",
+  "y><key>IOUserClientClass</key><string>AppleT700XTempSensorUserClient</string><ke"
+ ],
+ "uc_16_only_vs_22M84": [
+  "%s: newUserClient(%d) ",
+  "%s::%s: [Error] AppleEmbeddedBluetoothForce::newUserClientGated called on an ina",
+  ", IOUserClient *, conditionID *)",
+  "<string>IOAccessoryManagerOrion</string><key>IOUserClientClass</key><string>Appl",
+  "></dict></array><key>IOProviderClass</key><string IDREF=\"43\"/><key>IOUserClientC",
+  ">AppleImage4UserClient</string></dict></dict><key>DTSDKBuild</key><string IDREF=",
+  "AppleARMSPMIUserClient",
+  "IOAVHDMIPortUserClient",
+  "LHPMUserClient",
+  "NeviceUserClient",
+  "NriverUserClient",
+  "O4CamInUserClient",
+  "O6CamInUserClient",
+  "OARMIICUserClient",
+  "OAccessoryDock9Pin</string><key>IOUserClientClass</key><string>AppleAuthCPUserCl",
+  "OAccessoryIDBusTransportInternalAuth</key><true/><key>IOUserClientClass</key><st",
+  "TAudioCodecsUserClient",
+  "UserClient *, conditionID *)",
+  "VAppleH10CamInUserClient",
+  "VAppleT8006PPMUserClient",
+  "VictimUserClient::addFreqs -- memcpy failed",
+  "VictimUserClient::removeFreqs -- memcpy failed",
+  "WTimeSyncDomainUserClient",
+  "XControllerProxyUserClient",
+  "YIOTimeSyncDomainUserClient",
+  "[%s] %s in calling newUserClient",
+  "[ik] %s@%d:mDNSUserClient started",
+  "[ik] %s@%d:mDNSUserClient: Bonjour Offload not supported!",
+  "[ik] %s@%d:mDNSUserClient: FATAL, attach fail",
+  "[ik] %s@%d:mDNSUserClient: FATAL, attach failed",
+  "[ik] %s@%d:mDNSUserClient: FATAL, client is NULL/invalid",
+  "[ik] %s@%d:mDNSUserClient: FATAL, ifnet is NULL",
+  "\\TimeSyncNetworkPortUserClient",
+  "^IDTransportBootloaderUserClient",
+  "driver.mDNSOffloadUserClient-Embedded</key><string IDREF=\"117\"/><key>com.apple.k",
+  "eAuthCPUserClient</string><key>IOAccessoryPowerMode</key><integer IDREF=\"124\"/><",
+  "ing IDREF=\"32\"/><key>IOUserClientClass</key><string>AUCUserClient</string></dict",
+  "ing>AppleAuthCPRelayInterface</string><key>IOUserClientClass</key><string>AppleA",
+  "key>IOUserClientClass</key><string>AppleAPFSUserClient</string></dict><key>Apple",
+  "key>IOUserClientClass</key><string>AppleAuthCPUserClient</string></dict><key>App",
+  "key>IOUserClientClass</key><string>ApplePMGRTempUserClient</string><key>IOResour",
+  "lass</key><string>AppleAPFSUserClient</string></dict><key>com.apple.filesystems.",
+  "le Reset</key><dict><key>IOProviderMergeProperties</key><dict><key>UsbUserClient",
+  "lientClass</key><string>AppleImage4UserClient</string></dict></dict><key>UIDevic",
+  "mDNSOffloadUserClientCallback",
+  "newUserClientGated",
+  "oryDock9Pin</string><key>IOUserClientClass</key><string>AppleAuthCPUserClient</s",
+  "rClientClass</key><string>IOTimeSyncgPTPManagerUserClient</string></dict><key>TS",
+  "ring>AppleAuthCPUserClient</string></dict><key>AppleAuthCPI2C</key><dict><key>IO",
+  "rray><key>IOUserClientClass</key><string>AppleAuthCPUserClient</string></dict><k",
+  "serClientClass</key><string>com_apple_driver_FairPlayIOKitUserClient</string><ke",
+  "site.AppleARMSPMIUserClient",
+  "site.IOAVHDMIPortUserClient",
+  "static IOReturn AppleMobileFileIntegrityUserClient::loadCompilationServiceCodeDi",
+  "static IOReturn AppleSEPUserClient::DispatchUserClientTestDataGet(AppleSEPUserCl",
+  "static IOReturn AppleSEPUserClient::DispatchUserClientTestDataSet(AppleSEPUserCl",
+  "static void IOSurfaceAcceleratorClient::asynchronousUserClientCompletionCallback",
+  "string>IOTimeSyncClockManagerUserClient</string></dict></dict><key>DTSDKBuild</k",
+  "tClass</key><string>DIDeviceCreatorUserClient</string></dict></dict><key>CFBundl",
+  "tring>com.apple.security.AppleImage4</string><key>IOUserClientClass</key><string",
+  "uthCPUserClient</string></dict><key>AppleAuthCPAIDInternal</key><dict><key>IOCla",
+  "y><dict><key>UsbUserClientEnableReset</key><true/></dict><key>idVendor</key><int",
+  "y><string>com.apple.iokit.IOTimeSyncFamily</string><key>IOUserClientClass</key><",
+  "y>IOUserClientClass</key><string>AppleT700XTempSensorUserClient</string><key>IOP",
+  "yManager</string><key>IOUserClientClass</key><string>VADResourceArbiterUserClien"
+ ],
+ "clsJ": {
+  "CoreAnalyticsHub": [
+   "com.apple.iokit.CoreAnalyticsFamily"
+  ],
+  "IOReportHub": [
+   "com.apple.iokit.IOReportFamily"
+  ],
+  "AppleARMSlowAdaptiveClockingManager": [
+   "com.apple.driver.AppleARMPlatform"
+  ],
+  "AppleBringUpPMGR": [
+   "com.apple.driver.ApplePMGR"
+  ],
+  "AppleImage4": [
+   "com.apple.security.AppleImage4"
+  ],
+  "IOHIDResource": [
+   "com.apple.iokit.IOHIDFamily"
+  ],
+  "AppleT700XTempSensor": [
+   "com.apple.driver.AppleEmbeddedTempSensor"
+  ],
+  "IOSerialBSDClient": [
+   "com.apple.iokit.IOSerialFamily"
+  ],
+  "IOSkywalkLegacyEthernet": [
+   "com.apple.iokit.IOSkywalkFamily"
+  ],
+  "AppleOnboardSerialBSDClient": [
+   "com.apple.driver.AppleOnboardSerial"
+  ],
+  "IOAccessoryUSBPowerSourceDetect": [
+   "com.apple.iokit.IOAccessoryManager"
+  ],
+  "AppleARMPassthroughPowerSource": [
+   "com.apple.driver.AppleARMPMU"
+  ],
+  "AppleD2186PMU": [
+   "com.apple.driver.AppleD2186PMU"
+  ],
+  "com_apple_AppleFSCompression_AppleFSCompressionTypeZlib": [
+   "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib"
+  ],
+  "IOHDIXController": [
+   "com.apple.driver.DiskImages"
+  ],
+  "IOHDIXHDDriveInKernel": [
+   "com.apple.driver.DiskImages.KernelBacked"
+  ],
+  "IOHIDEventDummyService": [
+   "com.apple.driver.AppleGameControllerPersonality"
+  ],
+  "KDIUDIFDiskImage": [
+   "com.apple.driver.DiskImages.UDIFDiskImage"
+  ],
+  "IODARTMapper": [
+   "com.apple.driver.IODARTFamily"
+  ],
+  "AppleS5L8960XDART": [
+   "com.apple.driver.AppleS5L8960XDART"
+  ],
+  "IOTimeSyncRootService": [
+   "com.apple.iokit.IOTimeSyncFamily"
+  ],
+  "IOPCI2PCIBridge": [
+   "com.apple.iokit.IOPCIFamily"
+  ],
+  "AppleOLYHAL": [
+   "com.apple.driver.AppleOLYHAL"
+  ],
+  "AppleBCMWLANCore": [
+   "com.apple.driver.AppleBCMWLANCore"
+  ],
+  "AppleSamsungSPIController": [
+   "com.apple.driver.AppleSamsungSPI"
+  ],
+  "com_apple_driver_FairPlayIOKit": [
+   "com.apple.driver.FairPlayIOKit"
+  ],
+  "AppleFairplayTextCrypter": [
+   "com.apple.IOTextEncryptionFamily"
+  ],
+  "AppleDeviceManagementHIDEventService": [
+   "com.apple.driver.AppleTopCaseDriverV2"
+  ],
+  "IOAVAudioDriver": [
+   "com.apple.iokit.IOAVFamily"
+  ],
+  "AppleDiagnosticDataAccessReadOnly": [
+   "com.apple.driver.AppleDiagnosticDataAccessReadOnly"
+  ],
+  "AGXFirmwareKextG4P": [
+   "com.apple.AGXFirmwareKextG4P"
+  ],
+  "AppleARM64ErrorHandler": [
+   "com.apple.driver.AppleCycloneErrorHandler"
+  ],
+  "KDIRAMBackingStore": [
+   "com.apple.driver.DiskImages.RAMBackingStore"
+  ],
+  "AppleA7IOPV1": [
+   "com.apple.driver.AppleA7IOP-AKFWrap-v1"
+  ],
+  "AppleBCMWLANBusInterfacePCIe": [
+   "com.apple.driver.AppleBCMWLANBusInterfacePCIe"
+  ],
+  "AppleSEPLoggerService": [
+   "com.apple.driver.AppleSEPManager"
+  ],
+  "AppleKeyStore": [
+   "com.apple.driver.AppleSEPKeyStore"
+  ],
+  "AppleT8006GPIOIC": [
+   "com.apple.driver.AppleGPIOICController"
+  ],
+  "AppleS5L8940XI2CController": [
+   "com.apple.driver.AppleS5L8940XI2C"
+  ],
+  "AppleDiskImagesController": [
+   "com.apple.driver.AppleDiskImages2"
+  ],
+  "IODPCECController": [
+   "com.apple.iokit.IODisplayPortFamily"
+  ],
+  "AppleBSDKextStarter": [
+   "com.apple.driver.AppleBSDKextStarterTMPFS"
+  ],
+  "AppleARMWatchdogTimer": [
+   "com.apple.driver.AppleARMWatchdogTimer"
+  ],
+  "AppleAVEDriver": [
+   "com.apple.driver.AppleAVEH7"
+  ],
+  "com_apple_filesystems_hfs": [
+   "com.apple.filesystems.hfs.kext"
+  ],
+  "IOAudioCodecs": [
+   "com.apple.driver.IOAudioCodecs"
+  ],
+  "AppleEmbeddedUSBArbitrator": [
+   "com.apple.driver.AppleEmbeddedUSB"
+  ],
+  "AppleNubSynopsysOTGDevice": [
+   "com.apple.driver.AppleSynopsysOTGDevice"
+  ],
+  "AppleSamsungSerial": [
+   "com.apple.driver.AppleSamsungSerial"
+  ],
+  "IOHIDEventRepairDriver": [
+   "com.apple.iokit.IOHIDEventDriverSafeBoot"
+  ],
+  "AppleHIDKeyboardDeviceManagement": [
+   "com.apple.driver.AppleHIDKeyboard"
+  ],
+  "AppleS5L8960XMemCacheController": [
+   "com.apple.driver.AppleS5L8960X"
+  ],
+  "RTBuddyService": [
+   "com.apple.driver.RTBuddy"
+  ],
+  "AppleUSBHostResourcesClient": [
+   "com.apple.iokit.IOUSBHostFamily"
+  ],
+  "AppleUSBHostCompositeDevice": [
+   "com.apple.driver.usb.AppleUSBHostCompositeDevice"
+  ],
+  "AppleT7000USBOHCI": [
+   "com.apple.driver.usb.AppleUSBHostT7000"
+  ],
+  "AppleT7000PCIe": [
+   "com.apple.driver.AppleT7000PCIe"
+  ],
+  "AppleM2ScalerCSCDriver": [
+   "com.apple.driver.AppleM2ScalerCSCDriver"
+  ],
+  "AppleS8001LPDPTXPHY": [
+   "com.apple.driver.AppleANXDPTX"
+  ],
+  "AppleTriStarBuiltIn": [
+   "com.apple.driver.AppleTriStar"
+  ],
+  "AppleT7000SOCTuner": [
+   "com.apple.driver.AppleT7000SOCTuner"
+  ],
+  "AGXAcceleratorG4P_B0": [
+   "com.apple.AGXG4P"
+  ],
+  "IOUSBHostHIDDevice": [
+   "com.apple.driver.usb.IOUSBHostHIDDevice",
+   "com.apple.driver.usb.IOUSBHostHIDDeviceSafeBoot"
+  ],
+  "AppleM68Buttons": [
+   "com.apple.driver.AppleM68Buttons"
+  ],
+  "AppleEffaceableBlockDevice": [
+   "com.apple.driver.AppleEffaceableBlockDevice"
+  ],
+  "AppleMCUNMI": [
+   "com.apple.driver.TiSerialFlasherIOCtrl"
+  ],
+  "AppleCredentialManager": [
+   "com.apple.driver.AppleSEPCredentialManager"
+  ],
+  "IOHIDEventDriver": [
+   "com.apple.iokit.IOHIDEventDriver"
+  ],
+  "AppleAPFSContainerScheme": [
+   "com.apple.filesystems.apfs"
+  ],
+  "AppleUSBHostiOSDevice": [
+   "com.apple.driver.usb.AppleUSBHostiOSDevice"
+  ],
+  "AppleMobileApNonce": [
+   "com.apple.driver.AppleMobileApNonce"
+  ],
+  "AppleEmbeddedBluetoothAudio": [
+   "com.apple.driver.AppleBluetoothRemote"
+  ],
+  "KDIFileBackingStore": [
+   "com.apple.driver.DiskImages.FileBackingStore"
+  ],
+  "AppleAE2I2SSwitch3": [
+   "com.apple.driver.AppleAE2Audio"
+  ],
+  "AppleHIDKeyboardEventDriverV2": [
+   "com.apple.driver.AppleTopCaseHIDEventDriver"
+  ],
+  "AppleSTDP2700": [
+   "com.apple.driver.AppleSTDP2700"
+  ],
+  "AppleAuthCPAID": [
+   "com.apple.driver.AppleAuthCP"
+  ],
+  "AppleVXD393": [
+   "com.apple.driver.AppleVXD393"
+  ],
+  "AppleS5L8920XFPWM": [
+   "com.apple.driver.AppleS5L8920XPWM"
+  ],
+  "AppleInterruptController": [
+   "com.apple.driver.AppleInterruptController"
+  ],
+  "KDIReadWriteDiskImage": [
+   "com.apple.driver.DiskImages.ReadWriteDiskImage"
+  ],
+  "AppleSmartIOAESAccelerator": [
+   "com.apple.driver.AppleT7000SmartIO"
+  ],
+  "ASPBlockStorage": [
+   "com.apple.driver.ASPSupportNodes"
+  ],
+  "AppleS5L8940XDWI": [
+   "com.apple.driver.AppleS5L8940XDWI"
+  ],
+  "AppleUSBHostPacketFilter": [
+   "com.apple.driver.usb.AppleUSBHostPacketFilter"
+  ],
+  "AppleT7000IO": [
+   "com.apple.driver.AppleT7000"
+  ],
+  "AppleT7000PMGR": [
+   "com.apple.driver.AppleT7000PMGR"
+  ],
+  "AppleJPEGDriver": [
+   "com.apple.driver.AppleJPEGDriver"
+  ],
+  "AppleSynopsysMIPIDSIController": [
+   "com.apple.driver.AppleSynopsysMIPIDSI"
+  ],
+  "AppleT7000CLPC": [
+   "com.apple.driver.AppleT7000CLPC"
+  ],
+  "IOTimeSyncDaemonService": [
+   "com.apple.plugin.IOgPTPPlugin"
+  ],
+  "AppleHSICEthernetController": [
+   "com.apple.driver.AppleHSICEthernet"
+  ],
+  "AppleS5L8960XUSBPhy": [
+   "com.apple.driver.AppleS5L8960XUSB"
+  ],
+  "AppleExternalPowerMonitor": [
+   "com.apple.driver.AppleExternalPowerMonitor"
+  ]
+ },
+ "clsI": {
+  "IOSkywalkLegacyEthernet": [
+   "com.apple.iokit.IOSkywalkFamily"
+  ],
+  "IOApplePartitionScheme": [
+   "com.apple.iokit.IOStorageFamily"
+  ],
+  "IOReportHub": [
+   "com.apple.iokit.IOReportFamily"
+  ],
+  "AppleARMSlowAdaptiveClockingManager": [
+   "com.apple.driver.AppleARMPlatform"
+  ],
+  "IOTimeSyncRootService": [
+   "com.apple.iokit.IOTimeSyncFamily"
+  ],
+  "CoreAnalyticsHub": [
+   "com.apple.iokit.CoreAnalyticsFamily"
+  ],
+  "AppleBringUpPMGR": [
+   "com.apple.driver.ApplePMGR"
+  ],
+  "AppleImage4": [
+   "com.apple.security.AppleImage4"
+  ],
+  "IODARTMapper": [
+   "com.apple.driver.IODARTFamily"
+  ],
+  "AppleM2ScalerCSCDriver": [
+   "com.apple.driver.AppleM2ScalerCSCDriver"
+  ],
+  "IOAVAudioDriver": [
+   "com.apple.iokit.IOAVFamily"
+  ],
+  "AppleSamsungSPIController": [
+   "com.apple.driver.AppleSamsungSPI"
+  ],
+  "IOHIDResource": [
+   "com.apple.iokit.IOHIDFamily"
+  ],
+  "RTBuddyService": [
+   "com.apple.driver.RTBuddy"
+  ],
+  "AppleSPUHapticsManagerDriver": [
+   "com.apple.driver.AppleSPU"
+  ],
+  "AppleSPUCT836": [
+   "com.apple.driver.AppleEmbeddedLightSensor"
+  ],
+  "AppleS5L8920XFPWM": [
+   "com.apple.driver.AppleS5L8920XPWM"
+  ],
+  "IISAudioIsolatedStreamECProxy": [
+   "com.apple.driver.IISAudioIsolatedStreamECProxy"
+  ],
+  "AppleSecondaryAudio": [
+   "com.apple.driver.AppleEmbeddedAudio"
+  ],
+  "AppleAOPVoiceTriggerController": [
+   "com.apple.driver.AppleAOPVoiceTrigger"
+  ],
+  "IOSerialBSDClient": [
+   "com.apple.iokit.IOSerialFamily"
+  ],
+  "AppleOnboardSerialBSDClient": [
+   "com.apple.driver.AppleOnboardSerial"
+  ],
+  "IOAccessoryUSBPowerSourceDetect": [
+   "com.apple.iokit.IOAccessoryManager"
+  ],
+  "AppleARMPassthroughPowerSource": [
+   "com.apple.driver.AppleARMPMU"
+  ],
+  "AppleT700XTempSensor": [
+   "com.apple.driver.AppleEmbeddedTempSensor"
+  ],
+  "AppleHIDTransportDeviceDummy": [
+   "com.apple.driver.AppleHIDTransport"
+  ],
+  "AppleHIDTransportDeviceSPI": [
+   "com.apple.driver.AppleHIDTransportSPI"
+  ],
+  "com_apple_filesystems_lifs": [
+   "com.apple.filesystems.lifs"
+  ],
+  "AGXAcceleratorG9P_A0": [
+   "com.apple.AGXG9P"
+  ],
+  "AppleIPAppender": [
+   "com.apple.driver.AppleIPAppender"
+  ],
+  "AppleUSBHostResourcesClient": [
+   "com.apple.iokit.IOUSBHostFamily"
+  ],
+  "AppleUSBHostPacketFilter": [
+   "com.apple.driver.usb.AppleUSBHostPacketFilter"
+  ],
+  "AppleS5L8960XDART": [
+   "com.apple.driver.AppleS5L8960XDART"
+  ],
+  "IOHDIXController": [
+   "com.apple.driver.DiskImages"
+  ],
+  "IOHDIXHDDriveInKernel": [
+   "com.apple.driver.DiskImages.KernelBacked"
+  ],
+  "KDIRAMBackingStore": [
+   "com.apple.driver.DiskImages.RAMBackingStore"
+  ],
+  "AppleJPEGDriver": [
+   "com.apple.driver.AppleJPEGDriver"
+  ],
+  "IOMikeyBusHIDDevice": [
+   "com.apple.iokit.IOMikeyBusFamily"
+  ],
+  "AppleTriStarBuiltIn": [
+   "com.apple.driver.AppleTriStar"
+  ],
+  "AppleCSI2CDevice": [
+   "com.apple.driver.AppleEmbeddedMikeyBus"
+  ],
+  "AppleCS46L0xDevice": [
+   "com.apple.driver.AppleMikeyBusAudio"
+  ],
+  "AppleCS42L83Audio": [
+   "com.apple.driver.AppleCS42L83Audio"
+  ],
+  "IODPCECController": [
+   "com.apple.iokit.IODisplayPortFamily"
+  ],
+  "AppleParadeDP805": [
+   "com.apple.driver.AppleDPDisplay"
+  ],
+  "AppleEmbeddedKeyboard": [
+   "com.apple.driver.AppleHIDKeyboardEmbedded"
+  ],
+  "AppleT8006GPIOIC": [
+   "com.apple.driver.AppleGPIOICController"
+  ],
+  "AppleS5L8940XI2CController": [
+   "com.apple.driver.AppleS5L8940XI2C"
+  ],
+  "AppleEmbeddedUSBArbitrator": [
+   "com.apple.driver.AppleEmbeddedUSB"
+  ],
+  "AppleUSBHostCompositeDevice": [
+   "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+   "com.apple.driver.usb.ethernet.asix"
+  ],
+  "AppleUSBCDCCompositeDevice": [
+   "com.apple.driver.usb.cdc"
+  ],
+  "AppleUSBNCMData": [
+   "com.apple.driver.usb.cdc.ncm"
+  ],
+  "IOTimeSyncDaemonService": [
+   "com.apple.plugin.IOgPTPPlugin"
+  ],
+  "com_apple_driver_FairPlayIOKit": [
+   "com.apple.driver.FairPlayIOKit"
+  ],
+  "AppleD5500": [
+   "com.apple.driver.AppleD5500"
+  ],
+  "AppleHSAIDSerial": [
+   "com.apple.driver.AppleOrion"
+  ],
+  "AppleSEPLoggerService": [
+   "com.apple.driver.AppleSEPManager"
+  ],
+  "AppleS8000DWI": [
+   "com.apple.driver.AppleS8000DWI"
+  ],
+  "IOSCSIPeripheralDeviceNub": [
+   "com.apple.iokit.IOSCSIArchitectureModelFamily"
+  ],
+  "IOSCSIPeripheralDeviceType00": [
+   "com.apple.driver.SCSIDeviceSpecifics",
+   "com.apple.iokit.IOSCSIBlockCommandsDevice"
+  ],
+  "IOUserEthernetResource": [
+   "com.apple.iokit.IOUserEthernet"
+  ],
+  "AppleUSBDeviceAudioDevice": [
+   "com.apple.driver.AppleUSBAudio"
+  ],
+  "KDIUDIFDiskImage": [
+   "com.apple.driver.DiskImages.UDIFDiskImage"
+  ],
+  "AppleLMBacklight": [
+   "com.apple.driver.AppleLMBacklight"
+  ],
+  "AppleMAX98357Amp": [
+   "com.apple.driver.AppleMAX98357Amp"
+  ],
+  "IOPCI2PCIBridge": [
+   "com.apple.iokit.IOPCIFamily"
+  ],
+  "IOUSBMassStorageUASDriver": [
+   "com.apple.iokit.IOUSBMassStorageDriver"
+  ],
+  "com_apple_driver_AppleUSBCardReaderSBC": [
+   "com.apple.driver.AppleUSBCardReader"
+  ],
+  "IOUSBHostHIDDevice": [
+   "com.apple.driver.usb.IOUSBHostHIDDevice",
+   "com.apple.driver.usb.IOUSBHostHIDDeviceSafeBoot"
+  ],
+  "AppleSynopsysMIPIDSIController": [
+   "com.apple.driver.AppleSynopsysMIPIDSI"
+  ],
+  "AppleBCM4750": [
+   "com.apple.driver.AppleEmbeddedGPS"
+  ],
+  "AppleARM64ErrorHandler": [
+   "com.apple.driver.AppleHurricaneErrorHandler"
+  ],
+  "AppleNubSynopsysOTGDevice": [
+   "com.apple.driver.AppleSynopsysOTGDevice"
+  ],
+  "AppleUSBTopCaseHIDDriver": [
+   "com.apple.driver.AppleUSBTopCaseDriver"
+  ],
+  "com_apple_driver_AppleUSBMassStorageInterfaceNub": [
+   "com.apple.driver.AppleUSBMassStorageInterfaceNub"
+  ],
+  "AppleCT711": [
+   "com.apple.driver.AppleALSColorSensor"
+  ],
+  "AppleFairplayTextCrypter": [
+   "com.apple.IOTextEncryptionFamily"
+  ],
+  "AppleUSBHostiOSDevice": [
+   "com.apple.driver.usb.AppleUSBHostiOSDevice"
+  ],
+  "AppleMobileApNonce": [
+   "com.apple.driver.AppleMobileApNonce"
+  ],
+  "AppleKeyStore": [
+   "com.apple.driver.AppleSEPKeyStore"
+  ],
+  "KDIFileBackingStore": [
+   "com.apple.driver.DiskImages.FileBackingStore"
+  ],
+  "ApplePMPv2": [
+   "com.apple.driver.ApplePMP"
+  ],
+  "AppleS5L8960XNCO": [
+   "com.apple.driver.AppleS5L8960XNCO"
+  ],
+  "AppleHIDKeyboardDeviceManagement": [
+   "com.apple.driver.AppleHIDKeyboard"
+  ],
+  "AppleHIDKeyboardEventDriverV2": [
+   "com.apple.driver.AppleTopCaseHIDEventDriver"
+  ],
+  "AppleStockholmSPMI": [
+   "com.apple.driver.AppleStockholmControl"
+  ],
+  "AppleSamsungSerial": [
+   "com.apple.driver.AppleSamsungSerial"
+  ],
+  "AppleSmartIODMAController": [
+   "com.apple.driver.AppleT8010SmartIO"
+  ],
+  "AppleT8010SOCTuner": [
+   "com.apple.driver.AppleT8010SOCTuner"
+  ],
+  "AppleUSBECMData": [
+   "com.apple.driver.usb.cdc.ecm"
+  ],
+  "AppleARMWatchdogTimer": [
+   "com.apple.driver.AppleARMWatchdogTimer"
+  ],
+  "AppleAPFSContainerScheme": [
+   "com.apple.filesystems.apfs"
+  ],
+  "AppleS8001LPDPTXPHY": [
+   "com.apple.driver.AppleANXDPTX"
+  ],
+  "AppleEffaceableBlockDevice": [
+   "com.apple.driver.AppleEffaceableBlockDevice"
+  ],
+  "AppleS8000AESAccelerator": [
+   "com.apple.driver.AppleS8000AES"
+  ],
+  "AppleMesaSEPDriver": [
+   "com.apple.driver.AppleMesaSEPDriver"
+  ],
+  "IOHIDEventDummyService": [
+   "com.apple.driver.AppleGameControllerPersonality"
+  ],
+  "AppleOLYHAL": [
+   "com.apple.driver.AppleOLYHAL"
+  ],
+  "AppleBasebandPCI": [
+   "com.apple.driver.AppleBasebandPCI"
+  ],
+  "AppleCredentialManager": [
+   "com.apple.driver.AppleSEPCredentialManager"
+  ],
+  "AppleBSDKextStarter": [
+   "com.apple.driver.AppleBSDKextStarterTMPFS",
+   "com.apple.driver.AppleBSDKextStarterVPN"
+  ],
+  "AppleAVE2Driver": [
+   "com.apple.driver.AppleAVE2"
+  ],
+  "AppleInterruptController": [
+   "com.apple.driver.AppleInterruptController"
+  ],
+  "AppleAuthCPAID": [
+   "com.apple.driver.AppleAuthCP"
+  ],
+  "AppleSPUSphereDriver": [
+   "com.apple.driver.AppleSPUSphere"
+  ],
+  "AppleT8010PMGR": [
+   "com.apple.driver.AppleT8010PMGR"
+  ],
+  "AppleT8010PCIe": [
+   "com.apple.driver.AppleT8010PCIe"
+  ],
+  "AppleH9CamIn": [
+   "com.apple.driver.AppleH9CameraInterface"
+  ],
+  "AppleAE2I2SSwitch3": [
+   "com.apple.driver.AppleAE2Audio"
+  ],
+  "AppleTemperatureStatistics": [
+   "com.apple.driver.AppleTemperatureSensor"
+  ],
+  "IOHIDEventDriver": [
+   "com.apple.iokit.IOHIDEventDriver"
+  ],
+  "AppleT7000USBOHCI": [
+   "com.apple.driver.usb.AppleUSBHostT7000"
+  ],
+  "IOAudioCodecs": [
+   "com.apple.driver.IOAudioCodecs"
+  ],
+  "KDIReadWriteDiskImage": [
+   "com.apple.driver.DiskImages.ReadWriteDiskImage"
+  ],
+  "com_apple_AppleFSCompression_AppleFSCompressionTypeZlib": [
+   "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib"
+  ],
+  "AppleCS46L10Audio": [
+   "com.apple.driver.AppleCS46L10Audio"
+  ],
+  "AppleD2365PMU": [
+   "com.apple.driver.AppleD2365PMU"
+  ],
+  "com_apple_filesystems_hfs": [
+   "com.apple.filesystems.hfs.kext"
+  ],
+  "AppleM68Buttons": [
+   "com.apple.driver.AppleM68Buttons"
+  ],
+  "AppleDeviceManagementHIDEventService": [
+   "com.apple.driver.AppleTopCaseDriverV2"
+  ],
+  "AppleA7IOPV2": [
+   "com.apple.driver.AppleA7IOP-AKFWrap-v2"
+  ],
+  "AppleUSBEthernetHostAQM": [
+   "com.apple.driver.AppleUSBEthernetHost"
+  ],
+  "AppleT8010CLPC": [
+   "com.apple.driver.AppleT8010CLPC"
+  ],
+  "AppleHPDecimator": [
+   "com.apple.driver.AppleT8010PDMAudio"
+  ],
+  "IOHIDEventRepairDriver": [
+   "com.apple.iokit.IOHIDEventDriverSafeBoot"
+  ],
+  "AppleT8010IO": [
+   "com.apple.driver.AppleT8010"
+  ],
+  "AppleDiagnosticDataAccessReadOnly": [
+   "com.apple.driver.AppleDiagnosticDataAccessReadOnly"
+  ],
+  "AppleLockdownMode": [
+   "com.apple.driver.AppleLockdownMode"
+  ],
+  "AppleBiometricServices": [
+   "com.apple.driver.AppleBiometricServices"
+  ],
+  "AppleBasebandD101": [
+   "com.apple.driver.AppleBasebandD101"
+  ],
+  "AppleS5L8960XUSBPhy": [
+   "com.apple.driver.AppleS5L8960XUSB"
+  ],
+  "AppleDiskImagesController": [
+   "com.apple.driver.AppleDiskImages2"
+  ]
+ }
+}
