@@ -80,7 +80,7 @@ sudo .venv/bin/python n56patcher.py all --target n61-ios13 --workdir build/n61-c
 ## POST-MORTEM run 8 + DÉCISION RESTAURATION (01:3x)
 
 - Run 8 : excludes OK (zéro junk ._* dans SystemB — vérifié en direct), mais ENOSPC à nouveau à ~13 % du tree (18 915 fichiers). Le budget est mathématiquement insuffisant : container 14,9 Gio − DataA (~7-8 Gio de données persos du tel, « rempli de merde » selon son propriétaire) − SystemA 4,2 Gio → ~1 Gio libre pour un arbre de 6,3 Gio.
-- DÉCISION (feu vert utilisateur : données osef) : **restauration Finder vers iOS 12.5.8** (signé) → container propre → ~8 Gio libres → l'arbre tient. Le flow gère lui-même la reprise post-restauration (IM4M à re-extraire, volumes à recréer — prévu dans le code).
+- DÉCISION (feu vert utilisateur : pas de données à préserver) : **restauration Finder vers iOS 12.5.8** (signé) → container propre → ~8 Gio libres → l'arbre tient. Le flow gère lui-même la reprise post-restauration (IM4M à re-extraire, volumes à recréer — prévu dans le code).
 - Étape préalable : rebooter le tel hors ramdisk (Power+Home 10 s) pour que Finder le voie en mode normal.
 
 ## Run 11 (02:2x) — fix Tunings après échec run 10
