@@ -1,0 +1,59 @@
+{
+ "_meta": {
+  "source": "mix18/m0 \u2014 mission AEA (d\u00e9c 2026). Cl\u00e9s d\u00e9riv\u00e9es du m\u00e9canisme FCS/WKMS public d'Apple.",
+  "method": "GET https://wkms-public.apple.com/fcs-keys/<key-id> (redirige vers fcs-keys-pub-prod.cdn-apple.com) \u2192 PEM EC P-256 \u2192 HPKE (DHKEM_P256_HKDF_SHA256/HKDF_SHA256/AES256GCM) unwrap de com.apple.wkms.fcs-response du prologue AEA",
+  "preuves": "logs/final_proofs.jsonl \u2014 4/4 volumes v\u00e9rifi\u00e9s (HMAC root/cluster/segment + sha256 segment0 + montage r\u00e9el du RecoveryOS tvOS 18.6)"
+ },
+ "ipados_18.7.12_22H390": {
+  "fcs_key_id": "n1x5MUK3vCrAe8QQGJTC_rQlj8MBymzgchViA43Odgk=",
+  "fcs_key_url": "https://wkms-public.apple.com/fcs-keys/n1x5MUK3vCrAe8QQGJTC_rQlj8MBymzgchViA43Odgk=",
+  "pem_sha256": "de11d51061a4de786d97ac377e7c263eb29d2fdc9bfcff7b86bb73001fb04ca6",
+  "volumes": {
+   "094-32804-046.dmg.aea": {
+    "role": "OS (rootfs System, iPad 18.7.12)",
+    "aea_size": 5905580032,
+    "dmg_size": 6845104128,
+    "sym_key_b64": "ocegAS0LivP+9VoVsmMT7qMZQgZSBSdnv6fz0bfKXg8=",
+    "sym_key_hex": "a1c7a0012d0b8af3fef55a15b26313eea319420652052767bfa7f3d1b7ca5e0f"
+   },
+   "094-33089-046.dmg.aea": {
+    "role": "Cryptex1,SystemOS (dyld cache)",
+    "aea_size": 1610612736,
+    "dmg_size": 3963617280,
+    "sym_key_b64": "jVV+iWETXrpQAqnhhSe42SMdqYHZd5HPLWRqL5475bA=",
+    "sym_key_hex": "8d557e8961135eba5002a9e18527b8d9231da981d97791cf2d646a2f9e3be5b0"
+   },
+   "094-32850-046.dmg": {
+    "role": "Cryptex1,AppOS \u2014 CLAIR (pas AEA)",
+    "aea_size": 16777216
+   }
+  }
+ },
+ "tvos_18.6_22M84": {
+  "fcs_key_id": "JVS2Unw_zQfnGFpUIY5B_kZk5SdT2dOAesBDarIUFn4=",
+  "fcs_key_url": "https://wkms-public.apple.com/fcs-keys/JVS2Unw_zQfnGFpUIY5B_kZk5SdT2dOAesBDarIUFn4=",
+  "pem_sha256": "f848ba4ed332167c7fce282192f466f9deb2138cdccb0a4d56c0733fe3b628c2",
+  "volumes": {
+   "043-17633-092.dmg.aea": {
+    "role": "OS (rootfs System, tvOS 18.6 j42d \u2014 greffes AGX/GVA)",
+    "aea_size": 4429185024,
+    "dmg_size": 7593787392,
+    "sym_key_b64": "famI4sXhTICczurzwtjGBdfX6My4ibfnpfw2Pm3vmxo=",
+    "sym_key_hex": "7da988e2c5e14c809cceeaf3c2d8c605d7d7e8ccb889b7e7a5fc363e6def9b1a"
+   },
+   "043-17331-093.dmg.aea": {
+    "role": "RecoveryOS (SapphireG22M84.J42dRecoveryOS \u2014 d\u00e9crypt\u00e9+mont\u00e9 en preuve)",
+    "aea_size": 159383552,
+    "dmg_size": 158458447,
+    "sym_key_b64": "u7aaJvNMwe7a+lhPGlojYRQCkmk8vDEKpTIKmpQbqZ0=",
+    "sym_key_hex": "bbb69a26f34cc1eedafa584f1a5a2361140292693cbc310aa5320a9a941ba99d"
+   }
+  }
+ },
+ "tvos_18.2.1_22K160": {
+  "fcs_key_id": "qEEN24gqfXmwHbydtivQfJWWtgtr5viEzHE_AwnFBok=",
+  "fcs_key_url": "https://wkms-public.apple.com/fcs-keys/qEEN24gqfXmwHbydtivQfJWWtgtr5viEzHE_AwnFBok=",
+  "pem_sha256": "08cd78bd81c453425959353bd55d3760f77beaf67c29b6008168c5a16dc84f20",
+  "note": "test de durabilit\u00e9 (release jan 2025, cl\u00e9 toujours servie HTTP 200)"
+ }
+}
