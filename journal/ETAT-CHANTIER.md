@@ -18,9 +18,14 @@ Jalons :
   tvOS 18.6 patché pour n61 (101/101 byte-exact), la chaîne arm64 18.7.12 prouvée 0 PAC-TRAP,
   compat GO-CONDITIONNEL, storage/uimem/singleboot cartographiés.
 - **VERDICT GO prononcé** : `mix18/VERDICT-M3-GO.md` (aussi sur GitHub à la racine).
-- **M3A EN COURS** (sous-agent `mix18-m3a-integration`) : intégration dans refract (branche
-  `m3-n61-ios18`) + compilation du boot pack 18 offline. Ses livrables attendus :
-  `build/systems/18-1/` (boot pack) + `mix18/m3/RAPPORT-M3A.md` + la checklist phase B.
+- **M3A FAIT (8 déc ~15h)** : le boot pack iOS 18 est COMPIÉLÉ et VÉRIFIÉ offline — 6/6 img4
+  signés (build/systems/18-1/), double build byte-identique, chaîne KC rejouée byte-exact par le
+  flow, TC v2 avec les 3 caches Apple réelles, 13/13 tests (rejoués par l'orchestrateur) + le 16
+  intact. Branche m3-n61-ios18 (4 commits), série de patches + RAPPORT-M3A.md publiés (b5cf53f).
+- **M3B (install) : attend le GO explicite de tao** (la checklist détruit le slot 16-1 = iOS 16 ;
+  s1 iOS 12 intact) + combo DFU. Checklist jour J : DFU → ramdisk → (GO) slots delete 16-1 →
+  volumes → rootfs AEA (streaming, df-checks, 0,2 Gio de liberté) → build → boot → validation.
+  Risque n°1 : ENOSPC au stream ; risque n°2 : le premier boot 18 sur A8 (SEP async, TC v2, wifid).
 - **M3B (install sur le téléphone)** : attend le GO explicite du propriétaire + combo DFU.
   AUCUNE écriture téléphone sans son feu vert.
 
