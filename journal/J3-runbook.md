@@ -123,3 +123,18 @@ disque de 460 Go à 97 %.
 **Reste au jour J** (procédure : notes/J3-jourJ-procedure.md) : ramdisk+DFU#1 →
 apfs_deletefs s4/s6 (SEP vivant) → identify → all --system 16-1 → DFU#2 → boot →
 checklist 8 tests → optimisations (jetsam 130, coupes daemons, prune 1,45 Gio).
+
+## Espace disque — résolu (8 déc 12:20)
+
+- **Plan `--without camera` MORT** : le dmg J96 est requis par des patches non-excluables
+  (thermal=core, launchd_cache, trustcache, bluetoothd, cache_derive) → pas de suppression possible.
+- **Découverte flow** : `install()` = volumes() + rootfs() → checkpoints effacés → TOUS les patches
+  rootfs re-jouent à l'install → les 4 kinds (os/j96/j42d/native) sont TOUS montés à patch-rootfs.
+- **Action** : 3 dmgs PRÉ-EXTRAITS (os 087-86694-044=4723392522, j42d 096-56462-077=3612754508,
+  natif 038-87263-058=2876408967) — tailles exactes vérifiées + mount testé (20H392/20M73/16H88).
+  L'install n'extrait plus rien = un point de défaillance de moins en pleine procédure.
+- **Zips supprimés** (re-téléchargeables, sha1 dans notes/zips-retires-manifest.md) :
+  AppleTV5,3 (3,6G) + iPad TouchID (4,7G). Restent locaux : iPhone_4.7 (ramdisk/iBSS) + iPhone_5.5 (os).
+- **État final : 6 Go libres**, 4 dmgs en cache/, cryptex (2,6G) dans derived/, dyld4k (3,1G) régénéré
+  par dsc_resign à l'install (pas de delta net). Marge install ≈ 5-6 Go ✓.
+- PS5 : hostname non résolu, non utilisée. Pas nécessaire (zips = firmware public re-downloadable).

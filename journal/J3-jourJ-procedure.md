@@ -6,6 +6,10 @@ IPSW en place. Durée estimée totale : ~45-60 min dont ~25 min de stream.
 
 ## Phase 0 — pré-flight (5 min, sans geste)
 
+FAIT le 8 déc 12:20 : dmgs os/j42d/natif PRÉ-EXTRAITS et testés (l'install n'extrait
+plus rien, ~10 Go évités au pire moment), zips AppleTV+iPad retirés (sha1 dans
+notes/zips-retires-manifest.md), 6 Go libres. ↓ Vérifications rapides :
+
 ```sh
 cd ~/Documents/iphone6-chantier/repos/refract
 REFRACT_DEVICE=n61 .venv/bin/python refract.py slots list          # 16-1 doit exister
