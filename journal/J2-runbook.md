@@ -38,7 +38,7 @@ sudo .venv/bin/python n56patcher.py all --target n61-ios13 --workdir build/n61-c
 
 - La restauration Finder reste le plan d'effacement/reset nucléaire à tout moment (12.5.8 signé, vérifié ce soir).
 - Rien ne touche SystemA (s1) ni la baseband (s3) : le flow écrit uniquement s4/s5 (+ NOR pour l'APTicket en LECTURE — extract-im4m lit, n'écrit pas).
-- Le user a posé : tel consommable ("au pire brick osef") — on garde quand même la méthode (guards du flow = plan vérifié).
+- Le téléphone est un appareil de labo consommable — la méthode de vérification reste néanmoins appliquée intégralement (guards du flow = plan vérifié).
 
 ---
 
