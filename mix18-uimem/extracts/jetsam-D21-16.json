@@ -1,0 +1,3840 @@
+{
+ "Version4": {
+  "Angel": {
+   "Default": {
+    "Global": {}
+   },
+   "Override": {
+    "Global": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveSoftMemoryLimit": 6,
+     "LogicalWritesLimit": 1024,
+     "ThreadLimit": 512
+    },
+    "com.apple.AccessibilityUIServer": {
+     "ActiveSoftMemoryLimit": 70,
+     "InactiveSoftMemoryLimit": 55
+    },
+    "com.apple.ClockAngel": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveSoftMemoryLimit": 20
+    },
+    "com.apple.InputUI": {
+     "ActiveSoftMemoryLimit": 120,
+     "InactiveSoftMemoryLimit": 120
+    },
+    "com.apple.MediaRemoteUI": {
+     "ActiveSoftMemoryLimit": 150,
+     "InactiveSoftMemoryLimit": 150
+    },
+    "com.apple.MomentsUIService": {
+     "ActiveSoftMemoryLimit": 160,
+     "InactiveSoftMemoryLimit": 90
+    },
+    "com.apple.PaperBoard": {
+     "ActiveSoftMemoryLimit": 45,
+     "InactiveSoftMemoryLimit": 30
+    },
+    "com.apple.PassbookUISceneService": {
+     "ActiveSoftMemoryLimit": 23,
+     "InactiveSoftMemoryLimit": 13
+    },
+    "com.apple.PosterBoard": {
+     "ActiveSoftMemoryLimit": 350,
+     "InactiveSoftMemoryLimit": 350
+    },
+    "com.apple.ShortcutsUI": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveSoftMemoryLimit": 75
+    },
+    "com.apple.UIKit.OverlayUI": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveSoftMemoryLimit": 8
+    },
+    "com.apple.internal.xctestinternalangel": {
+     "ActiveSoftMemoryLimit": 40,
+     "InactiveSoftMemoryLimit": 10
+    },
+    "com.apple.livetranscriptionui": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveSoftMemoryLimit": 60
+    },
+    "com.apple.replaykitangel": {
+     "ActiveSoftMemoryLimit": 100,
+     "InactiveSoftMemoryLimit": 100
+    },
+    "com.apple.sharing.airdropui": {
+     "ActiveSoftMemoryLimit": 14
+    }
+   }
+  },
+  "App": {
+   "Default": {
+    "Global": {}
+   },
+   "Override": {
+    "Global": {
+     "LogicalWritesLimit": 1024,
+     "ThreadLimit": 512
+    }
+   }
+  },
+  "Daemon": {
+   "Default": {
+    "Global": {},
+    "com.apple.ABDatabaseDoctor": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.BTServer": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.Cat5.Test": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.CommCenter": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.CommCenterRootHelper": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.DatabaseProcess": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.DumpBasebandCrash": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.DumpPanic": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.FileCoordination": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.GPUTools.MobileService": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.IMLoggingAgent": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.IOAccelMemoryInfoCollector": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.InternetTest": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.IoLogger": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.NetworkProcess": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.OTATaskingAgent": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.PurpleReverseProxy": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.PurpleReverseProxy.ramdisk": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.ReportCrash.EnableBGKTrace": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.SCHelper": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.SpringBoard": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.Stevenote": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.SwitchBoard": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.Telephony": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.TextInput.kbd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.VoiceOverTouch": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.aggregated": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.aggregated.addaily": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.airtunesd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.apsd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.assertiond": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.b184_mcu_commd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.backboardd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.certui.relay": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.cfprefsd.xpc.daemon": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.configd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.coreautomationd.xpc.mobile": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.coreautomationd.xpc.root": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.coreservices.appleid.authentication": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.cvmsCompAgent_arm64": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.cvmsCompAgent_armv7": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.cvmsServ": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.devicemanagementclient.teslad": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.dictationd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.displaycompensationd": {
+     "MallocNanoZone": false,
+     "MallocSpaceEfficient": false
+    },
+    "com.apple.distnoted.xpc.daemon": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.dt.power": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.dtracecartd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.dynamic_pager": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.factory.FDICommd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.factorysupportd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.A1": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.A1.dev": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.A2": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.A2.dev": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.H1": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.H1.dev": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.H2": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.H2.dev": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.O1": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.O1.dev": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.O2": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.O2.dev": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.T1": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.T2": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fairplayd.default": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.frontrow": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.fseventsd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.ftp-proxy-embedded": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.gputoolsdhelper": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.hangtracerd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.harvestd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.hidd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.hidd.nonui": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.iaptransportd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.identityservicesd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.imagent": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.imavagent": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.internal.Ancd.mobile": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.iomfb_bics_daemon": {
+     "MallocNanoZone": false,
+     "MallocSpaceEfficient": false
+    },
+    "com.apple.itunesstored": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.locationd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mdt": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mediaremoted": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mediaserverd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mediastream.mstreamd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.midiserver": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mobile.installation_proxy": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mobile.lockdown": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mobileactivation.recert": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mobilebackup2": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mobilecheckpoint.checkpointd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.monkeybars": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.mtmergeprops": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.munchd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.nfsconf": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.perftools.memorylogd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.perftools.spinforeverd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.pinecrest": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.powerd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.prdaily": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.printd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.ptpd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.rolld": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.security.CircleJoinRequested": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.setmme": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.sharktrace": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.snhelper": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.softwareupdateservicesd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.syslog_relay": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.systemstatsd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.tcpdump.server": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.timed": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.usb.networking.addNetworkInterface": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.wakemonitor": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.webinspectord": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.wifi.hostapd": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.wifi.wapic": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.wifiFirmwareLoader": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.wifid": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.wirelessproxd": {
+     "EnablePressuredExit": false
+    },
+    "com.openssh.sshd": {
+     "MallocSpaceEfficient": false
+    }
+   },
+   "Override": {
+    "Global": {
+     "ActiveSoftMemoryLimit": 6,
+     "EnergyEfficiencyMode": "Efficient",
+     "HardPortLimit": 65536,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 40,
+     "LogicalWritesLimit": 1024,
+     "SoftPortLimit": 32768,
+     "ThreadLimit": 32
+    },
+    "com.apple.ABDatabaseDoctor": {
+     "ActiveSoftMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 160
+    },
+    "com.apple.AppleCredentialManagerDaemon": {
+     "JetsamPriority": 140
+    },
+    "com.apple.AuthenticationServicesCore.AuthenticationServicesAgent": {
+     "JetsamPriority": 80
+    },
+    "com.apple.BTServer": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 120
+    },
+    "com.apple.BTServer.avrcp": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.BTServer.cloudpairing": {
+     "ActiveHardMemoryLimit": 6,
+     "ActiveSoftMemoryLimit": -1
+    },
+    "com.apple.BTServer.le": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 120
+    },
+    "com.apple.BTServer.map": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.BTServer.pbap": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.BarcodeSupport.BarcodeNotificationService": {
+     "JetsamPriority": 70
+    },
+    "com.apple.BluetoothUIService": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.CallHistorySyncHelper": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.CarPlayApp": {
+     "ActiveSoftMemoryLimit": 100,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 45,
+     "JetsamPriority": 160
+    },
+    "com.apple.Cat5.Test": {
+     "ActiveSoftMemoryLimit": 19,
+     "InactiveHardMemoryLimit": 19,
+     "JetsamPriority": 70
+    },
+    "com.apple.ClarityBoard": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 160
+    },
+    "com.apple.ClipServices.clipserviced": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.CloudPhotoDerivativeGenerator": {
+     "ActiveSoftMemoryLimit": 150,
+     "InactiveHardMemoryLimit": 17
+    },
+    "com.apple.CommCenter": {
+     "ActiveSoftMemoryLimit": 36,
+     "AlwaysSIGTERMOnShutdown": true,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 190
+    },
+    "com.apple.CommCenterMobileHelper": {
+     "ActiveSoftMemoryLimit": 48,
+     "InactiveHardMemoryLimit": 48,
+     "JetsamPriority": 140
+    },
+    "com.apple.CommCenterRootHelper": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 180
+    },
+    "com.apple.CrashHousekeeping": {
+     "JetsamPriority": 180
+    },
+    "com.apple.DMHelper": {
+     "JetsamPriority": 70
+    },
+    "com.apple.DataDetectorsSourceAccess": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.DatabaseProcess": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 90
+    },
+    "com.apple.DesktopServicesHelper": {
+     "ActiveSoftMemoryLimit": 72,
+     "InactiveHardMemoryLimit": 72,
+     "LogicalWritesLimit": -1
+    },
+    "com.apple.DragUI.druid": {
+     "ActiveSoftMemoryLimit": 16
+    },
+    "com.apple.DumpPanic": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 25
+    },
+    "com.apple.FamilyControlsAgent": {
+     "JetsamPriority": 80
+    },
+    "com.apple.FileCoordination": {
+     "JetsamPriority": 180
+    },
+    "com.apple.FileProvider": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.GPUTools.MobileService": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 180
+    },
+    "com.apple.GrapeCal": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.IMLoggingAgent": {
+     "ActiveSoftMemoryLimit": 36,
+     "InactiveHardMemoryLimit": 36,
+     "JetsamPriority": 90
+    },
+    "com.apple.IOAccelMemoryInfoCollector": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 20
+    },
+    "com.apple.Inferno": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.InternetTest": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 180
+    },
+    "com.apple.IoLogger": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.LCDMura": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.LcdUTest": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.Maps.mapspushd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.MobileFileIntegrity": {
+     "ActiveSoftMemoryLimit": 360,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 360,
+     "JetsamPriority": 140
+    },
+    "com.apple.MobileInternetSharing": {
+     "ActiveSoftMemoryLimit": 4,
+     "InactiveHardMemoryLimit": 4,
+     "JetsamPriority": 140
+    },
+    "com.apple.NPKCompanionAgent": {
+     "ActiveSoftMemoryLimit": 36,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.NetworkProcess": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 90
+    },
+    "com.apple.OTACrashCopier": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.Operator": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.PerfPowerServicesExtended": {
+     "ActiveSoftMemoryLimit": 24,
+     "EnablePressuredExit": false,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 110
+    },
+    "com.apple.PointerUI.pointeruid": {
+     "ActiveSoftMemoryLimit": 10
+    },
+    "com.apple.PowerUIAgent": {
+     "JetsamPriority": 90
+    },
+    "com.apple.PurpleReverseProxy": {
+     "JetsamPriority": 180
+    },
+    "com.apple.PurpleReverseProxy.ramdisk": {
+     "JetsamPriority": 180
+    },
+    "com.apple.Reliability": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.RemoteManagementAgent": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.ReportCrash": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 210,
+     "ThreadLimit": 512
+    },
+    "com.apple.ReportCrash.EnableBGKTrace": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 210
+    },
+    "com.apple.ReportMemoryException": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 140
+    },
+    "com.apple.SCHelper": {
+     "JetsamPriority": 140
+    },
+    "com.apple.Safari.History": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.Safari.SafeBrowsing.Service": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 5
+    },
+    "com.apple.Safari.passwordbreachd": {
+     "ActiveSoftMemoryLimit": 10
+    },
+    "com.apple.SafariBookmarksSyncAgent": {
+     "ActiveSoftMemoryLimit": 20
+    },
+    "com.apple.ScreenTimeAgent": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.SecureBackupDaemon": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.SiriTTSTrainingAgent": {
+     "ActiveSoftMemoryLimit": 500
+    },
+    "com.apple.SpringBoard": {
+     "ActiveSoftMemoryLimit": 330,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 260,
+     "JetsamPriority": 160,
+     "ThreadLimit": 512
+    },
+    "com.apple.Stevenote": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 150
+    },
+    "com.apple.SwitchBoard": {
+     "ActiveSoftMemoryLimit": 600,
+     "InactiveHardMemoryLimit": 600,
+     "JetsamPriority": 160
+    },
+    "com.apple.SyncAgent": {
+     "ActiveSoftMemoryLimit": 128,
+     "InactiveHardMemoryLimit": 40
+    },
+    "com.apple.Telephony": {
+     "JetsamPriority": 180
+    },
+    "com.apple.TextInput.kbd": {
+     "ActiveSoftMemoryLimit": 96,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 55,
+     "JetsamPriority": 90
+    },
+    "com.apple.UIKit.pasteboardd": {
+     "ActiveSoftMemoryLimit": 22,
+     "InactiveHardMemoryLimit": 22,
+     "JetsamPriority": 90
+    },
+    "com.apple.UserEventAgent-System": {
+     "ActiveSoftMemoryLimit": 15,
+     "EnergyEfficiencyMode": "UserInterface",
+     "HardPortLimit": 25000,
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 180
+    },
+    "com.apple.Virtualization.AppleVirtualPlatformHIDBridge": {
+     "JetsamPriority": 120
+    },
+    "com.apple.VoiceOverTouch": {
+     "ActiveSoftMemoryLimit": 54,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 39,
+     "JetsamPriority": 140
+    },
+    "com.apple.WebBookmarks.webbookmarksd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 6
+    },
+    "com.apple.WirelessRadioManager": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 140
+    },
+    "com.apple.WirelessStress": {
+     "ActiveSoftMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200,
+     "JetsamPriority": 210
+    },
+    "com.apple.WirelessStress.lockdownagent.async": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.WirelessStress.lockdownagent.sync": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.abm-helper": {
+     "ActiveSoftMemoryLimit": 40,
+     "AlwaysSIGTERMOnShutdown": true
+    },
+    "com.apple.accessibility.axassetsd": {
+     "ActiveSoftMemoryLimit": 22,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.accessibility.heard": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.accessibility.motiontrackingd": {
+     "ActiveSoftMemoryLimit": 55,
+     "InactiveHardMemoryLimit": 55,
+     "JetsamPriority": 110
+    },
+    "com.apple.accessoryd": {
+     "ActiveSoftMemoryLimit": 100,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.accessoryupdaterd": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 120
+    },
+    "com.apple.accountsd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 180
+    },
+    "com.apple.activityawardsd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.addressbooksyncd": {
+     "ActiveSoftMemoryLimit": 17,
+     "InactiveHardMemoryLimit": 17
+    },
+    "com.apple.afcd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.aggregated": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 16,
+     "JetsamPriority": 180
+    },
+    "com.apple.aggregated.addaily": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 180
+    },
+    "com.apple.airplaydiagnostics.server.ios": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.airtunesd": {
+     "ActiveSoftMemoryLimit": 240,
+     "InactiveHardMemoryLimit": 240,
+     "JetsamPriority": 120
+    },
+    "com.apple.akd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.amsaccountsd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.amsengagementd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.analyticsd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 140
+    },
+    "com.apple.announced": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.anomalydetectiond": {
+     "ActiveSoftMemoryLimit": 9
+    },
+    "com.apple.ap.adprivacyd": {
+     "ActiveSoftMemoryLimit": 7
+    },
+    "com.apple.ap.promotedcontentd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.appconduitd": {
+     "ActiveSoftMemoryLimit": 7,
+     "InactiveHardMemoryLimit": 5
+    },
+    "com.apple.applecamerad": {
+     "ActiveSoftMemoryLimit": 160,
+     "InactiveHardMemoryLimit": 80,
+     "JetsamPriority": 140
+    },
+    "com.apple.appleh13camerad": {
+     "ActiveSoftMemoryLimit": 160,
+     "InactiveHardMemoryLimit": 80,
+     "JetsamPriority": 140
+    },
+    "com.apple.appstorecomponentsd": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.appstored": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 14
+    },
+    "com.apple.apsd": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 140
+    },
+    "com.apple.arkitd": {
+     "ActiveSoftMemoryLimit": 275,
+     "InactiveHardMemoryLimit": 275,
+     "JetsamPriority": 90
+    },
+    "com.apple.asd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.askpermissiond": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.assertiond": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 180,
+     "ThreadLimit": 512
+    },
+    "com.apple.assetsd": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 140
+    },
+    "com.apple.assetsd.nebulad": {
+     "ActiveSoftMemoryLimit": 78,
+     "InactiveHardMemoryLimit": 78
+    },
+    "com.apple.assistant_cdmd": {
+     "ActiveSoftMemoryLimit": 45,
+     "InactiveHardMemoryLimit": 45,
+     "JetsamPriority": 140
+    },
+    "com.apple.assistant_service": {
+     "ActiveSoftMemoryLimit": 42,
+     "InactiveHardMemoryLimit": 42,
+     "JetsamPriority": 140
+    },
+    "com.apple.assistantd": {
+     "ActiveSoftMemoryLimit": 100,
+     "InactiveHardMemoryLimit": 100,
+     "JetsamPriority": 140
+    },
+    "com.apple.assistivetouchd": {
+     "ActiveSoftMemoryLimit": 36,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 36,
+     "JetsamPriority": 140
+    },
+    "com.apple.atc": {
+     "ActiveSoftMemoryLimit": 180,
+     "InactiveHardMemoryLimit": 180,
+     "JetsamPriority": 140
+    },
+    "com.apple.atc.atwakeup": {
+     "ActiveSoftMemoryLimit": 3,
+     "InactiveHardMemoryLimit": 3
+    },
+    "com.apple.audiomxd": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 25,
+     "JetsamPriority": 140
+    },
+    "com.apple.avatarsd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.avconferenced": {
+     "ActiveSoftMemoryLimit": 1024,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 25,
+     "JetsamPriority": 140,
+     "ThreadLimit": 512
+    },
+    "com.apple.awdd": {
+     "ActiveSoftMemoryLimit": 5,
+     "InactiveHardMemoryLimit": 4,
+     "JetsamPriority": 140
+    },
+    "com.apple.b184_mcu_commd": {
+     "ActiveSoftMemoryLimit": 1,
+     "InactiveHardMemoryLimit": 1,
+     "JetsamPriority": 140
+    },
+    "com.apple.backboardd": {
+     "ActiveSoftMemoryLimit": -1,
+     "AddressLimit": 16508780544,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": -1,
+     "JetsamPriority": 170,
+     "ThreadLimit": 512
+    },
+    "com.apple.backgroundassets.user": {
+     "ActiveSoftMemoryLimit": 25,
+     "JetsamPriority": 90
+    },
+    "com.apple.backupd": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 60
+    },
+    "com.apple.biomed": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.biometrickitd.mesa": {
+     "InactiveHardMemoryLimit": 4,
+     "JetsamPriority": 140
+    },
+    "com.apple.biometrickitd.pearl": {
+     "ActiveSoftMemoryLimit": 46,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 140
+    },
+    "com.apple.bird": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.bluetoothaudiod": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 120
+    },
+    "com.apple.bluetoothd": {
+     "ActiveSoftMemoryLimit": 34,
+     "EnablePressuredExit": false,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 120
+    },
+    "com.apple.bookassetd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.bookdatastored": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.bulletinboard": {
+     "ActiveSoftMemoryLimit": 36,
+     "InactiveHardMemoryLimit": 36,
+     "JetsamPriority": 180
+    },
+    "com.apple.bulletindistributord": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.cache_delete": {
+     "ActiveSoftMemoryLimit": 12,
+     "JetsamPriority": 180
+    },
+    "com.apple.calaccessd": {
+     "ActiveSoftMemoryLimit": 37,
+     "InactiveHardMemoryLimit": 37,
+     "JetsamPriority": 140
+    },
+    "com.apple.captiveagent": {
+     "ActiveHardMemoryLimit": 6,
+     "ActiveSoftMemoryLimit": -1
+    },
+    "com.apple.carkitd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.cdpd": {
+     "JetsamPriority": 140
+    },
+    "com.apple.cellulartestd": {
+     "ActiveSoftMemoryLimit": 300
+    },
+    "com.apple.certui.relay": {
+     "JetsamPriority": 180
+    },
+    "com.apple.cfnetwork.AuthBrokerAgent": {
+     "ActiveSoftMemoryLimit": 3,
+     "InactiveHardMemoryLimit": 3
+    },
+    "com.apple.cfnetwork.cfnetworkagent": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.cfprefsd.xpc.daemon": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 140
+    },
+    "com.apple.cfprefsd.xpc.daemon.system": {
+     "JetsamPriority": 140
+    },
+    "com.apple.chaperoned": {
+     "ActiveSoftMemoryLimit": 12
+    },
+    "com.apple.checkerboard": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 160
+    },
+    "com.apple.chronod": {
+     "ActiveSoftMemoryLimit": 98,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 45,
+     "JetsamPriority": 150
+    },
+    "com.apple.cktestd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.cloudd": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.cloudpaird": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.cloudphotod": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.cmfsyncagent": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.commandandcontrol": {
+     "ActiveSoftMemoryLimit": 75,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 75,
+     "JetsamPriority": 140
+    },
+    "com.apple.companion_proxy": {
+     "JetsamPriority": 110
+    },
+    "com.apple.companionappd": {
+     "JetsamPriority": 100
+    },
+    "com.apple.companionauthd": {
+     "ActiveSoftMemoryLimit": 7,
+     "JetsamPriority": 90
+    },
+    "com.apple.configd": {
+     "ActiveSoftMemoryLimit": 7,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 7,
+     "JetsamPriority": 180
+    },
+    "com.apple.contacts.donation-agent": {
+     "ActiveHardMemoryLimit": 6,
+     "ActiveSoftMemoryLimit": -1
+    },
+    "com.apple.contactsd": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.containermanagerd": {
+     "ActiveSoftMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.containermanagerd.system": {
+     "JetsamPriority": 140
+    },
+    "com.apple.contextstored": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 9,
+     "JetsamPriority": 70
+    },
+    "com.apple.coordinated": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.coreautomation.coreautomationd.mobile": {
+     "ActiveSoftMemoryLimit": 60,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.coreautomation.coreautomationd.root": {
+     "ActiveSoftMemoryLimit": 60,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.coreautomationd.rsync.mobile": {
+     "ActiveSoftMemoryLimit": 60,
+     "EnablePressuredExit": false,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.coreautomationd.rsync.root": {
+     "ActiveSoftMemoryLimit": 60,
+     "EnablePressuredExit": false,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.coreautomationd.xpc.mobile": {
+     "ActiveSoftMemoryLimit": 60,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.coreautomationd.xpc.root": {
+     "ActiveSoftMemoryLimit": 60,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.corecaptured": {
+     "ActiveSoftMemoryLimit": 18,
+     "InactiveHardMemoryLimit": 9,
+     "JetsamPriority": 180
+    },
+    "com.apple.corecontextd": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 140
+    },
+    "com.apple.coredatad": {
+     "ActiveSoftMemoryLimit": 50
+    },
+    "com.apple.coreduetd": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 14,
+     "JetsamPriority": 70
+    },
+    "com.apple.coreidvd": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 9
+    },
+    "com.apple.corercd": {
+     "JetsamPriority": 160
+    },
+    "com.apple.corerepaird": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 140
+    },
+    "com.apple.coreservices.appleid.authentication": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.corespeechd": {
+     "ActiveSoftMemoryLimit": 45,
+     "InactiveHardMemoryLimit": 13
+    },
+    "com.apple.corespotlightservice": {
+     "ActiveSoftMemoryLimit": 10
+    },
+    "com.apple.coresymbolicationd": {
+     "ActiveSoftMemoryLimit": 36,
+     "JetsamPriority": 180
+    },
+    "com.apple.cvmsCompAgent_arm64": {
+     "ActiveSoftMemoryLimit": 40,
+     "InactiveHardMemoryLimit": 40,
+     "JetsamPriority": 120
+    },
+    "com.apple.cvmsCompAgent_armv7": {
+     "JetsamPriority": 120
+    },
+    "com.apple.cvmsServ": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 90
+    },
+    "com.apple.dasd": {
+     "ActiveSoftMemoryLimit": 9,
+     "InactiveHardMemoryLimit": 9,
+     "JetsamPriority": 140
+    },
+    "com.apple.dataaccess.dataaccessd": {
+     "ActiveSoftMemoryLimit": 307,
+     "InactiveHardMemoryLimit": 307,
+     "JetsamPriority": 140
+    },
+    "com.apple.datastored": {
+     "JetsamPriority": 90
+    },
+    "com.apple.debugserver": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16,
+     "JetsamPriority": 180
+    },
+    "com.apple.debugserver.DVTSecureSocketProxy": {
+     "ActiveSoftMemoryLimit": 18,
+     "InactiveHardMemoryLimit": 18,
+     "JetsamPriority": 180
+    },
+    "com.apple.debugserver.DVTSecureSocketProxy.applist": {
+     "ActiveSoftMemoryLimit": 18,
+     "InactiveHardMemoryLimit": 18
+    },
+    "com.apple.deferredmediad": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.devicedataresetd": {
+     "JetsamPriority": 150
+    },
+    "com.apple.devicemanagementclient.mdmd": {
+     "ActiveSoftMemoryLimit": 19,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 19,
+     "JetsamPriority": 120
+    },
+    "com.apple.devicemanagementclient.teslad": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.diagnosticd": {
+     "JetsamPriority": 80
+    },
+    "com.apple.diagnosticextensionsd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.dictationd": {
+     "ActiveSoftMemoryLimit": 307,
+     "InactiveHardMemoryLimit": 307,
+     "JetsamPriority": 140
+    },
+    "com.apple.diskarbitrationd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.diskimagesiod": {
+     "ActiveSoftMemoryLimit": 32,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 32,
+     "JetsamPriority": 140
+    },
+    "com.apple.diskimagesiod.ram": {
+     "ActiveSoftMemoryLimit": -1,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 140
+    },
+    "com.apple.displaycompensationd": {
+     "JetsamPriority": 70
+    },
+    "com.apple.distnoted.xpc.daemon": {
+     "JetsamPriority": 180
+    },
+    "com.apple.dmd": {
+     "ActiveSoftMemoryLimit": 19,
+     "InactiveHardMemoryLimit": 10,
+     "JetsamPriority": 140
+    },
+    "com.apple.donotdisturbd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.dprivacyd": {
+     "ActiveSoftMemoryLimit": 6
+    },
+    "com.apple.dt.fetchsymbols": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.dt.fetchsymbolsd": {
+     "ActiveSoftMemoryLimit": 10
+    },
+    "com.apple.dt.power": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 180
+    },
+    "com.apple.dt.remotepairingdeviced": {
+     "ActiveSoftMemoryLimit": 20,
+     "JetsamPriority": 180
+    },
+    "com.apple.dtracecartd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.duetexpertd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 14
+    },
+    "com.apple.dyld.closured": {
+     "JetsamPriority": 180
+    },
+    "com.apple.dynamic_pager": {
+     "JetsamPriority": 180
+    },
+    "com.apple.email.maild": {
+     "ActiveSoftMemoryLimit": 128,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.eventkitsyncd": {
+     "ActiveSoftMemoryLimit": 18,
+     "InactiveHardMemoryLimit": 18
+    },
+    "com.apple.exchangesyncd": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 140
+    },
+    "com.apple.factory.FDICommd": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 180
+    },
+    "com.apple.factorydemod": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1
+    },
+    "com.apple.factorydemodhelper": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1
+    },
+    "com.apple.factorysupportd": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.A1": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.A1.dev": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.A2": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.A2.dev": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.H1": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.H1.dev": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.H2": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.H2.dev": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.O1": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.O1.dev": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.O2": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.O2.dev": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.T1": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.T2": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.fairplayd.default": {
+     "ActiveSoftMemoryLimit": 16,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.familycircled": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.feedbackarchiverd": {
+     "ActiveSoftMemoryLimit": 12
+    },
+    "com.apple.filecoordinationd": {
+     "ActiveSoftMemoryLimit": 35,
+     "InactiveHardMemoryLimit": 35,
+     "JetsamPriority": 180
+    },
+    "com.apple.filesystems.fskitd": {
+     "ActiveSoftMemoryLimit": 25,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.filesystems.livefileproviderd": {
+     "ActiveSoftMemoryLimit": 25,
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.filesystems.smbclientd": {
+     "ActiveSoftMemoryLimit": 25,
+     "JetsamPriority": 180
+    },
+    "com.apple.filesystems.userfs_helper": {
+     "JetsamPriority": 180
+    },
+    "com.apple.filesystems.userfsd": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 25,
+     "JetsamPriority": 180
+    },
+    "com.apple.financed": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 7
+    },
+    "com.apple.fitcore": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.fitcore.session": {
+     "ActiveSoftMemoryLimit": 9,
+     "InactiveHardMemoryLimit": 9
+    },
+    "com.apple.frontrow": {
+     "ActiveSoftMemoryLimit": 360,
+     "InactiveHardMemoryLimit": 360,
+     "JetsamPriority": 130
+    },
+    "com.apple.fseventsd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 180
+    },
+    "com.apple.fullkeyboardaccess": {
+     "ActiveSoftMemoryLimit": 75,
+     "InactiveHardMemoryLimit": 75,
+     "JetsamPriority": 90
+    },
+    "com.apple.gamed": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.geod": {
+     "ActiveSoftMemoryLimit": 19,
+     "InactiveHardMemoryLimit": 19,
+     "JetsamPriority": 140
+    },
+    "com.apple.getty": {
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.gpsd": {
+     "ActiveSoftMemoryLimit": 12,
+     "EnablePressuredExit": false,
+     "InactiveHardMemoryLimit": 10,
+     "JetsamPriority": 140
+    },
+    "com.apple.gputoolsdhelper": {
+     "JetsamPriority": 140
+    },
+    "com.apple.griddatad": {
+     "ActiveSoftMemoryLimit": 17,
+     "InactiveHardMemoryLimit": 17
+    },
+    "com.apple.handwritingd": {
+     "ActiveSoftMemoryLimit": 78,
+     "InactiveHardMemoryLimit": 40,
+     "JetsamPriority": 90
+    },
+    "com.apple.hangreporter": {
+     "ActiveSoftMemoryLimit": 96,
+     "InactiveHardMemoryLimit": 96
+    },
+    "com.apple.hangtracerd": {
+     "ActiveSoftMemoryLimit": 96,
+     "InactiveHardMemoryLimit": 96,
+     "JetsamPriority": 110
+    },
+    "com.apple.harvestd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.healthappd": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 25
+    },
+    "com.apple.healthd": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 18,
+     "JetsamPriority": 140
+    },
+    "com.apple.healthrecordsd": {
+     "ActiveSoftMemoryLimit": 14,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.hidd": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 120
+    },
+    "com.apple.hidd.nonui": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 120
+    },
+    "com.apple.homed": {
+     "ActiveSoftMemoryLimit": 80,
+     "InactiveHardMemoryLimit": 80
+    },
+    "com.apple.iap2d": {
+     "ActiveSoftMemoryLimit": 154,
+     "InactiveHardMemoryLimit": 154,
+     "JetsamPriority": 140
+    },
+    "com.apple.iapauthd": {
+     "ActiveSoftMemoryLimit": 48,
+     "InactiveHardMemoryLimit": 48,
+     "JetsamPriority": 140
+    },
+    "com.apple.iapd": {
+     "ActiveSoftMemoryLimit": 100,
+     "InactiveHardMemoryLimit": 100,
+     "JetsamPriority": 140
+    },
+    "com.apple.iaptransportd": {
+     "ActiveSoftMemoryLimit": 58,
+     "InactiveHardMemoryLimit": 58,
+     "JetsamPriority": 140
+    },
+    "com.apple.icloud.findmydeviced": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 140
+    },
+    "com.apple.icloud.fmfd": {
+     "ActiveSoftMemoryLimit": 7,
+     "InactiveHardMemoryLimit": 7,
+     "JetsamPriority": 140
+    },
+    "com.apple.icloud.fmflocatord": {
+     "ActiveHardMemoryLimit": 6,
+     "ActiveSoftMemoryLimit": -1
+    },
+    "com.apple.icloud.searchpartyd": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.iconservices.iconservicesagent": {
+     "ActiveSoftMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.idamd": {
+     "ActiveSoftMemoryLimit": 2,
+     "InactiveHardMemoryLimit": 2
+    },
+    "com.apple.idcredd": {
+     "JetsamPriority": 70
+    },
+    "com.apple.identityservicesd": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 140
+    },
+    "com.apple.idsrelay": {
+     "JetsamPriority": 140
+    },
+    "com.apple.imagent": {
+     "ActiveSoftMemoryLimit": 45,
+     "InactiveHardMemoryLimit": 45,
+     "JetsamPriority": 140
+    },
+    "com.apple.imavagent": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 140
+    },
+    "com.apple.imcore.imtransferagent": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.img.oats.purpleclient.pchelperd.mobile": {
+     "ActiveSoftMemoryLimit": 30,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 180
+    },
+    "com.apple.img.oats.purpleclient.pchelperd.root": {
+     "ActiveSoftMemoryLimit": 30,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 180
+    },
+    "com.apple.inboxupdaterd": {
+     "JetsamPriority": 140
+    },
+    "com.apple.ind": {
+     "ActiveSoftMemoryLimit": 10
+    },
+    "com.apple.installcoordinationd": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 25,
+     "JetsamPriority": 140
+    },
+    "com.apple.instruments.deviceservice": {
+     "ActiveSoftMemoryLimit": -1,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 180
+    },
+    "com.apple.intelligenceplatformd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.internal.monkeybars.screenserver": {
+     "ActiveSoftMemoryLimit": 60,
+     "EnablePressuredExit": false,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.internal.prototyped": {
+     "ActiveSoftMemoryLimit": 350,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 140
+    },
+    "com.apple.internal.safaricyclerd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 140
+    },
+    "com.apple.iomfb_bics_daemon": {
+     "JetsamPriority": 70
+    },
+    "com.apple.iomfb_fdr_loader": {
+     "JetsamPriority": 180
+    },
+    "com.apple.ioupsd": {
+     "JetsamPriority": 110
+    },
+    "com.apple.itesterd.mobile": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.itunescloudd": {
+     "ActiveSoftMemoryLimit": 154,
+     "InactiveHardMemoryLimit": 154
+    },
+    "com.apple.itunesstored": {
+     "ActiveSoftMemoryLimit": 72,
+     "InactiveHardMemoryLimit": 72,
+     "JetsamPriority": 140
+    },
+    "com.apple.knowledgeconstructiond": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 13
+    },
+    "com.apple.linkd": {
+     "ActiveSoftMemoryLimit": 14,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.liveactivitiesd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.locationd": {
+     "ActiveSoftMemoryLimit": 34,
+     "InactiveHardMemoryLimit": 26,
+     "JetsamPriority": 140
+    },
+    "com.apple.logd": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16,
+     "JetsamPriority": 180
+    },
+    "com.apple.logd_helper": {
+     "ActiveSoftMemoryLimit": 32,
+     "InactiveHardMemoryLimit": 32
+    },
+    "com.apple.lsd": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.lsd.system": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.lskdd": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 140
+    },
+    "com.apple.lskdmsed": {
+     "ActiveSoftMemoryLimit": 2,
+     "InactiveHardMemoryLimit": 2
+    },
+    "com.apple.mDNSResponder.reloaded": {
+     "ActiveSoftMemoryLimit": 9,
+     "InactiveHardMemoryLimit": 9,
+     "JetsamPriority": 140
+    },
+    "com.apple.magicswitchd.companion": {
+     "ActiveHardMemoryLimit": 4,
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": 4
+    },
+    "com.apple.managedconfiguration.profiled": {
+     "ActiveSoftMemoryLimit": 19,
+     "InactiveHardMemoryLimit": 19,
+     "JetsamPriority": 140
+    },
+    "com.apple.maps.destinationd": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.matd": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.mdt": {
+     "JetsamPriority": 180
+    },
+    "com.apple.mediaanalysisd": {
+     "ActiveSoftMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.mediaanalysisd.service": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.mediaartworkd": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.medialibraryd": {
+     "ActiveSoftMemoryLimit": 86,
+     "InactiveHardMemoryLimit": 86,
+     "JetsamPriority": 140
+    },
+    "com.apple.mediaparserd": {
+     "ActiveSoftMemoryLimit": 1600,
+     "InactiveHardMemoryLimit": 10,
+     "JetsamPriority": 90
+    },
+    "com.apple.mediaplaybackd": {
+     "ActiveSoftMemoryLimit": 1600,
+     "JetsamPriority": 140,
+     "ThreadLimit": 512
+    },
+    "com.apple.mediaremoted": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 140
+    },
+    "com.apple.mediaserverd": {
+     "ActiveSoftMemoryLimit": -1,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 75,
+     "JetsamPriority": 140,
+     "ThreadLimit": 512
+    },
+    "com.apple.mediasetupd": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.mediastream.mstreamd": {
+     "ActiveSoftMemoryLimit": 72,
+     "InactiveHardMemoryLimit": 72,
+     "JetsamPriority": 60
+    },
+    "com.apple.memory-maintenance": {
+     "ActiveSoftMemoryLimit": 10,
+     "JetsamPriority": 180
+    },
+    "com.apple.metrickitd": {
+     "ActiveSoftMemoryLimit": 20
+    },
+    "com.apple.midiserver": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 140
+    },
+    "com.apple.mlmodelingd": {
+     "ActiveSoftMemoryLimit": 55
+    },
+    "com.apple.mlruntimed": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.mobile.MCInstall": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.mobile.cache_delete_app_container_caches": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 70
+    },
+    "com.apple.mobile.cache_delete_daily": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 70
+    },
+    "com.apple.mobile.cache_delete_geo_tile_loader": {
+     "JetsamPriority": 70
+    },
+    "com.apple.mobile.cache_delete_itunes_store": {
+     "JetsamPriority": 70
+    },
+    "com.apple.mobile.cache_delete_mobile_backup": {
+     "JetsamPriority": 140
+    },
+    "com.apple.mobile.cache_delete_system_files": {
+     "JetsamPriority": 70
+    },
+    "com.apple.mobile.insecure_notification_proxy": {
+     "JetsamPriority": 110
+    },
+    "com.apple.mobile.installation_proxy": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6
+    },
+    "com.apple.mobile.installd": {
+     "ActiveSoftMemoryLimit": 75,
+     "InactiveHardMemoryLimit": 54,
+     "JetsamPriority": 140
+    },
+    "com.apple.mobile.keybagd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.mobile.lockbot": {
+     "ActiveSoftMemoryLimit": 36,
+     "InactiveHardMemoryLimit": 36,
+     "JetsamPriority": 180
+    },
+    "com.apple.mobile.lockdown": {
+     "ActiveSoftMemoryLimit": 12,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.mobile.notification_proxy": {
+     "JetsamPriority": 110
+    },
+    "com.apple.mobile.obliteration": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 140
+    },
+    "com.apple.mobile.screenshotr": {
+     "ActiveSoftMemoryLimit": 65,
+     "InactiveHardMemoryLimit": 65
+    },
+    "com.apple.mobile.softwareupdated": {
+     "JetsamPriority": 140
+    },
+    "com.apple.mobile.storage_mounter": {
+     "JetsamPriority": 140
+    },
+    "com.apple.mobile.usermanagerd": {
+     "JetsamPriority": 90
+    },
+    "com.apple.mobileactivation.recert": {
+     "JetsamPriority": 180
+    },
+    "com.apple.mobileactivationd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.mobileassetd": {
+     "ActiveSoftMemoryLimit": 40,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 140
+    },
+    "com.apple.mobilebackup2": {
+     "ActiveSoftMemoryLimit": 35,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 35,
+     "JetsamPriority": 60
+    },
+    "com.apple.mobilecheckpoint.checkpointd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.mobilegestalt.xpc": {
+     "JetsamPriority": 180
+    },
+    "com.apple.mobilestoredemod": {
+     "ActiveSoftMemoryLimit": 150,
+     "InactiveHardMemoryLimit": 5,
+     "JetsamPriority": 180
+    },
+    "com.apple.mobilestoredemodhelper": {
+     "ActiveSoftMemoryLimit": 150,
+     "InactiveHardMemoryLimit": 5
+    },
+    "com.apple.mobilesync": {
+     "ActiveSoftMemoryLimit": 128,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 128
+    },
+    "com.apple.mobiletimerd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.momentsd": {
+     "ActiveSoftMemoryLimit": 15
+    },
+    "com.apple.monkeybars": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.mtmergeprops": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 180
+    },
+    "com.apple.munchd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.nanomapscd": {
+     "ActiveSoftMemoryLimit": 18,
+     "InactiveHardMemoryLimit": 18
+    },
+    "com.apple.nanomediaremotelinkagent": {
+     "ActiveSoftMemoryLimit": 9
+    },
+    "com.apple.nanoprefsyncd.2": {
+     "ActiveSoftMemoryLimit": 7,
+     "InactiveHardMemoryLimit": 7
+    },
+    "com.apple.nanoregistryd": {
+     "ActiveSoftMemoryLimit": 11,
+     "JetsamPriority": 140
+    },
+    "com.apple.nanoregistrylaunchd": {
+     "JetsamPriority": 140
+    },
+    "com.apple.nanotimekitcompaniond": {
+     "ActiveHardMemoryLimit": 64,
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": 64
+    },
+    "com.apple.naturallanguaged": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 80
+    },
+    "com.apple.navd": {
+     "ActiveSoftMemoryLimit": 100,
+     "InactiveHardMemoryLimit": 14
+    },
+    "com.apple.neagent-ios": {
+     "JetsamPriority": 140
+    },
+    "com.apple.nearbyd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 7
+    },
+    "com.apple.nesessionmanager": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 140
+    },
+    "com.apple.networkd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10,
+     "JetsamPriority": 140
+    },
+    "com.apple.networkdiagnosticsd": {
+     "JetsamPriority": 110
+    },
+    "com.apple.networkserviceproxy": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.newsd": {
+     "ActiveSoftMemoryLimit": 14,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.nfcacd": {
+     "JetsamPriority": 140
+    },
+    "com.apple.nfcd": {
+     "JetsamPriority": 140
+    },
+    "com.apple.nfrestore_service": {
+     "JetsamPriority": 180
+    },
+    "com.apple.nfsconf": {
+     "JetsamPriority": 180
+    },
+    "com.apple.notifyd": {
+     "ActiveSoftMemoryLimit": 30,
+     "HardPortLimit": 10000,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 200,
+     "SoftPortLimit": 3000
+    },
+    "com.apple.nptocompaniond": {
+     "ActiveSoftMemoryLimit": 22,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.nsurlsessiond": {
+     "ActiveSoftMemoryLimit": 48,
+     "InactiveHardMemoryLimit": 48
+    },
+    "com.apple.nsurlstoraged": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 180
+    },
+    "com.apple.online-auth-agent.xpc": {
+     "ActiveSoftMemoryLimit": 9,
+     "InactiveHardMemoryLimit": 9
+    },
+    "com.apple.osanalytics.osanalyticshelper": {
+     "ActiveSoftMemoryLimit": 128,
+     "InactiveHardMemoryLimit": 128,
+     "JetsamPriority": 210,
+     "ThreadLimit": 512
+    },
+    "com.apple.osdiags.Earthbound": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.osdiags.Ness": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.osdiags.Ninten": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.osdiags.Pyro": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 180
+    },
+    "com.apple.ospredictiond": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.parsec-fbf": {
+     "ActiveSoftMemoryLimit": 14
+    },
+    "com.apple.parsecd": {
+     "ActiveSoftMemoryLimit": 11,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.passd": {
+     "ActiveSoftMemoryLimit": 54,
+     "InactiveHardMemoryLimit": 54
+    },
+    "com.apple.pasteboard.pasted": {
+     "ActiveSoftMemoryLimit": 12
+    },
+    "com.apple.peopled": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.perfdiagsselfenabled": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.perftools.memorylogd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 210
+    },
+    "com.apple.perftools.spinforeverd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.personad": {
+     "ActiveHardMemoryLimit": 6,
+     "ActiveSoftMemoryLimit": -1
+    },
+    "com.apple.photoanalysisd": {
+     "ActiveSoftMemoryLimit": 160,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.photos.ImageConversionService": {
+     "ActiveSoftMemoryLimit": 350,
+     "InactiveHardMemoryLimit": 17
+    },
+    "com.apple.photos.VideoConversionService": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 17
+    },
+    "com.apple.pinecrest": {
+     "ActiveSoftMemoryLimit": 360,
+     "InactiveHardMemoryLimit": 360,
+     "JetsamPriority": 130
+    },
+    "com.apple.pipelined": {
+     "ActiveSoftMemoryLimit": 74,
+     "InactiveHardMemoryLimit": 9
+    },
+    "com.apple.pluginkit.pkd": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 140
+    },
+    "com.apple.powerd": {
+     "ActiveSoftMemoryLimit": 13,
+     "InactiveHardMemoryLimit": 13,
+     "JetsamPriority": 140
+    },
+    "com.apple.powerlogHelperd": {
+     "ActiveSoftMemoryLimit": 25
+    },
+    "com.apple.printd": {
+     "ActiveSoftMemoryLimit": 154,
+     "InactiveHardMemoryLimit": 154,
+     "JetsamPriority": 140
+    },
+    "com.apple.progressd": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.protectedcloudstorage.protectedcloudkeysyncing": {
+     "ActiveSoftMemoryLimit": 12
+    },
+    "com.apple.proximitycontrold": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.psid": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.ptpcamerad": {
+     "ActiveSoftMemoryLimit": 100
+    },
+    "com.apple.ptpd": {
+     "ActiveSoftMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 110
+    },
+    "com.apple.purplebuddy.budd": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 90
+    },
+    "com.apple.quicklook.ThumbnailsAgent": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.racoon": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 140
+    },
+    "com.apple.rapportd": {
+     "ActiveSoftMemoryLimit": 16,
+     "JetsamPriority": 140
+    },
+    "com.apple.recentsd": {
+     "ActiveSoftMemoryLimit": 14,
+     "InactiveHardMemoryLimit": 14,
+     "JetsamPriority": 140
+    },
+    "com.apple.relatived": {
+     "ActiveSoftMemoryLimit": 40,
+     "InactiveHardMemoryLimit": 40
+    },
+    "com.apple.relevanced": {
+     "JetsamPriority": 70
+    },
+    "com.apple.remindd": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 70
+    },
+    "com.apple.remoted": {
+     "JetsamPriority": 150
+    },
+    "com.apple.remotemanagementd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.remotemediaservicesd": {
+     "ActiveSoftMemoryLimit": 14
+    },
+    "com.apple.replayd": {
+     "ActiveSoftMemoryLimit": 37,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 80
+    },
+    "com.apple.reversetemplated": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20
+    },
+    "com.apple.rolld": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.routined": {
+     "ActiveHardMemoryLimit": 24,
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.rsyncd": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16,
+     "JetsamPriority": 180
+    },
+    "com.apple.rtbuddyd": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6
+    },
+    "com.apple.rtcreportingd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.runningboardd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 180
+    },
+    "com.apple.safarifetcherd": {
+     "ActiveSoftMemoryLimit": 48,
+     "InactiveHardMemoryLimit": 48
+    },
+    "com.apple.sandboxd": {
+     "ActiveSoftMemoryLimit": 72,
+     "InactiveHardMemoryLimit": 72,
+     "JetsamPriority": 140
+    },
+    "com.apple.screensharingserver": {
+     "ActiveHardMemoryLimit": 6,
+     "ActiveSoftMemoryLimit": -1
+    },
+    "com.apple.scrod": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.searchd": {
+     "ActiveSoftMemoryLimit": 46,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 140
+    },
+    "com.apple.securechanneld": {
+     "JetsamPriority": 70
+    },
+    "com.apple.security.CircleJoinRequested": {
+     "JetsamPriority": 180
+    },
+    "com.apple.security.cloudkeychainproxy3": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.security.cryptexd": {
+     "JetsamPriority": 140
+    },
+    "com.apple.securityd": {
+     "ActiveSoftMemoryLimit": 48,
+     "InactiveHardMemoryLimit": 48,
+     "JetsamPriority": 140
+    },
+    "com.apple.securityuploadd": {
+     "ActiveSoftMemoryLimit": 27
+    },
+    "com.apple.seserviced": {
+     "ActiveSoftMemoryLimit": 40,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.sessionkitd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.setmme": {
+     "JetsamPriority": 180
+    },
+    "com.apple.sharingd": {
+     "ActiveSoftMemoryLimit": 36,
+     "InactiveHardMemoryLimit": 36,
+     "JetsamPriority": 140
+    },
+    "com.apple.sharktrace": {
+     "ActiveSoftMemoryLimit": 180,
+     "InactiveHardMemoryLimit": 180,
+     "JetsamPriority": 210
+    },
+    "com.apple.shazamd": {
+     "ActiveSoftMemoryLimit": 12,
+     "JetsamPriority": 80
+    },
+    "com.apple.sidecar-relay": {
+     "JetsamPriority": 90
+    },
+    "com.apple.signpost.signpost_reporter": {
+     "ActiveSoftMemoryLimit": 50
+    },
+    "com.apple.siri.UnifiedSiriTest.USTAgent": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.siriactionsd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.siriinferenced": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.siriknowledged": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20
+    },
+    "com.apple.sirittsd": {
+     "ActiveSoftMemoryLimit": 39,
+     "InactiveHardMemoryLimit": 39,
+     "JetsamPriority": 90
+    },
+    "com.apple.social.SLYahooAuth.SLYahooAuthService": {
+     "ActiveSoftMemoryLimit": 100,
+     "InactiveHardMemoryLimit": 40
+    },
+    "com.apple.sociallayerd": {
+     "ActiveSoftMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.softwareupdateservicesd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.sosd": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 180
+    },
+    "com.apple.speechmodeltrainingd": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.spindump": {
+     "ActiveSoftMemoryLimit": 100,
+     "ThreadLimit": 512
+    },
+    "com.apple.splashboard": {
+     "ActiveSoftMemoryLimit": 31,
+     "InactiveHardMemoryLimit": 31
+    },
+    "com.apple.spotlight.IndexAgent": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 19
+    },
+    "com.apple.spotlightd": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 90
+    },
+    "com.apple.spotlightknowledged": {
+     "ActiveSoftMemoryLimit": 45,
+     "InactiveHardMemoryLimit": 35
+    },
+    "com.apple.springboardservices": {
+     "ActiveSoftMemoryLimit": 57,
+     "InactiveHardMemoryLimit": 57
+    },
+    "com.apple.storagedatad": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20
+    },
+    "com.apple.storebookkeeperd": {
+     "ActiveSoftMemoryLimit": 38,
+     "InactiveHardMemoryLimit": 38,
+     "JetsamPriority": 120
+    },
+    "com.apple.storekitd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.suggestd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20
+    },
+    "com.apple.swcd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.symptomsd": {
+     "ActiveSoftMemoryLimit": 9,
+     "JetsamPriority": 140
+    },
+    "com.apple.symptomsd-diag": {
+     "ActiveSoftMemoryLimit": 10
+    },
+    "com.apple.symptomsd.helper": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.syncdefaultsd": {
+     "ActiveSoftMemoryLimit": 36,
+     "InactiveHardMemoryLimit": 36,
+     "JetsamPriority": 140
+    },
+    "com.apple.sysdiagnose": {
+     "ActiveSoftMemoryLimit": 12,
+     "JetsamPriority": 110
+    },
+    "com.apple.syslog_relay": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.syslogd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.sysmond": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 140
+    },
+    "com.apple.systemstatsd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.tailspind": {
+     "ActiveSoftMemoryLimit": 60,
+     "JetsamPriority": 180,
+     "ThreadLimit": 512
+    },
+    "com.apple.tccd": {
+     "JetsamPriority": 70
+    },
+    "com.apple.tcpdump.server": {
+     "JetsamPriority": 180
+    },
+    "com.apple.telephonyutilities.callservicesd": {
+     "ActiveSoftMemoryLimit": 32,
+     "InactiveHardMemoryLimit": 16,
+     "JetsamPriority": 180
+    },
+    "com.apple.telnetd": {
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.terminusd": {
+     "ActiveSoftMemoryLimit": 15,
+     "JetsamPriority": 140
+    },
+    "com.apple.testmanagerd": {
+     "ActiveSoftMemoryLimit": 40,
+     "InactiveHardMemoryLimit": 40,
+     "JetsamPriority": 140
+    },
+    "com.apple.testrund": {
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.apple.thermalmonitord": {
+     "JetsamPriority": 180
+    },
+    "com.apple.threadradiod": {
+     "JetsamPriority": 140
+    },
+    "com.apple.timed": {
+     "JetsamPriority": 140
+    },
+    "com.apple.timezoneupdates.tzd": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.tipsd": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.touchsetupd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.translationd": {
+     "ActiveSoftMemoryLimit": 450,
+     "InactiveHardMemoryLimit": 35,
+     "JetsamPriority": 70
+    },
+    "com.apple.transparencyd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 7
+    },
+    "com.apple.triald": {
+     "ActiveSoftMemoryLimit": 7,
+     "InactiveHardMemoryLimit": 6
+    },
+    "com.apple.trieste.DeviceRPCDaemon": {
+     "JetsamPriority": 180
+    },
+    "com.apple.trustd": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 140
+    },
+    "com.apple.uiautomationd.mobile": {
+     "ActiveSoftMemoryLimit": 35,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 35
+    },
+    "com.apple.uikit.eyedropperd": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 8,
+     "JetsamPriority": 90
+    },
+    "com.apple.videosubscriptionsd": {
+     "ActiveSoftMemoryLimit": 8
+    },
+    "com.apple.voiced": {
+     "ActiveSoftMemoryLimit": 39,
+     "InactiveHardMemoryLimit": 39,
+     "JetsamPriority": 140
+    },
+    "com.apple.voicemail.vmd": {
+     "ActiveSoftMemoryLimit": 7,
+     "InactiveHardMemoryLimit": 7,
+     "JetsamPriority": 140
+    },
+    "com.apple.voicememod": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.wakemonitor": {
+     "JetsamPriority": 180
+    },
+    "com.apple.watchdogd": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 180
+    },
+    "com.apple.watchlistd": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.webinspectord": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 140
+    },
+    "com.apple.wifi.apple80211": {
+     "JetsamPriority": 180
+    },
+    "com.apple.wifi.hostapd": {
+     "JetsamPriority": 180
+    },
+    "com.apple.wifi.wapic": {
+     "JetsamPriority": 180
+    },
+    "com.apple.wifiFirmwareLoader": {
+     "JetsamPriority": 180
+    },
+    "com.apple.wifiFirmwareLoaderLegacy": {
+     "JetsamPriority": 180
+    },
+    "com.apple.wifianalyticsd": {
+     "ActiveSoftMemoryLimit": 11,
+     "InactiveHardMemoryLimit": 11
+    },
+    "com.apple.wifid": {
+     "ActiveSoftMemoryLimit": 17,
+     "InactiveHardMemoryLimit": 11,
+     "JetsamPriority": 140
+    },
+    "com.apple.wifivelocityd": {
+     "ActiveSoftMemoryLimit": 9
+    },
+    "com.apple.wirelessproxd": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 180
+    },
+    "com.apple.xpc.roleaccountd": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 12
+    },
+    "com.dropbear.sshd": {
+     "EnergyEfficiencyMode": "UserInterface",
+     "JetsamPriority": 180
+    },
+    "com.dropbear.sshd2": {
+     "ActiveSoftMemoryLimit": 15,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 180
+    },
+    "com.openssh.sshd": {
+     "ActiveSoftMemoryLimit": 15,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 180
+    },
+    "com.openssh.sshd2": {
+     "ActiveSoftMemoryLimit": 15,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 180
+    }
+   }
+  },
+  "DriverKit": {
+   "Default": {
+    "Global": {}
+   },
+   "Override": {
+    "Global": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.DriverKit.AppleUserECM": {
+     "ActiveSoftMemoryLimit": 13,
+     "InactiveHardMemoryLimit": 13
+    },
+    "com.apple.DriverKit.AppleUserECMData": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6
+    },
+    "com.apple.bcmwlan": {
+     "ActiveSoftMemoryLimit": 36,
+     "InactiveHardMemoryLimit": 36
+    },
+    "com.apple.driverkit.AppleUserHIDDrivers": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6
+    }
+   }
+  },
+  "Extension": {
+   "Default": {
+    "Global": {}
+   },
+   "Override": {
+    "Global": {
+     "ActiveHardMemoryLimit": 6,
+     "EnablePressuredExit": false,
+     "InactiveHardMemoryLimit": 6,
+     "ThreadLimit": 32
+    },
+    "com.apple.AppSSO.idp-extension": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.AppleMediaServicesUI.EngagementViewExtension": {
+     "ActiveHardMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200
+    },
+    "com.apple.AudioUnit": {
+     "ActiveHardMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 90
+    },
+    "com.apple.AudioUnit-UI": {
+     "ActiveHardMemoryLimit": -1,
+     "ActiveSoftMemoryLimit": 1024,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 1024,
+     "JetsamPriority": 90
+    },
+    "com.apple.AutomatedDeviceEnrollment.adddevices": {
+     "ActiveHardMemoryLimit": 70,
+     "InactiveHardMemoryLimit": 70
+    },
+    "com.apple.DocumentManager.Service": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.DocumentManagerUICore.RecentsAppPopover": {
+     "ActiveHardMemoryLimit": 32,
+     "InactiveHardMemoryLimit": 32,
+     "JetsamPriority": 90
+    },
+    "com.apple.ExternalAccessory.WACUI": {
+     "ActiveHardMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 90
+    },
+    "com.apple.FamilyControls.activity-picker": {
+     "ActiveHardMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.HomeKit.extension.Matter": {
+     "ActiveHardMemoryLimit": 80,
+     "InactiveHardMemoryLimit": 80
+    },
+    "com.apple.HomePlatformSettingsUI.ViewService": {
+     "ActiveHardMemoryLimit": 30
+    },
+    "com.apple.ManagedSettingsUI.shield-configuration-service": {
+     "ActiveHardMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 90
+    },
+    "com.apple.PassKit.issuer-provisioning": {
+     "ActiveHardMemoryLimit": 55,
+     "InactiveHardMemoryLimit": 55
+    },
+    "com.apple.PassKit.issuer-provisioning.authorization": {
+     "ActiveHardMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.Safari.content-blocker": {
+     "ActiveHardMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.Safari.sharedlinks-service": {
+     "ActiveHardMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6
+    },
+    "com.apple.Safari.web-extension": {
+     "ActiveHardMemoryLimit": 80,
+     "InactiveHardMemoryLimit": 80
+    },
+    "com.apple.SoundScapesViewServices.ViewService": {
+     "ActiveHardMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 25
+    },
+    "com.apple.VideoSubscriberAccount.AuthenticationViewService": {
+     "ActiveHardMemoryLimit": 55,
+     "InactiveHardMemoryLimit": 55,
+     "JetsamPriority": 90
+    },
+    "com.apple.amsengagementd-extension": {
+     "ActiveHardMemoryLimit": 125,
+     "InactiveHardMemoryLimit": 125
+    },
+    "com.apple.amsutility-extension": {
+     "ActiveHardMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.app.non-ui-extension": {
+     "ActiveHardMemoryLimit": 240,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 100
+    },
+    "com.apple.app.non-ui-extension.multiple-instances": {
+     "ActiveHardMemoryLimit": 240,
+     "InactiveHardMemoryLimit": 60,
+     "JetsamPriority": 100
+    },
+    "com.apple.app.ui-extension.multiple-instances": {
+     "ActiveHardMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 400,
+     "JetsamPriority": 90
+    },
+    "com.apple.appintents-extension": {
+     "ActiveHardMemoryLimit": 150,
+     "InactiveHardMemoryLimit": 150
+    },
+    "com.apple.appstored-services.testflight": {
+     "ActiveHardMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.ar.viewer": {
+     "ActiveHardMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 90
+    },
+    "com.apple.authentication-services-account-authentication-modification-ui": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.authentication-services-credential-provider-ui": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.authentication-services-helper-extension-ui": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.broadcast-services": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.broadcast-services-setupui": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.broadcast-services-upload": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.broadcast-services-upload-ui": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.calendar.virtualconference": {
+     "ActiveHardMemoryLimit": 9,
+     "InactiveHardMemoryLimit": 9
+    },
+    "com.apple.callkit.call-directory": {
+     "ActiveHardMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.contact-view": {
+     "ActiveHardMemoryLimit": 600,
+     "InactiveHardMemoryLimit": 600,
+     "JetsamPriority": 90
+    },
+    "com.apple.corecdp.ui-collectors": {
+     "ActiveHardMemoryLimit": 45,
+     "InactiveHardMemoryLimit": 45
+    },
+    "com.apple.ctk-tokens": {
+     "JetsamPriority": 90
+    },
+    "com.apple.datadetectors.previewcontent": {
+     "ActiveHardMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 90
+    },
+    "com.apple.deviceactivityui.report-extension": {
+     "ActiveHardMemoryLimit": 100,
+     "InactiveHardMemoryLimit": 100
+    },
+    "com.apple.deviceactivityui.report-service": {
+     "ActiveHardMemoryLimit": 35,
+     "InactiveHardMemoryLimit": 35
+    },
+    "com.apple.diagnosticextensions-service": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.diagnostics-reporter-service": {
+     "ActiveHardMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 100
+    },
+    "com.apple.diagnostics-restricted-service": {
+     "ActiveHardMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 400,
+     "JetsamPriority": 100
+    },
+    "com.apple.diagnostics-restricted-ui-service": {
+     "ActiveHardMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 400,
+     "JetsamPriority": 100
+    },
+    "com.apple.diagnostics-service": {
+     "ActiveHardMemoryLimit": 40,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 100
+    },
+    "com.apple.diagnostics-ui-service": {
+     "ActiveHardMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 100
+    },
+    "com.apple.feedback.drafting-extension": {
+     "ActiveHardMemoryLimit": 250,
+     "InactiveHardMemoryLimit": 250,
+     "JetsamPriority": 100
+    },
+    "com.apple.fileprovider-actionsui": {
+     "ActiveHardMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200,
+     "JetsamPriority": 90
+    },
+    "com.apple.fileprovider-nonui": {
+     "ActiveHardMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 90
+    },
+    "com.apple.fileprovider-ui": {
+     "ActiveHardMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200,
+     "JetsamPriority": 90
+    },
+    "com.apple.followup-extension": {
+     "ActiveHardMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 90
+    },
+    "com.apple.gamecenter-services": {
+     "ActiveHardMemoryLimit": 600,
+     "InactiveHardMemoryLimit": 600,
+     "JetsamPriority": 90
+    },
+    "com.apple.geoservices.mapdata": {
+     "ActiveHardMemoryLimit": -1,
+     "ActiveSoftMemoryLimit": 150,
+     "InactiveHardMemoryLimit": 150
+    },
+    "com.apple.groupactivities": {
+     "ActiveHardMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.iCloudQuotaUI.remote-extension": {
+     "ActiveHardMemoryLimit": 140,
+     "InactiveHardMemoryLimit": 140
+    },
+    "com.apple.identitylookup.classification-ui": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 90
+    },
+    "com.apple.identitylookup.message-filter": {
+     "ActiveHardMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.imessage-apps-host": {
+     "ActiveHardMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 90
+    },
+    "com.apple.intents-service": {
+     "ActiveHardMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.intents-ui-service": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120
+    },
+    "com.apple.internal.springboard.app-popover": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.internal.springboard.cfusernotification": {
+     "ActiveHardMemoryLimit": 360,
+     "InactiveHardMemoryLimit": 360,
+     "JetsamPriority": 90
+    },
+    "com.apple.keyboard-service": {
+     "ActiveHardMemoryLimit": 77,
+     "InactiveHardMemoryLimit": 77,
+     "JetsamPriority": 80
+    },
+    "com.apple.location.push.service": {
+     "ActiveHardMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24,
+     "JetsamPriority": 90
+    },
+    "com.apple.markup-private": {
+     "ActiveHardMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 400,
+     "JetsamPriority": 90
+    },
+    "com.apple.matter.support.extension.device-setup": {
+     "ActiveHardMemoryLimit": 80,
+     "InactiveHardMemoryLimit": 80
+    },
+    "com.apple.media-picker": {
+     "ActiveHardMemoryLimit": 650,
+     "InactiveHardMemoryLimit": 650
+    },
+    "com.apple.message-payload-provider": {
+     "ActiveHardMemoryLimit": 700,
+     "InactiveHardMemoryLimit": 700,
+     "JetsamPriority": 90
+    },
+    "com.apple.message-payload-provider.highmemory": {
+     "ActiveHardMemoryLimit": 1000,
+     "InactiveHardMemoryLimit": 1000,
+     "JetsamPriority": 90
+    },
+    "com.apple.ml-extension": {
+     "ActiveHardMemoryLimit": -1,
+     "ActiveSoftMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 400
+    },
+    "com.apple.mlruntime.extension-point-high": {
+     "ActiveHardMemoryLimit": -1,
+     "ActiveSoftMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 400
+    },
+    "com.apple.mlruntime.extension-point-low": {
+     "ActiveHardMemoryLimit": -1,
+     "ActiveSoftMemoryLimit": 100,
+     "InactiveHardMemoryLimit": 100
+    },
+    "com.apple.mlruntime.extension-point-ondemand": {
+     "ActiveHardMemoryLimit": -1,
+     "ActiveSoftMemoryLimit": 74,
+     "InactiveHardMemoryLimit": 74
+    },
+    "com.apple.mlruntime.extension-point-restricted": {
+     "ActiveHardMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 25
+    },
+    "com.apple.mobilenotes.extension": {
+     "ActiveHardMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 90
+    },
+    "com.apple.mobileslideshow.PhotosFileProvider": {
+     "ActiveHardMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 25
+    },
+    "com.apple.mobileslideshow.photo-picker": {
+     "ActiveHardMemoryLimit": 250,
+     "InactiveHardMemoryLimit": 250
+    },
+    "com.apple.networkextension.app-proxy": {
+     "ActiveHardMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 140
+    },
+    "com.apple.networkextension.app-push": {
+     "ActiveHardMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.networkextension.dns-proxy": {
+     "ActiveHardMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 140
+    },
+    "com.apple.networkextension.filter-control": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.networkextension.filter-data": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 140
+    },
+    "com.apple.networkextension.packet-tunnel": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 140
+    },
+    "com.apple.pdfkit-private": {
+     "ActiveHardMemoryLimit": 650,
+     "InactiveHardMemoryLimit": 650
+    },
+    "com.apple.people-picker": {
+     "ActiveHardMemoryLimit": 600,
+     "InactiveHardMemoryLimit": 600,
+     "JetsamPriority": 90
+    },
+    "com.apple.photo-editing": {
+     "ActiveHardMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 400,
+     "JetsamPriority": 90
+    },
+    "com.apple.posterkit.provider": {
+     "ActiveHardMemoryLimit": -1,
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15,
+     "PosterProvider_EditingSoftMemoryLimit": -1,
+     "PosterProvider_Rendering_EntitledSoftMemoryLimit": 200,
+     "PosterProvider_Rendering_NominalSoftMemoryLimit": 30,
+     "PosterProvider_Rendering_PhotosSoftMemoryLimit": 250,
+     "PosterProvider_Updating_EntitledSoftMemoryLimit": 30,
+     "PosterProvider_Updating_PhotosSoftMemoryLimit": 250
+    },
+    "com.apple.private.CoreBluetoothUI.BTDevicePicker": {
+     "ActiveHardMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20,
+     "JetsamPriority": 90
+    },
+    "com.apple.private.Safari.AppleConnect": {
+     "ActiveHardMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 90
+    },
+    "com.apple.private.sidecarui-service": {
+     "ActiveHardMemoryLimit": 400,
+     "InactiveHardMemoryLimit": 400,
+     "JetsamPriority": 90
+    },
+    "com.apple.private.system-paper": {
+     "ActiveHardMemoryLimit": 270,
+     "InactiveHardMemoryLimit": 270
+    },
+    "com.apple.private.translation-ui": {
+     "ActiveHardMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 90
+    },
+    "com.apple.private.voiceshortcuts-ui": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 90
+    },
+    "com.apple.quicklook.extension.preview": {
+     "ActiveHardMemoryLimit": 650,
+     "InactiveHardMemoryLimit": 650
+    },
+    "com.apple.quicklook.preview": {
+     "ActiveHardMemoryLimit": 100,
+     "InactiveHardMemoryLimit": 100,
+     "JetsamPriority": 90
+    },
+    "com.apple.quicklook.preview.highmemory": {
+     "ActiveHardMemoryLimit": 600,
+     "InactiveHardMemoryLimit": 600,
+     "JetsamPriority": 90
+    },
+    "com.apple.quicklook.thumbnail": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 100
+    },
+    "com.apple.quicklook.thumbnail.highmemory": {
+     "ActiveHardMemoryLimit": 350,
+     "InactiveHardMemoryLimit": 350,
+     "JetsamPriority": 90
+    },
+    "com.apple.quicklook.thumbnail.secure": {
+     "ActiveHardMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 100
+    },
+    "com.apple.screen-recorder-services": {
+     "ActiveHardMemoryLimit": 55,
+     "InactiveHardMemoryLimit": 55,
+     "JetsamPriority": 90
+    },
+    "com.apple.screentime.web-service": {
+     "ActiveHardMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.sensorkit.auth": {
+     "ActiveHardMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.services": {
+     "ActiveHardMemoryLimit": 16,
+     "InactiveHardMemoryLimit": 16,
+     "JetsamPriority": 90
+    },
+    "com.apple.share-services": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.social.ui-authenticators": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.sociallayer.conversation": {
+     "ActiveHardMemoryLimit": 70,
+     "InactiveHardMemoryLimit": 70
+    },
+    "com.apple.spotlight.import": {
+     "ActiveHardMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.spotlight.index": {
+     "ActiveHardMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6
+    },
+    "com.apple.storekit.cloud-service-setup": {
+     "ActiveHardMemoryLimit": 450,
+     "InactiveHardMemoryLimit": 450,
+     "JetsamPriority": 90
+    },
+    "com.apple.storekit.product-page": {
+     "ActiveHardMemoryLimit": 230,
+     "InactiveHardMemoryLimit": 230,
+     "JetsamPriority": 90
+    },
+    "com.apple.storekit.store": {
+     "ActiveHardMemoryLimit": 230,
+     "InactiveHardMemoryLimit": 230,
+     "JetsamPriority": 90
+    },
+    "com.apple.taptoradar-extension": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120,
+     "JetsamPriority": 90
+    },
+    "com.apple.ui-services": {
+     "ActiveHardMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 90
+    },
+    "com.apple.usernotifications.content-extension": {
+     "ActiveHardMemoryLimit": 120,
+     "InactiveHardMemoryLimit": 120
+    },
+    "com.apple.usernotifications.service": {
+     "ActiveHardMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.watchkit": {
+     "ActiveHardMemoryLimit": 37,
+     "InactiveHardMemoryLimit": 37,
+     "JetsamPriority": 100
+    },
+    "com.apple.widget-extension": {
+     "ActiveHardMemoryLimit": 28,
+     "InactiveHardMemoryLimit": 28,
+     "JetsamPriority": 90
+    },
+    "com.apple.widgetkit-extension": {
+     "ActiveHardMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30
+    }
+   }
+  },
+  "System": {
+   "Default": {
+    "Global": {}
+   },
+   "Override": {
+    "Global": {
+     "DarkBootSystemUIHardLimit": 110,
+     "KernelHighWaterMark": 80,
+     "UserReclaimableLimit": 55
+    }
+   }
+  },
+  "SystemApp": {
+   "Default": {
+    "Global": {}
+   },
+   "Override": {
+    "Global": {
+     "HardPortLimit": 65536,
+     "LogicalWritesLimit": 1024,
+     "SoftPortLimit": 32768,
+     "ThreadLimit": 32
+    },
+    "com.apple.InCallService": {
+     "ThreadLimit": 64
+    },
+    "com.apple.SharingViewService": {
+     "ActiveSoftMemoryLimit": 540,
+     "InactiveHardMemoryLimit": 540
+    },
+    "com.apple.Spotlight": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveSoftMemoryLimit": 55
+    },
+    "com.apple.siri": {
+     "InactiveSoftMemoryLimit": 250,
+     "JetsamPriority": 150
+    }
+   }
+  },
+  "SystemXPCService": {
+   "Default": {
+    "Global": {},
+    "com.apple.datamigrator": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.migrationpluginwrapper": {
+     "EnablePressuredExit": false
+    }
+   },
+   "Override": {
+    "Global": {
+     "ActiveSoftMemoryLimit": 6,
+     "EnergyEfficiencyMode": "Efficient",
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 40,
+     "ThreadLimit": 32
+    },
+    "com.apple.AMPIDService": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.AXMediaUtilitiesService": {
+     "ActiveSoftMemoryLimit": 149,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 10,
+     "JetsamPriority": 140
+    },
+    "com.apple.DASDelegateService": {
+     "ActiveSoftMemoryLimit": 8,
+     "InactiveHardMemoryLimit": 8
+    },
+    "com.apple.FilesystemMetadataSnapshotService": {
+     "ActiveSoftMemoryLimit": 250,
+     "InactiveHardMemoryLimit": 250
+    },
+    "com.apple.MapKit.SnapshotService": {
+     "ActiveSoftMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.MemojiImageRenderService": {
+     "ActiveSoftMemoryLimit": 100
+    },
+    "com.apple.MobileBackup.MBHelperService": {
+     "ActiveSoftMemoryLimit": 96,
+     "InactiveHardMemoryLimit": 5
+    },
+    "com.apple.MobileInstallationHelperService": {
+     "JetsamPriority": 140
+    },
+    "com.apple.MobileSoftwareUpdate.CleanupPreparePathService": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15
+    },
+    "com.apple.PerformanceTrace.PerformanceTraceService": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.UIKit.SecureControlService": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 10,
+     "JetsamPriority": 90
+    },
+    "com.apple.accessibility.AccessibilityUIServer": {
+     "ActiveSoftMemoryLimit": 70,
+     "EnergyEfficiencyMode": "UserInterface",
+     "InactiveHardMemoryLimit": 55,
+     "JetsamPriority": 90
+    },
+    "com.apple.accessibility.HearingMLHelperService": {
+     "ActiveSoftMemoryLimit": 250,
+     "InactiveHardMemoryLimit": 250
+    },
+    "com.apple.accessibility.mediaaccessibilityd": {
+     "ActiveHardMemoryLimit": 6,
+     "ActiveSoftMemoryLimit": -1
+    },
+    "com.apple.accounts.dom": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 20
+    },
+    "com.apple.audio.analytics.service": {
+     "JetsamPriority": 80
+    },
+    "com.apple.audio.toolbox.reporting.service": {
+     "JetsamPriority": 80
+    },
+    "com.apple.datamigrator": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 180
+    },
+    "com.apple.iBooks.BookDataStoreService": {
+     "ActiveSoftMemoryLimit": 10,
+     "InactiveHardMemoryLimit": 7
+    },
+    "com.apple.imdpersistence.IMDPersistenceAgent": {
+     "ActiveSoftMemoryLimit": 36,
+     "InactiveHardMemoryLimit": 36
+    },
+    "com.apple.migrationpluginwrapper": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 180
+    },
+    "com.apple.mobilenotes.datastore": {
+     "ActiveSoftMemoryLimit": 40,
+     "JetsamPriority": 80
+    },
+    "com.apple.siri-distributed-evaluation": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.siri.ClientFlow.ClientScripter": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.siri.context.service": {
+     "ActiveHardMemoryLimit": 15,
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": 10
+    }
+   }
+  },
+  "XPCService": {
+   "Default": {
+    "Global": {},
+    "com.apple.MobileAccessoryUpdater.AppleEmbeddedAccessoryUpdater": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.MobileAccessoryUpdater.AppleSTDP2700BootstrapService": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.MobileAccessoryUpdater.EAUpdaterService": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.MobileAccessoryUpdater.GenericKextUpdaterService": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.MobileAccessoryUpdater.StandaloneHIDAudService": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.MobileAccessoryUpdater.USBCAccessoryUpdaterService": {
+     "EnablePressuredExit": false
+    },
+    "com.apple.WebKit.GPU": {
+     "MallocNanoZone": false,
+     "MallocSpaceEfficient": false
+    },
+    "com.apple.WebKit.GPU.Development": {
+     "MallocNanoZone": false,
+     "MallocSpaceEfficient": false
+    }
+   },
+   "Override": {
+    "Global": {
+     "ActiveSoftMemoryLimit": 6,
+     "InactiveHardMemoryLimit": 6,
+     "JetsamPriority": 40,
+     "ThreadLimit": 32
+    },
+    "com.apple.AGXCompilerService": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.AGXCompilerService-S2A8": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.AppleMediaServicesUIDynamicService": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12,
+     "JetsamPriority": 90
+    },
+    "com.apple.CallKit.CallDirectory": {
+     "ActiveSoftMemoryLimit": 60
+    },
+    "com.apple.CallKit.CallDirectoryMaintenance": {
+     "ActiveSoftMemoryLimit": 60
+    },
+    "com.apple.FinHealth.FinHealthXPCServices": {
+     "ActiveSoftMemoryLimit": 8
+    },
+    "com.apple.HRTFEnrollmentService": {
+     "ActiveSoftMemoryLimit": 1000,
+     "InactiveHardMemoryLimit": 1000
+    },
+    "com.apple.LinkPresentation.LinkSnapshotGeneratorService": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.MTLCompilerService": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.MediaPlayer.RemotePlayerService": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.MessagesAirlockService": {
+     "ActiveSoftMemoryLimit": 65,
+     "InactiveHardMemoryLimit": 65
+    },
+    "com.apple.MessagesBlastDoorService": {
+     "ActiveSoftMemoryLimit": 65,
+     "InactiveHardMemoryLimit": 65
+    },
+    "com.apple.MobileAccessoryUpdater.AppleEmbeddedAccessoryUpdater": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 120
+    },
+    "com.apple.MobileAccessoryUpdater.AppleSTDP2700BootstrapService": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 120
+    },
+    "com.apple.MobileAccessoryUpdater.EAUpdaterService": {
+     "ActiveSoftMemoryLimit": 35,
+     "InactiveHardMemoryLimit": 35,
+     "JetsamPriority": 120
+    },
+    "com.apple.MobileAccessoryUpdater.GenericKextUpdaterService": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50,
+     "JetsamPriority": 120
+    },
+    "com.apple.MobileAccessoryUpdater.StandaloneHIDAudService": {
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": -1,
+     "JetsamPriority": 120
+    },
+    "com.apple.MobileAccessoryUpdater.USBCAccessoryUpdaterService": {
+     "ActiveSoftMemoryLimit": 15,
+     "InactiveHardMemoryLimit": 15,
+     "JetsamPriority": 120
+    },
+    "com.apple.MobileSoftwareUpdate.UpdateBrainService": {
+     "ActiveSoftMemoryLimit": 256,
+     "InactiveHardMemoryLimit": 256
+    },
+    "com.apple.NTKFaceSnapshotService": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.PassKitServicesXPCService": {
+     "ActiveSoftMemoryLimit": 14,
+     "InactiveHardMemoryLimit": 14
+    },
+    "com.apple.PerfPowerServicesSignpostReader": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.Photos.CPLDiagnose": {
+     "ActiveSoftMemoryLimit": 20
+    },
+    "com.apple.Photos.MultiLibrary": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    },
+    "com.apple.STExtractionService": {
+     "ActiveSoftMemoryLimit": 60,
+     "InactiveHardMemoryLimit": 60
+    },
+    "com.apple.SafariServices.ContentBlockerLoader": {
+     "ActiveSoftMemoryLimit": 150,
+     "InactiveHardMemoryLimit": 150
+    },
+    "com.apple.Sharing.SharingHUDService": {
+     "ActiveSoftMemoryLimit": 35,
+     "InactiveHardMemoryLimit": 35
+    },
+    "com.apple.SharingXPCHelper": {
+     "ActiveSoftMemoryLimit": 18,
+     "InactiveHardMemoryLimit": 16,
+     "JetsamPriority": 90
+    },
+    "com.apple.SpeechRecognitionCore.speechrecognitiond": {
+     "ActiveSoftMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200,
+     "JetsamPriority": 90
+    },
+    "com.apple.StreamingUnzipService": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 25,
+     "JetsamPriority": 140
+    },
+    "com.apple.UARPUpdaterServiceLegacyAudio": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20
+    },
+    "com.apple.WebKit.GPU": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 90
+    },
+    "com.apple.WebKit.GPU.Development": {
+     "ActiveSoftMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200,
+     "JetsamPriority": 90
+    },
+    "com.apple.WebKit.Networking": {
+     "ActiveSoftMemoryLimit": 840,
+     "InactiveHardMemoryLimit": 840,
+     "JetsamPriority": 90
+    },
+    "com.apple.WebKit.Networking.Development": {
+     "ActiveSoftMemoryLimit": 840,
+     "InactiveHardMemoryLimit": 840,
+     "JetsamPriority": 90
+    },
+    "com.apple.WebKit.Storage": {
+     "ActiveSoftMemoryLimit": 840,
+     "InactiveHardMemoryLimit": 840,
+     "JetsamPriority": 90
+    },
+    "com.apple.WebKit.Storage.Development": {
+     "ActiveSoftMemoryLimit": 840,
+     "InactiveHardMemoryLimit": 840,
+     "JetsamPriority": 90
+    },
+    "com.apple.WebKit.WebContent": {
+     "ActiveSoftMemoryLimit": 1536,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 1536,
+     "JetsamPriority": 90,
+     "ThreadLimit": 64
+    },
+    "com.apple.WebKit.WebContent.CaptivePortal": {
+     "ActiveSoftMemoryLimit": 1536,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 1536,
+     "JetsamPriority": 90,
+     "ThreadLimit": 64
+    },
+    "com.apple.WebKit.WebContent.CaptivePortal.xpc": {
+     "ActiveSoftMemoryLimit": 1536,
+     "InactiveHardMemoryLimit": -1,
+     "InactiveSoftMemoryLimit": 1536,
+     "JetsamPriority": 90,
+     "ThreadLimit": 64
+    },
+    "com.apple.WebKit.WebContent.Development": {
+     "ActiveSoftMemoryLimit": 1536,
+     "InactiveHardMemoryLimit": 1536,
+     "JetsamPriority": 90,
+     "ThreadLimit": 64
+    },
+    "com.apple.WorkflowKit.BackgroundShortcutRunner": {
+     "ActiveSoftMemoryLimit": 240,
+     "InactiveHardMemoryLimit": 30,
+     "JetsamPriority": 100
+    },
+    "com.apple.ZhuGeService": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20
+    },
+    "com.apple.avfaudio.devicetest.service": {
+     "ActiveSoftMemoryLimit": 12
+    },
+    "com.apple.diskimagescontroller": {
+     "ActiveSoftMemoryLimit": 96,
+     "InactiveHardMemoryLimit": 96
+    },
+    "com.apple.dt.DTScreenshotService": {
+     "ActiveSoftMemoryLimit": 60
+    },
+    "com.apple.dt.instruments.dtsecurity.xpc": {
+     "ActiveSoftMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200
+    },
+    "com.apple.filesystems.lifs.userfsd.UVFSService": {
+     "ActiveSoftMemoryLimit": 25,
+     "InactiveHardMemoryLimit": 25,
+     "JetsamPriority": 90
+    },
+    "com.apple.health.HealthPluginHostService": {
+     "ActiveSoftMemoryLimit": 24,
+     "InactiveHardMemoryLimit": 24
+    },
+    "com.apple.icloud.FMF.FMFMapXPCService": {
+     "ActiveHardMemoryLimit": 50,
+     "ActiveSoftMemoryLimit": -1,
+     "InactiveHardMemoryLimit": 35
+    },
+    "com.apple.imtranscoding.IMTranscoderAgent": {
+     "ActiveSoftMemoryLimit": 180,
+     "InactiveHardMemoryLimit": 10
+    },
+    "com.apple.mobilenotes.HTMLConverter": {
+     "ActiveSoftMemoryLimit": 75,
+     "InactiveHardMemoryLimit": 75
+    },
+    "com.apple.mobilenotes.LPPreviewGenerator": {
+     "ActiveSoftMemoryLimit": 30,
+     "InactiveHardMemoryLimit": 30
+    },
+    "com.apple.mscamerad-xpc": {
+     "ActiveSoftMemoryLimit": 110
+    },
+    "com.apple.network-quality.NetworkQualityXPC": {
+     "ActiveSoftMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200,
+     "JetsamPriority": 80
+    },
+    "com.apple.pvappidentityservice": {
+     "ActiveSoftMemoryLimit": 80,
+     "InactiveHardMemoryLimit": 80
+    },
+    "com.apple.siri.OpportuneSpeakingModelService": {
+     "ActiveSoftMemoryLimit": 12,
+     "InactiveHardMemoryLimit": 12
+    },
+    "com.apple.siri.embeddedspeech": {
+     "ActiveSoftMemoryLimit": 200,
+     "InactiveHardMemoryLimit": 200
+    },
+    "com.apple.speech.localspeechrecognition": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 300,
+     "JetsamPriority": 90
+    },
+    "com.apple.springboard.SBRendererService": {
+     "ActiveSoftMemoryLimit": 300,
+     "InactiveHardMemoryLimit": 16
+    },
+    "com.apple.tailspin.symbolicationserver": {
+     "ActiveSoftMemoryLimit": 50,
+     "JetsamPriority": 170
+    },
+    "com.apple.trial.TrialArchivingService": {
+     "ActiveSoftMemoryLimit": 20,
+     "InactiveHardMemoryLimit": 20
+    },
+    "com.apple.wifi.ThreeBarsXPCService": {
+     "ActiveSoftMemoryLimit": 50,
+     "InactiveHardMemoryLimit": 50
+    }
+   }
+  },
+  "iOSAppOnMac": {
+   "Default": {
+    "Global": {}
+   },
+   "Override": {
+    "Global": {}
+   }
+  }
+ }
+}

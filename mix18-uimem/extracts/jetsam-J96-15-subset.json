@@ -1,0 +1,21 @@
+{
+  "J96_1588_iPad_mini4_A8_2GB": {
+    "PListDevice": {"WordSize": "64b", "ScreenSize": "2048x1536", "MemoryCapacity": "2048", "ProductType": "iPad"},
+    "Global": {"DarkBootSystemUIHardLimit": 90, "KernelHighWaterMark": 86, "UserReclaimableLimit": 55},
+    "SpringBoard": {"ActiveSoftMemoryLimit": 315, "InactiveSoftMemoryLimit": 240, "EnergyEfficiencyMode": "UserInterface", "ThreadLimit": 512, "JetsamPriority": 16, "InactiveHardMemoryLimit": -1},
+    "mediaserverd": {"JetsamPriority": 14, "ActiveSoftMemoryLimit": -1, "EnergyEfficiencyMode": "UserInterface", "ThreadLimit": 512, "InactiveHardMemoryLimit": 75},
+    "WebKit_GPU": {"ActiveSoftMemoryLimit": 200, "JetsamPriority": 9, "InactiveHardMemoryLimit": 200},
+    "WebContent": {"ActiveSoftMemoryLimit": -1, "InactiveSoftMemoryLimit": -1, "JetsamPriority": 9, "ThreadLimit": 64, "InactiveHardMemoryLimit": -1},
+    "_note": "Extrait du rootfs iPad 15.8.8 (098-68727-067.dmg, iPad_64bit_TouchID 19H422) avant démontage par l'agent parallèle. Identique pour J81 (iPad Air 2, A8X, 2 Go). Les 4 plists J81/J82/J96/J97 = des iPads A8/A8X 2 Go — la référence Apple la plus proche d'un n61@18."
+  },
+  "iTunes_API_2026_12_08": {
+    "YouTube_544007664": {"version": "21.49.5", "minimumOsVersion": "17.0", "features": "iosUniversal", "fileSizeBytes": 407624704, "iPhone6_listed": true},
+    "YouTubeMusic_1017492454": {"version": "9.49", "minimumOsVersion": "17.0", "features": "iosUniversal", "fileSizeBytes": 305572864, "iPhone6_listed": true},
+    "_note": "itunes.apple.com/lookup country=us, 8 déc 2026. iosUniversal = app universelle iPhone+iPad. supportedDevices liste iPhone6 et ~170 refs iPad."
+  },
+  "SpringBoard_plists_mesures": {
+    "_iPad_1588_rootfs": {"DefaultIconState.plist": {"buttonBar": ["com.apple.MobileSMS", "com.apple.mobilesafari", "com.apple.Music", "com.apple.mobilemail", "com.apple.mobilecal", "com.apple.mobileslideshow", "com.apple.mobilenotes"], "_dock_items": 7, "_page0_rows": 17, "_page1_rows": 12}, "DefaultIconState~ipad.plist": {"_note": "sur le rootfs iPad, la plist SANS suffixe = layout iPhone (dock 4 : Phone/Safari/SMS/Music), la ~ipad = layout iPad (dock 7). Sélection par idiome au runtime."}},
+    "_iPhone_16716_D21_rootfs": {"DefaultIconState-375w-667h~iphone.plist": {"buttonBar": ["com.apple.mobilephone", "com.apple.mobilesafari", "com.apple.MobileSMS", "com.apple.Music"], "_dock_items": 4, "_page0_rows": 18, "_page1_rows": 15, "_note": "la nomenclature ~iphone et la plist 375w-667h EXISTENT encore en 16.7.16 (contrairement à ce qu'écrit RAPPORT-COMPAT §7 d'après le 15.8.8, qui est un rootfs iPad)"}, "DefaultModuleSettings~iphone.plist": "présent dans ControlCenterUI.framework du D21 16.7.16", "Library_Wallpaper": "6,4 Mo, aucun HEIC (Collections + Stills/Any + DefaultWallpapers~iphone.plist)"},
+    "_D21_16_daemon_plists": 491
+  }
+}
