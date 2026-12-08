@@ -1,0 +1,276 @@
+diff --git a/core/apfs.py b/core/apfs.py
+index ae6998d..ae52810 100644
+--- a/core/apfs.py
++++ b/core/apfs.py
+@@ -158,13 +158,23 @@ class Apfs:
+         This workflow supports native slices s1/s2/s3 followed only by the
+         named SystemB/DataB pair. A matching slice number alone is not enough
+         to authorize clearing a volume that may belong to another setup.
++
++        DataB may live on s5 (fresh install) or s6: on n61 the first DataB
++        (created 2026-12-08 in the pre-erase ramdisk) was wrapped against the
++        BAG1 that iOS 12 "Erase All Content and Settings" later regenerated,
++        orphaning its volume key forever (mount EPERM even with a live SEP).
++        The replacement DataB was created in the live ramdisk and newfs_apfs
++        appended it after the inert orphan, on s6. The orphan keeps role 0 and
++        is never mounted by anyone; it is tolerated but not validated.
+         """
+         mounts = self.ctx.t["mounts"]
+-        if (mounts.get("system12"), mounts.get("system_b"), mounts.get("data_b")) != (1, 4, 5):
+-            log.die("This installer supports only SystemA=s1, SystemB=s4 and DataB=s5")
++        if (mounts.get("system12"), mounts.get("system_b")) != (1, 4) or mounts.get("data_b") not in (5, 6):
++            log.die("This installer supports only SystemA=s1, SystemB=s4 and DataB=s5 (or s6)")
++        data_b = mounts["data_b"]
+         volumes = self.volumes()
+         indices = [index for index, _, _ in volumes]
+-        if indices not in ([1, 2, 3], [1, 2, 3, 4], [1, 2, 3, 4, 5]):
++        allowed = ([1, 2, 3], [1, 2, 3, 4], list(range(1, data_b + 1)))
++        if indices not in allowed:
+             log.die(f"Unsupported APFS volume layout: {indices}; expected native s1/s2/s3 and optional SystemB/DataB")
+         device_indices = sorted(int(match.group(1)) for path in self.ssh.slices()
+                                 if (match := re.fullmatch(r"/dev/disk0s1s([0-9]+)", path)))
+@@ -174,8 +184,8 @@ class Apfs:
+             if not self.checksum_ok(superblock):
+                 log.die(f"s{index} has an invalid superblock checksum; refusing installation writes")
+         by_index = {index: superblock for index, _, superblock in volumes}
+-        expected_names = {3: "Baseband Data", 4: "SystemB", 5: "DataB"}
+-        allowed_roles = {3: (0, 0x80), 4: (0, 0x1), 5: (0, 0x40)}
++        expected_names = {3: "Baseband Data", 4: "SystemB", data_b: "DataB"}
++        allowed_roles = {3: (0, 0x80), 4: (0, 0x1), data_b: (0, 0x40)}
+         for index, expected in expected_names.items():
+             if index not in by_index:
+                 continue
+@@ -185,7 +195,7 @@ class Apfs:
+             if name != expected or role not in allowed_roles[index]:
+                 log.die(f"s{index} is {name!r} with role 0x{role:x}; expected {expected!r}. "
+                         "Refusing to reuse an unrelated or unsupported volume")
+-        if require_second_system and 5 not in by_index:
++        if require_second_system and (4 not in by_index or data_b not in by_index):
+             log.die("SystemB/DataB are not both present; run the volumes stage before writing the rootfs")
+         self.ctx.verify_device_system(self.ssh)
+         log.log("Validated native APFS layout and SystemB/DataB destinations")
+diff --git a/core/overlay.py b/core/overlay.py
+index 28505da..d971342 100644
+--- a/core/overlay.py
++++ b/core/overlay.py
+@@ -15,7 +15,7 @@ def parse_source(value):
+     kind = parts[0]
+     if kind == "device_s1" and len(parts) == 2:
+         return kind, None, parts[1]
+-    if kind == "ipsw" and len(parts) == 3 and parts[1] in ("n66", "n71", "j96"):
++    if kind == "ipsw" and len(parts) == 3 and parts[1] in ("n66", "n71", "j96", "n61"):
+         return kind, parts[1], parts[2]
+     if kind == "derive" and len(parts) == 2:
+         return kind, parts[1], None
+@@ -60,11 +60,18 @@ class SourceOverlay(Patch):
+ 
+     @staticmethod
+     def device_copy_command(item, source, dest):
++        # The ramdisk's BSD cp -n exits 1 (silently) whenever it declines to
++        # overwrite an existing file, so "everything already copied" and
++        # "real copy error" are indistinguishable at the shell level. Skip
++        # existing directories explicitly instead: copy-if-missing with a
++        # directory source either copies the whole tree (missing) or does
++        # nothing (present, exit 0); real I/O errors still propagate.
+         operation = {
+             "copy": 'if [ -d "$src" ]; then mkdir -p "$dst"; cp -a "$src/." "$dst/"; '
+                     'else mkdir -p "${dst%/*}"; cp -p "$src" "$dst"; fi',
+             "copy-if-missing":
+-                    'if [ -d "$src" ]; then mkdir -p "$dst"; cp -an "$src/." "$dst/"; '
++                    'if [ -d "$src" ]; then if [ ! -e "$dst" ]; then mkdir -p "$dst"; '
++                    'cp -a "$src/." "$dst/"; fi; '
+                     'elif [ ! -e "$dst" ]; then mkdir -p "${dst%/*}"; cp -p "$src" "$dst"; fi',
+         }.get(item.op)
+         if operation is None:
+diff --git a/core/ramdisk.py b/core/ramdisk.py
+index ea4be1f..b37ae4c 100644
+--- a/core/ramdisk.py
++++ b/core/ramdisk.py
+@@ -24,10 +24,19 @@ class Ramdisk:
+         self.port = ctx.t.get("ramdisk_port", 2222)
+         self.password = ctx.t.get("ramdisk_password", "alpine")
+         self._proxy = None
++        # ControlMaster: one authenticated connection multiplexed for every
++        # command. The ramdisk sshd stopped accepting new sessions after a
++        # burst of per-command connections (runs 1 and 3 died at superblock
++        # dd reads with "Permission denied"); muxing removes the per-command
++        # auth entirely.
++        self._ctl_path = f"/tmp/n61rd-{self.port}.sock"
+         self._ssh_base = [
+             ctx.tool("sshpass"), "-p", self.password, "ssh",
+             "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
+             "-o", "LogLevel=ERROR", "-o", "ConnectTimeout=10",
++            "-o", "ControlMaster=auto",
++            "-o", f"ControlPath={self._ctl_path}",
++            "-o", "ControlPersist=600",
+             "-p", str(self.port), "root@localhost",
+         ]
+ 
+@@ -58,6 +67,11 @@ class Ramdisk:
+         rd = self.ctx.t["ramdisk_dir"]
+         rd_dir = self.ctx.local(rd)
+         irecovery = self.ctx.tool("irecovery")
++        # A fresh ramdisk invalidates any leftover SSH master socket.
++        try:
++            os.unlink(self._ctl_path)
++        except FileNotFoundError:
++            pass
+ 
+         def img(name):
+             return os.path.join(rd_dir, f"{name}.img4")
+@@ -97,6 +111,13 @@ class Ramdisk:
+     def start_proxy(self):
+         if self._proxy and self._proxy.poll() is None:
+             return
++        # Self-heal: a previous flow that died mid-run leaves its iproxy
++        # child alive, holding this port forever (observed twice: root
++        # orphans on 2222 and 2224 killed the next run at bind time).
++        # We run as root, so kill any stale listener on our port first.
++        subprocess.run(["pkill", "-f", f"iproxy {self.port}:"],
++                       capture_output=True)
++        time.sleep(1)
+         # Do not reuse an arbitrary iproxy process: it may forward another
+         # port or another connected device, producing misleading SSH auth
+         # failures against the ramdisk.
+diff --git a/patches/rootfs/base_stream.py b/patches/rootfs/base_stream.py
+index 9ac51b7..2fc8c9d 100644
+--- a/patches/rootfs/base_stream.py
++++ b/patches/rootfs/base_stream.py
+@@ -39,18 +39,35 @@ class RootfsBaseStream(Patch):
+ 
+         # 4) Stream roughly 9 GB through a direct tar pipeline.
+         log.log("Streaming the rootfs (roughly 25 minutes)...")
++        # HFS+ source image hygiene: bsdtar emits AppleDouble `._*` files and
++        # HFS+ private metadata for FinderInfo/resource forks. The remote GNU
++        # tar discards those xattr headers anyway ("Ignoring unknown extended
++        # header keyword"), so on a 16 GB device they are pure block waste and
++        # can exhaust the APFS container mid-stream (observed: ENOSPC).
++        src_env = dict(os.environ, COPYFILE_DISABLE="1")
+         src_tar = subprocess.Popen(
+-            ["/usr/bin/tar", "-cpf", "-", "-C", mnt, "."],
+-            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
++            ["/usr/bin/tar", "-cpf", "-", "-C", mnt, ".",
++             "--exclude", "._*",
++             "--exclude", ".HFS+ Private Directory Data",
++             "--exclude", ".Trashes",
++             "--exclude", ".fseventsd"],
++            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=src_env)
+         dst = subprocess.Popen(
+             ssh.ssh_argv() + ["/usr/bin/tar --numeric-owner -xpf - -C /mnt6"],
+             stdin=src_tar.stdout, stderr=subprocess.PIPE)
+         src_tar.stdout.close()
+         _, err = dst.communicate()
+         src_tar.wait()
+-        if dst.returncode != 0 or src_tar.returncode != 0:
++        if dst.returncode == 0 and src_tar.returncode == 1:
++            # bsdtar exits 1 on non-fatal warnings even after writing the
++            # complete archive; when the remote tar extracted everything
++            # (dst=0) treat src=1 as a warning and let the post-stream
++            # key-file verification below decide (observed on run 9: full
++            # 200k-file tree extracted, flow died on this strict check).
++            log.warn(f"src tar exited 1 with dst=0; continuing — key files will be verified next")
++        elif dst.returncode != 0 or src_tar.returncode != 0:
+             log.die(f"Rootfs streaming failed (src={src_tar.returncode} dst={dst.returncode})\n"
+-                    f"{(err or b'').decode(errors='replace')[:2000]}")
++                    f"{(err or b'')[-2000:].decode(errors='replace')}")
+ 
+         # 5) Reconnect iproxy after streaming and verify key files.
+         ssh.ensure()
+diff --git a/patches/rootfs/n56_model_files.py b/patches/rootfs/n56_model_files.py
+index bad285d..5d75ab2 100644
+--- a/patches/rootfs/n56_model_files.py
++++ b/patches/rootfs/n56_model_files.py
+@@ -11,17 +11,25 @@ class RootfsNativeModelFiles(SourceOverlay):
+     def apply(self, ctx, art=None):
+         model = ctx.t["device"]["model"].upper()
+         short = model[:3]
++        native = ctx.t.get("native_profile", "n56")
+         paths = (
+             f"System/Library/LaunchDaemons/com.apple.jetsamproperties.{short}.plist",
+             f"usr/share/firmware/multitouch/{short}.mtprops",
+-            f"Library/Audio/Tunings/{short}",
+             f"System/Library/Frameworks/MediaToolbox.framework/{short}",
+             f"System/Library/PrivateFrameworks/ACTFramework.framework/{short}",
+             "System/Library/ProductDocuments/RegulatoryImages",
+         )
++        # On n61 the stock iOS 12 boot purges /Library on the system volume
++        # (observed after "Erase All Content and Settings" + a stock boot),
++        # so native audio tunings are sourced from the 16H88 rootfs image
++        # instead of the device mount. Other targets keep the device source.
++        tunings = f"Library/Audio/Tunings/{short}"
++        tunings_source = f"ipsw:{native}:{tunings}" if native == "n61" else "device_s1:" + tunings
+         self.items = tuple(SourceItem(source="device_s1:" + path, dest=path,
+                                       op="copy-if-missing", depends_on_signing=False)
+                            for path in paths) + (
++            SourceItem(source=tunings_source, dest=tunings,
++                       op="copy-if-missing", depends_on_signing=False),
+             SourceItem(source=f"device_s1:System/Library/Watchdog/ThermalMonitor.bundle/{model}.bundle/Info.plist",
+                        dest=f"System/Library/ThermalMonitor/{model}-Info.plist",
+                        op="copy-if-missing", depends_on_signing=False,
+diff --git a/patches/rootfs/set_roles.py b/patches/rootfs/set_roles.py
+index b79e0ec..d4580d0 100644
+--- a/patches/rootfs/set_roles.py
++++ b/patches/rootfs/set_roles.py
+@@ -14,7 +14,7 @@ class RootfsSetRoles(Patch):
+     feature = "core"
+     scope = "device"
+     requires = ("rootfs.finish",)
+-    note = "s4→System(0x1), s5→Data(0x40)"
++    note = "s4→System(0x1), DataB→Data(0x40) per profile roles"
+ 
+     def apply(self, ctx, art=None):
+         roles = {int(k): v for k, v in ctx.t["volumes"]["roles"].items()}
+diff --git a/targets/n61_ios13.py b/targets/n61_ios13.py
+index bd73670..48fb441 100644
+--- a/targets/n61_ios13.py
++++ b/targets/n61_ios13.py
+@@ -20,15 +20,20 @@ TARGET = {
+     # SystemB is slice 4; kairos changes iBEC root matching to disk0s1s4.
+     "root_part": 4,
+     # Create SystemB on s4 and DataB on s5 with role 0, then assign roles.
++    # 2026-12-08: the original DataB (s5) was created against the pre-erase
++    # BAG1; the iOS 12 erase regenerated BAG1 and orphaned its key (mount EPERM
++    # forever, proven with a live SEP). Its replacement was created in the
++    # live ramdisk by newfs_apfs, which appended after the inert orphan: DataB
++    # now lives on s6. s5 keeps role 0 and is never mounted.
+     "volumes": {
+         "create": ["SystemB", "DataB"],
+-        "roles": {3: 0x80, 4: 0x1, 5: 0x40},     # s4=System, s5=Data; each role is unique in the container.
++        "roles": {3: 0x80, 4: 0x1, 6: 0x40},     # s4=System, s6=Data; each role is unique in the container.
+     },
+     # Enable content protection for the second system by default.
+     "data_protection": "encrypted",
+-    "mounts": {"system_b": 4, "data_b": 5, "system12": 1},   # device slices mounted at /mnt6, /mnt7, /mnt1
++    "mounts": {"system_b": 4, "data_b": 6, "system12": 1},   # device slices mounted at /mnt6, /mnt7, /mnt1
+ 
+-    "ramdisk_port": 2222,
++    "ramdisk_port": 2224,
+     "ramdisk_password": "alpine",
+     "ramdisk_dir": "tools/SSHRD_Script/sshramdisk",       # locally generated iOS 12.5.8 SSHRD images
+ 
+diff --git a/tests/test_install_layout.py b/tests/test_install_layout.py
+index f8c3dcd..e97e41b 100644
+--- a/tests/test_install_layout.py
++++ b/tests/test_install_layout.py
+@@ -51,6 +51,21 @@ class InstallLayoutTests(unittest.TestCase):
+         with contextlib.redirect_stderr(io.StringIO()):
+             apfs.validate_layout(require_second_system=True)
+ 
++    def test_accepts_orphan_replacement_datab_on_s6(self):
++        # n61 reality (2026-12-08): the pre-erase s5 DataB key was orphaned by
++        # the iOS 12 erase (BAG1 regenerated); newfs_apfs appended the live
++        # replacement after the inert s5 orphan, on s6.
++        apfs = self.setup_apfs(("System", "Data", "Baseband Data", "SystemB", "DataB", "DataB"))
++        apfs.ctx.t["mounts"]["data_b"] = 6
++        with contextlib.redirect_stderr(io.StringIO()):
++            apfs.validate_layout(require_second_system=True)
++        apfs.ctx.verify_device_system.assert_called_once_with(apfs.ssh)
++
++    def test_rejects_extra_volume_with_datab_on_s6(self):
++        apfs = self.setup_apfs(("System", "Data", "Baseband Data", "SystemB", "DataB", "DataB", "OtherOS"))
++        apfs.ctx.t["mounts"]["data_b"] = 6
++        self.reject(apfs, require_second_system=True)
++
+     def test_rejects_unrelated_s4_before_any_write(self):
+         self.reject(self.setup_apfs(("System", "Data", "Baseband Data", "PersonalBackup")))
+ 

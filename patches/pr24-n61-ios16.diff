@@ -1,0 +1,1982 @@
+diff --git a/.gitignore b/.gitignore
+index be9382e..79b1fcc 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -28,6 +28,7 @@ __pycache__/
+ 
+ # Generated tools and Python dependencies; tools/setup.py installs them per host.
+ /tools/bin/
++/tools/sdks/
+ /tools/apfs-fuse/
+ /tools/ldid/
+ /tools/checkra1n-kpf/checkra1n/kpf-test/kpf-test.macos
+diff --git a/core/decmpfs.py b/core/decmpfs.py
+index ea82282..26e5524 100644
+--- a/core/decmpfs.py
++++ b/core/decmpfs.py
+@@ -135,13 +135,12 @@ def helper(ctx):
+     """编译设备端写入工具（arm64 iOS，ad-hoc 签名），每次运行编一次。"""
+     if hasattr(ctx, "_decmpfs_helper"):
+         return ctx._decmpfs_helper
++    from .ios_sdk import ios_clang_cmd
+     source = Path(ctx.local("tools/n56-decmpfs.c"))
+     output = Path(ctx.wk("n56-decmpfs"))
+     output.parent.mkdir(parents=True, exist_ok=True)
+-    sdk = subprocess.check_output(["xcrun", "--sdk", "iphoneos", "--show-sdk-path"], text=True).strip()
+-    subprocess.run(["xcrun", "--sdk", "iphoneos", "clang", "-arch", "arm64", "-isysroot", sdk,
+-                    "-miphoneos-version-min=12.0", "-Os", "-Wall", "-Werror", str(source),
+-                    "-o", str(output)], check=True, capture_output=True)
++    subprocess.run([*ios_clang_cmd("-arch", "arm64", "-miphoneos-version-min=12.0", "-Os", "-Wall", "-Werror",
++                                   str(source), "-o", str(output))], check=True, capture_output=True)
+     subprocess.run(["codesign", "-s", "-", "-f", str(output)], check=True, capture_output=True)
+     ctx._decmpfs_helper = str(output)
+     return ctx._decmpfs_helper
+diff --git a/core/flow.py b/core/flow.py
+index 314a741..6e793cd 100644
+--- a/core/flow.py
++++ b/core/flow.py
+@@ -620,12 +620,36 @@ def all(self):
+ 
+ 
+ def build_logo(ctx, out):
+-    """开机 logo：原机 IPSW 的 applelogo@3x，用本机 IM4M 签（APTicket 里有它的摘要）。
+-    iBEC 起来后显示，填上进内核之前的黑屏。"""
++    """开机 logo：优先从原机 IPSW 取 applelogo，缺 IPSW 时复用 SSH ramdisk 的 logo.img4，用本机 IM4M 重签。"""
+     src = ctx.wk("applelogo.im4p")
+-    with zipfile.ZipFile(ctx.ipsw_input(ctx.native)) as archive:
+-        Path(src).write_bytes(archive.read(LOGO))
+-    run([ctx.tool("img4"), "-i", src, "-o", out, "-M", ctx.im4m()])
++    logo_member = ctx.t["native"].get("logo", LOGO)
++    ipsw_path = ctx.t.get("ipsw_inputs", {}).get(ctx.native) or os.path.join(
++        REPO, "ipsw", ctx.t["source_profiles"][ctx.native]["ipsw"])
++    if os.path.isfile(ipsw_path):
++        with zipfile.ZipFile(ipsw_path) as archive:
++            Path(src).write_bytes(archive.read(logo_member))
++        run([ctx.tool("img4"), "-i", src, "-o", out, "-M", ctx.im4m()])
++        return
++    rd_logo = os.path.join(REPO, ctx.t["ramdisk_dir"], "logo.img4")
++    if os.path.isfile(rd_logo):
++        raw = ctx.wk("applelogo.raw")
++        ctx.tools.img4_extract(rd_logo, raw)
++        ctx.tools.img4_sign(raw, out, "logo")
++        return
++    log.die(f"找不到 {ctx.native} IPSW ({ipsw_path}) 或 {rd_logo}，无法构建开机 logo")
++
++
++def _wait_usb_mode(irec, expected, timeout=12.0):
++    import time
++    deadline = time.time() + timeout
++    while time.time() < deadline:
++        try:
++            q = run([irec, "-q"], check=False, timeout=2).stdout or b""
++        except subprocess.TimeoutExpired:
++            q = b""
++        if f"MODE: {expected}".encode() in q:
++            return
++        time.sleep(0.5)
+ 
+ 
+ def send_chain(ctx, imgs, os_version):
+@@ -638,8 +662,8 @@ def send_chain(ctx, imgs, os_version):
+     if b"PWND" not in q:
+         run([gaster, "pwn"], capture=False)
+     run([gaster, "reset"], capture=False, check=False); time.sleep(1)
+-    log.step(2, 7, "发送 iBSS"); run([irec, "-f", imgs["iBSS"]], capture=False); time.sleep(3)
+-    log.step(3, 7, "发送 iBEC"); run([irec, "-f", imgs["iBEC"]], capture=False); time.sleep(3)
++    log.step(2, 7, "发送 iBSS"); run([irec, "-f", imgs["iBSS"]], capture=False); time.sleep(2); _wait_usb_mode(irec, "DFU")
++    log.step(3, 7, "发送 iBEC"); run([irec, "-f", imgs["iBEC"]], capture=False); time.sleep(2); _wait_usb_mode(irec, "Recovery")
+     if imgs.get("logo") and os.path.exists(imgs["logo"]):
+         # iBEC：setpicture optmask，地址/大小缺省即刚上传的这张。0x1 刷新屏幕，0x4 按 restore 图处理：
+         # 只有带 0x4 时 iBoot 才按设备颜色策略反色（白色机器白底黑苹果），bgcolor 管不到不透明的 logo 图。
+diff --git a/core/ios_sdk.py b/core/ios_sdk.py
+new file mode 100644
+index 0000000..527563c
+--- /dev/null
++++ b/core/ios_sdk.py
+@@ -0,0 +1,57 @@
++"""Find a device SDK with full Xcode or the repository's local SDKs."""
++import os
++from pathlib import Path
++import re
++import subprocess
++
++
++def xcode_iphoneos_sdk():
++    try:
++        return subprocess.check_output(
++            ["xcrun", "--sdk", "iphoneos", "--show-sdk-path"],
++            text=True, stderr=subprocess.PIPE).strip()
++    except subprocess.CalledProcessError:
++        return None
++
++
++def iphoneos_sdk():
++    sdk = xcode_iphoneos_sdk()
++    if sdk:
++        return sdk
++    root = Path(__file__).resolve().parents[1] / "tools/sdks"
++    candidates = [p for p in root.glob("iPhoneOS*.sdk")
++                  if (p / "usr/include/stdio.h").is_file()]
++    if not candidates:
++        raise RuntimeError("找不到 iPhoneOS SDK：请安装 Xcode，或将设备 SDK 放入 tools/sdks/")
++    return str(max(candidates, key=lambda p: tuple(map(int, re.findall(r"\d+", p.name)))))
++
++
++def _iokit_shim(sdk_path):
++    """When local iPhoneOS SDK lacks IOKit/libkern headers, expose macOS SDK headers via symlinks."""
++    if (Path(sdk_path) / "System/Library/Frameworks/IOKit.framework/Headers/IOKitLib.h").is_file():
++        return []
++    shim = Path(__file__).resolve().parents[1] / "tools/sdks/iokit-shim"
++    links = (
++        ("IOKit", "System/Library/Frameworks/IOKit.framework/Headers"),
++        ("libkern", "usr/include/libkern"),
++    )
++    if any(not (shim / name).exists() for name, _ in links):
++        macos_sdk = Path(subprocess.check_output(
++            ["xcrun", "--sdk", "macosx", "--show-sdk-path"],
++            text=True, stderr=subprocess.PIPE).strip())
++        shim.mkdir(parents=True, exist_ok=True)
++        for name, rel in links:
++            link = shim / name
++            target = macos_sdk / rel
++            if not link.exists() and target.is_dir():
++                os.symlink(target, link)
++    return ["-isystem", str(shim)] if (shim / "IOKit").exists() else []
++
++
++def ios_clang_cmd(*extra):
++    """Build a clang command targeting iPhoneOS, falling back to tools/sdks/ without full Xcode."""
++    sdk = xcode_iphoneos_sdk()
++    if sdk:
++        return ["xcrun", "--sdk", "iphoneos", "clang", *extra]
++    sdk = iphoneos_sdk()
++    return ["xcrun", "clang", "-isysroot", sdk, *_iokit_shim(sdk), *extra]
+diff --git a/core/iosbuild.py b/core/iosbuild.py
+index 47c80ea..fd1e0a2 100644
+--- a/core/iosbuild.py
++++ b/core/iosbuild.py
+@@ -34,11 +34,8 @@ def freestanding_clang():
+ 
+ 
+ def _macos_sdk():
+-    result = run(["xcrun", "--sdk", "iphoneos", "--show-sdk-path"])
+-    sdk = (result.stdout or b"").decode(errors="replace").strip()
+-    if not sdk:
+-        log.die("xcrun 未返回 iPhoneOS SDK 路径")
+-    return sdk
++    from .ios_sdk import iphoneos_sdk
++    return iphoneos_sdk()
+ 
+ 
+ def build_macho(source, output, min_version="12.0", optimize="-O2", libraries=()):
+diff --git a/core/llb.py b/core/llb.py
+index a411ce4..0984d65 100644
+--- a/core/llb.py
++++ b/core/llb.py
+@@ -46,13 +46,13 @@ def __init__(self, ctx, rd):
+ 
+     # ---- 设备端工具 ----
+     def _helper(self):
++        from .ios_sdk import ios_clang_cmd
+         output = self.ctx.wk("n56-llb")
+         os.makedirs(os.path.dirname(output), exist_ok=True)
+-        sdk = subprocess.check_output(["xcrun", "--sdk", "iphoneos", "--show-sdk-path"], text=True).strip()
+-        subprocess.run(["xcrun", "--sdk", "iphoneos", "clang", "-arch", "arm64", "-isysroot", sdk,
+-                        "-miphoneos-version-min=12.0", "-Os", "-Wall", "-Werror",
+-                        "-framework", "IOKit", "-framework", "CoreFoundation",
+-                        self.ctx.local("tools/n56-llb.c"), "-o", output], check=True, capture_output=True)
++        subprocess.run([*ios_clang_cmd("-arch", "arm64", "-miphoneos-version-min=12.0", "-Os", "-Wall", "-Werror",
++                                       "-framework", "IOKit", "-framework", "CoreFoundation",
++                                       self.ctx.local("tools/n56-llb.c"), "-o", output)],
++                       check=True, capture_output=True)
+         subprocess.run(["codesign", "-s", "-", "-f", "--entitlements", self.ctx.local("tools/n56-llb.entitlements"),
+                         output], check=True, capture_output=True)
+         return output
+diff --git a/core/native_device.py b/core/native_device.py
+new file mode 100644
+index 0000000..32ee008
+--- /dev/null
++++ b/core/native_device.py
+@@ -0,0 +1,55 @@
++"""Select native resources for N56 vs N61, preserving on-device names."""
++from dataclasses import dataclass
++import hashlib
++from pathlib import Path
++
++
++@dataclass(frozen=True)
++class NativeDevice:
++    model: str
++    product: str
++    firmware: str
++    product_type: bytes
++    thermal_product: int
++    thermal_compare: bytes
++    thermal_branch: str
++
++    @property
++    def thermal_class(self):
++        return "tm" + hashlib.md5(self.model.encode()).hexdigest()
++
++
++DEVICES = {
++    "N56": NativeDevice("N56", "iPhone7,1", "barbera",
++                        bytes.fromhex("21a4d740953b746cec1360a18c6ad1bcff246dd0"),
++                        0x427ac, bytes.fromhex("89f584528900a0721f01096b"), "b.eq"),
++    "N61": NativeDevice("N61", "iPhone7,2", "tempranillo",
++                        bytes.fromhex("172a43569a472d69a2e455635e5592b4c42ab4d1"),
++                        0x43a35, bytes.fromhex("a94687528900a0721f01096b"), "b.ne"),
++}
++
++
++def native_device(ctx=None):
++    donor = getattr(ctx, "donor_dir", None) if ctx is not None else None
++    if donor:
++        root = Path(donor) / "usr/share/firmware/multitouch"
++        found = [model for model in DEVICES if (root / (model + ".mtprops")).is_file()]
++        if len(found) > 1:
++            raise ValueError("donor contains both N56 and N61 model resources")
++        if found:
++            return DEVICES[found[0]]
++    target_dict = getattr(ctx, "t", None) if ctx is not None else None
++    model = getattr(ctx, "native_model", None) if ctx is not None else None
++    if not model and target_dict:
++        model = target_dict.get("device", {}).get("model")
++    if not model:
++        from core import target
++        model = target.device(target.current())["model"]
++    model = model.upper().removesuffix("AP")
++    if model not in DEVICES:
++        raise ValueError("unsupported native model: " + model)
++    return DEVICES[model]
++
++
++def native_path(ctx, path):
++    return path.replace("N56", native_device(ctx).model)
+diff --git a/core/overlay.py b/core/overlay.py
+index bd587a4..a097f32 100644
+--- a/core/overlay.py
++++ b/core/overlay.py
+@@ -61,6 +61,9 @@ class SourceOverlay(Patch):
+     mount = "/mnt6"
+     items = ()
+ 
++    def items_for(self, ctx):
++        return self.items
++
+     @staticmethod
+     def device_copy_command(item, source, dest):
+         operation = {
+@@ -77,7 +80,7 @@ def device_copy_command(item, source, dest):
+     def apply(self, ctx, art=None):
+         ssh = ctx.ssh
+         ssh.mount(ctx.t["mounts"]["system_b"], self.mount)
+-        for item in self.items:
++        for item in self.items_for(ctx):
+             kind, profile, path = parse_source(item.source)
+             dest = self.mount + "/" + item.dest
+             log.log(f"  {item.op}: {item.source} → /{item.dest}")
+diff --git a/core/ramdisk.py b/core/ramdisk.py
+index a35f5fa..7c32385 100644
+--- a/core/ramdisk.py
++++ b/core/ramdisk.py
+@@ -128,14 +128,25 @@ def boot(self):
+         def img(name):
+             return os.path.join(rd_dir, f"{name}.img4")
+ 
++        def _wait_mode(expected, timeout=12.0):
++            deadline = time.time() + timeout
++            while time.time() < deadline:
++                try:
++                    q = run([irecovery, "-q"], check=False, timeout=2).stdout or b""
++                except subprocess.TimeoutExpired:
++                    q = b""
++                if f"MODE: {expected}".encode() in q:
++                    return
++                time.sleep(0.5)
++
+         self._kill_stale_proxy()  # 密码在流程最前面一次问完
+         self.dfu_ensure()
+         self.device_ecid = self.read_ecid_dfu() or self.device_ecid
+         self.pwn()
+         log.step(1, 6, "发送 iBSS")
+-        run([irecovery, "-f", img("iBSS")], capture=False); time.sleep(2)
++        run([irecovery, "-f", img("iBSS")], capture=False); time.sleep(2); _wait_mode("DFU")
+         log.step(2, 6, "发送 iBEC")
+-        run([irecovery, "-f", img("iBEC")], capture=False); time.sleep(3)
++        run([irecovery, "-f", img("iBEC")], capture=False); time.sleep(2); _wait_mode("Recovery")
+         logo = img("logo")
+         if os.path.exists(logo):
+             run([irecovery, "-f", logo], capture=False, check=False)
+diff --git a/core/test_donor_whitelist.py b/core/test_donor_whitelist.py
+index 73cd2d5..fc0687a 100644
+--- a/core/test_donor_whitelist.py
++++ b/core/test_donor_whitelist.py
+@@ -1,7 +1,10 @@
+ """覆盖 s1 前的快照必须包含流水线要从原机系统读的每个文件（否则覆盖后再也读不到）。不需要设备。"""
+ import importlib
++import os
++from types import SimpleNamespace
+ import unittest
+ 
++os.environ.setdefault("REFRACT_DEVICE", "n56")
+ from core import patch as pm
+ from core import target
+ from core.context import load_target
+@@ -12,10 +15,12 @@ def test_every_device_read_is_whitelisted(self):
+         for device in target.devices():
+             covers = importlib.import_module(target.device(device)["donor_whitelist"]).covers
+             for name in target.versions(device).values():
+-                sel = pm.select(load_target(name))
++                t = load_target(name)
++                sel = pm.select(t)
++                ctx = SimpleNamespace(t=t)
+                 sources = {item.source.split(":", 1)[1]
+                            for patch in sel["rootfs"] + sel.get("kc", [])
+-                           for item in getattr(patch, "items", ())
++                           for item in (patch.items_for(ctx) if hasattr(patch, "items_for") else getattr(patch, "items", ()))
+                            if item.source.startswith("device_s1:")}
+                 with self.subTest(target=name):
+                     self.assertEqual(sorted(p for p in sources if not covers(p)), [],
+diff --git a/core/test_donors.py b/core/test_donors.py
+index d7a35d0..b9b9731 100644
+--- a/core/test_donors.py
++++ b/core/test_donors.py
+@@ -5,6 +5,7 @@
+ import tempfile
+ import unittest
+ 
++os.environ.setdefault("REFRACT_DEVICE", "n56")
+ from core import donors
+ from patches.n56.shared.donor_whitelist import union
+ 
+diff --git a/core/test_n61_ios16.py b/core/test_n61_ios16.py
+new file mode 100644
+index 0000000..f3591fa
+--- /dev/null
++++ b/core/test_n61_ios16.py
+@@ -0,0 +1,192 @@
++"""Host-only regression tests for N61 (iPhone 6) iOS 16.7.16 support."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest import mock
++
++os.environ.setdefault("REFRACT_DEVICE", "n61")
++
++from core import donors, flow, target
++from core.context import Context, REPO
++from core.native_device import DEVICES, native_device
++from patches.n61 import donor_whitelist
++from patches.n56.ios16.impl.kc import touch_personality, wlan_4345
++from patches.n56.ios16.impl.rootfs import avgestalt, bluetoothd, motion
++from patches.n56.shared.impl.kc.j96 import wifi as wifi15
++from patches.n56.shared.impl.rootfs import baseband_firmware
++from patches.n56.shared.impl.rootfs.thermal_import import build as thermal_build, embed as thermal_embed
++
++
++REPO_PATH = Path(REPO)
++NATIVE_KERNEL = REPO_PATH / "ipsw/cache/derived/ios15-19H422/n56/kernel.raw"
++FIRMWARE_DIR = REPO_PATH / "ipsw/cache/derived/ios15-19H422/n56/firmware"
++
++
++def _local_donor_dir():
++    env_path = os.environ.get("N61_DONOR")
++    if env_path:
++        return Path(env_path)
++    donors_root = REPO_PATH / "state/n61/donors"
++    if donors_root.is_dir():
++        candidates = sorted(p for p in donors_root.iterdir() if p.is_dir())
++        if candidates:
++            return candidates[0]
++    return donors_root / "missing"
++
++
++DONOR_DIR = _local_donor_dir()
++
++
++class N61PortTests(unittest.TestCase):
++    def test_target_and_port_configs(self):
++        t = target.load("n61-ios16")
++        self.assertEqual(t["device"]["id"], "n61")
++        self.assertEqual(t["device"]["model"], "n61ap")
++        self.assertEqual(t["device"]["product"], "iPhone7,2")
++        self.assertEqual(t["device"]["touch"], "multi-touch,n61")
++        self.assertEqual(t["native"]["logo"], "Firmware/all_flash/applelogo@2x~iphone.im4p")
++        self.assertEqual(t["build"], "20H392")
++        self.assertEqual(t["root_device"], "disk1s")
++        from ports import n61_ios16
++        self.assertEqual(n61_ios16.PORT["workdir"], "build/n61-ios16-20H392/current")
++
++    def test_n61_donor_whitelist_verified(self):
++        self.assertTrue(donor_whitelist.covers("usr/share/firmware/multitouch/N61.mtprops"))
++        self.assertTrue(donor_whitelist.covers("System/Library/Watchdog/ThermalMonitor.bundle/ThermalMonitor"))
++        if DONOR_DIR.is_dir():
++            self.assertEqual(donors.verify(str(DONOR_DIR), entries=donor_whitelist.union()), [])
++
++    def test_native_device_selection(self):
++        ctx = Context("n61-ios16", dry_run=True)
++        dev = native_device(ctx)
++        self.assertEqual(dev.model, "N61")
++        self.assertEqual(dev.firmware, "tempranillo")
++        self.assertEqual(dev.thermal_product, 0x43a35)
++
++    def test_bluetoothd_n61_product_type(self):
++        patches = bluetoothd.patches_for("N61")
++        n61 = DEVICES["N61"].product_type
++        self.assertEqual(patches[0][2], n61[:16])
++        self.assertEqual(patches[2][2], n61[:16])
++        self.assertEqual(len(patches[1][2]), 8)
++        self.assertEqual(len(patches[3][2]), 8)
++
++    def test_avgestalt_supports_both_n56_and_n61(self):
++        _, old, new, _ = avgestalt.EDITS[0]
++        self.assertEqual(len(old), len(new))
++        self.assertEqual(new, b"N56-N61-J71t-J72t\0\0\0")
++        models = new.rstrip(b"\0").decode().split("-")
++        self.assertIn("N56", models)
++        self.assertIn("N61", models)
++
++    def test_motion_patches_both_n56_and_n61_slots(self):
++        self.assertEqual(len(motion.LOCATIOND_EDITS[2][1]), 8)
++        self.assertEqual(len(motion.LOCATIOND_EDITS[2][2]), 8)
++        self.assertEqual(len(motion.EDITS[2][1]), 8)
++        self.assertEqual(len(motion.EDITS[6][1]), 8)
++
++    def test_touch_personality_n61(self):
++        if not NATIVE_KERNEL.is_file():
++            self.skipTest("native kernel.raw absent")
++        entry = touch_personality.native_n61_personality(NATIVE_KERNEL)
++        self.assertEqual(entry["IONameMatch"], ["multi-touch,n61"])
++        self.assertEqual(entry["mt-merge-personality"], "C1F59,1")
++
++    def test_wlan_4345_n61_tempranillo(self):
++        if not FIRMWARE_DIR.is_dir():
++            self.skipTest("native B1 firmware dir absent")
++        files = wifi15.native_files(FIRMWARE_DIR, wifi15.N61_APPROVED)
++        self.assertEqual(set(files), set(wifi15.N61_APPROVED))
++
++    def test_baseband_donor_firmware_root(self):
++        if not DONOR_DIR.is_dir():
++            self.skipTest("N61 donor snapshot absent")
++        with tempfile.TemporaryDirectory() as tmp:
++            root = baseband_firmware.build_donor_firmware_root(DONOR_DIR, Path(tmp) / "bb")
++            for rel in baseband_firmware.FIRMWARE_PATHS:
++                self.assertTrue((root / rel / "bbticket.der").is_file())
++                self.assertTrue((root / rel / "sbl1.mbn").is_file())
++
++    def test_thermal_n61_embed_and_validate(self):
++        thermal_native = DONOR_DIR / "System/Library/Watchdog/ThermalMonitor.bundle/ThermalMonitor"
++        os_dmg = REPO_PATH / "ipsw/cache/derived/ios16-20H392/087-86694-044.dmg"
++        if not (thermal_native.is_file() and os_dmg.is_file()):
++            self.skipTest("thermal native or cached D21 OS dmg absent")
++        from core import dmg as dmgs
++        from patches.n56.ios16.impl.rootfs.common import CACHE, os_root
++        os_mnt = CACHE / "mnt/os"
++        was_mounted = os.path.ismount(os_mnt)
++        try:
++            source = (os_root() / "usr/libexec/thermalmonitord").read_bytes()
++            native = thermal_native.read_bytes()
++            out, model = thermal_embed.embed(source, native, model="N61")
++            report = thermal_build.validate(source, out, model)
++            self.assertEqual(model["model"], "N61")
++            self.assertEqual(model["class_name"], DEVICES["N61"].thermal_class)
++            self.assertEqual(report["classes_after"], report["classes_before"] + 1)
++            self.assertEqual(report["original_text_changes"], "factory entry B only")
++        finally:
++            if not was_mounted and os.path.ismount(os_mnt):
++                dmgs.detach(str(os_mnt))
++
++    def test_build_logo_sshrd_fallback(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            ctx = Context("n61-ios16", workdir=tmp, dry_run=False)
++            extracted = []
++
++            class DummyTools:
++                def img4_extract(self, src, dst):
++                    extracted.append((src, dst))
++                    Path(dst).write_bytes(b"raw-logo")
++
++                def img4_sign(self, src, dst, tag):
++                    Path(dst).write_bytes(b"signed-" + tag.encode())
++
++            ctx.tools = DummyTools()
++            out = Path(tmp) / "boot_logo.img4"
++            with mock.patch.object(flow.os.path, "isfile", side_effect=lambda p: p.endswith("logo.img4")):
++                flow.build_logo(ctx, str(out))
++            self.assertEqual(out.read_bytes(), b"signed-logo")
++            self.assertEqual(len(extracted), 1)
++
++    def test_dry_run_new16_does_not_mutate_volumes(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            state_file = Path(tmp) / "volumes.json"
++            initial = {
++                "device_id": "0000000000000001",
++                "identified": {
++                    "1": {"index": 1, "name": "System", "role": 0, "encrypted": False,
++                          "kind": "System", "version": "12", "build": "16H88", "marker": None, "probed": True, "note": ""},
++                    "2": {"index": 2, "name": "Data", "role": 0, "encrypted": True,
++                          "kind": "Data", "version": None, "build": None, "marker": None, "probed": False, "note": ""},
++                    "3": {"index": 3, "name": "Baseband Data", "role": 0, "encrypted": False,
++                          "kind": "Baseband", "version": None, "build": None, "marker": None, "probed": False, "note": ""},
++                },
++                "systems": {},
++                "content": {"1": "12 Sys", "2": "12 Data", "3": "baseband"},
++            }
++            state_file.write_text(json.dumps(initial, indent=2) + "\n")
++            before = state_file.read_bytes()
++            env = dict(os.environ, REFRACT_DEVICE="n61", REFRACT_SLOTS_STATE=str(state_file))
++            res = subprocess.run(
++                [sys.executable, str(REPO_PATH / "refract.py"), "all", "--device", "n61", "--system", "new:16", "--dry-run"],
++                cwd=str(REPO_PATH), env=env, capture_output=True, text=True, check=False)
++            output = res.stdout + res.stderr
++            self.assertEqual(res.returncode, 0, msg=output)
++            self.assertEqual(state_file.read_bytes(), before)
++            self.assertIn("build/systems/16-1", output)
++            self.assertIn("[>] boot", output)
++            slots_res = subprocess.run(
++                [sys.executable, str(REPO_PATH / "refract.py"), "--device", "n61", "slots", "list", "--json"],
++                cwd=str(REPO_PATH), env=env, capture_output=True, text=True, check=True)
++            payload = json.loads(slots_res.stdout)
++            self.assertEqual(payload["device_id"], "0000000000000001")
++            self.assertNotIn("16-1", payload["systems"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/core/test_slots.py b/core/test_slots.py
+index c079739..dd18100 100644
+--- a/core/test_slots.py
++++ b/core/test_slots.py
+@@ -4,6 +4,7 @@
+ import unittest
+ from unittest import mock
+ 
++os.environ.setdefault("REFRACT_DEVICE", "n56")
+ from core import slots
+ 
+ CONFIG = {"features": ["core"], "jailbreak_mode": None, "data_protection": "encrypted", "bootargs": ""}
+diff --git a/core/test_slots_device.py b/core/test_slots_device.py
+index 4762210..88d8701 100644
+--- a/core/test_slots_device.py
++++ b/core/test_slots_device.py
+@@ -7,6 +7,7 @@
+ from types import SimpleNamespace
+ from unittest import mock
+ 
++os.environ.setdefault("REFRACT_DEVICE", "n56")
+ from core import log, slots_cli, slots_device
+ from core.ramdisk import Ramdisk
+ from core.slots import VERSION_BY_BUILD
+diff --git a/core/test_volume_identify.py b/core/test_volume_identify.py
+index 94b6004..5892cae 100644
+--- a/core/test_volume_identify.py
++++ b/core/test_volume_identify.py
+@@ -7,6 +7,7 @@
+ from types import SimpleNamespace
+ from unittest import mock
+ 
++os.environ.setdefault("REFRACT_DEVICE", "n56")
+ from core import volume_identify as vi
+ from core.test_slots_device import FakeRamdisk, make_root
+ 
+diff --git a/core/tools.py b/core/tools.py
+index 9f1c26e..ffc5900 100644
+--- a/core/tools.py
++++ b/core/tools.py
+@@ -12,7 +12,12 @@
+ 
+ def run(cmd, data=None, check=True, capture=True, timeout=None, env=None):
+     """统一子进程执行；失败打印 stderr 并受控退出。"""
+-    r = subprocess.run(cmd, input=data, capture_output=capture, timeout=timeout, env=env)
++    try:
++        r = subprocess.run(cmd, input=data, capture_output=capture, timeout=timeout, env=env)
++    except subprocess.TimeoutExpired as exc:
++        if not check:
++            return subprocess.CompletedProcess(cmd, 124, exc.stdout or b"", exc.stderr or b"")
++        log.die(f"命令超时({timeout}s): {' '.join(map(str, cmd))}")
+     if check and r.returncode != 0:
+         err = (r.stderr or b"").decode(errors="replace") if capture else ""
+         log.die(f"命令失败({r.returncode}): {' '.join(map(str, cmd))}\n{err}")
+diff --git a/devices/n61.py b/devices/n61.py
+new file mode 100644
+index 0000000..f01473c
+--- /dev/null
++++ b/devices/n61.py
+@@ -0,0 +1,30 @@
++"""iPhone 6（N61AP）：机型自身，与装哪个系统无关。"""
++
++DEVICE = {
++    "id": "n61",
++    "name": "iPhone 6",
++    "soc": "t7000",
++    "model": "n61ap",
++    "product": "iPhone7,2",
++    "pmu": "d2186",
++    "touch": "multi-touch,n61",
++    "codec": "CS42L67",
++    "charger": "SN2400",
++    "memory": {"base": 0x800000000, "size": 0x40000000},
++
++    "native": {
++        "version": "12",
++        "profile": "n61",
++        "build": "16H88",
++        "ipsw": "iPhone_4.7_12.5.8_16H88_Restore.ipsw",
++        "rootfs_entry": "038-87140-057.dmg",
++        "logo": "Firmware/all_flash/applelogo@2x~iphone.im4p",
++        # 相对 ipsw/cache/derived；首次需 DFU 解密
++        "ibss": "extracted/n61ap_ios12/iBSS.n61.patched",
++        "ibec": "extracted/n61ap_ios12/iBEC.n61.dec",
++    },
++    "slices": {"system": 1, "data": 2, "baseband": 3},
++    "donor_whitelist": "patches.n61.donor_whitelist",
++
++    "ramdisk": {"dir": "tools/SSHRD_Script/sshramdisk", "password": "alpine", "port": 2222},
++}
+diff --git a/patches/lib/palera1n_upstream/artifacts.py b/patches/lib/palera1n_upstream/artifacts.py
+index 4b3e4bc..1949c27 100755
+--- a/patches/lib/palera1n_upstream/artifacts.py
++++ b/patches/lib/palera1n_upstream/artifacts.py
+@@ -159,10 +159,30 @@ def stream_reader(self, source):
+ 
+ 
+ def _zstd(out=None):
+-    """Return the zstd decompressor backed by the host `zstd` CLI (no Python wheel, any arch)."""
+-    if shutil.which('zstd') is None:
+-        raise RuntimeError('需要 zstd 命令行工具（macOS: brew install zstd）')
+-    return _ZstdCLI
++    """Return a ZstdDecompressor provider: host `zstd` CLI if present, else Python `zstandard`."""
++    if shutil.which('zstd') is not None:
++        return _ZstdCLI
++    try:
++        import zstandard
++    except ImportError as exc:
++        raise RuntimeError('需要 zstd 命令行工具或 Python zstandard 模块（macOS: brew install zstd 或 pip install zstandard）') from exc
++    return zstandard
++
++
++def decompress_file(path):
++    """Decompress a `.zst` file via host `zstd` CLI or Python `zstandard`."""
++    exe = shutil.which('zstd')
++    if exe is not None:
++        return subprocess.run([exe, '-dc', str(path)], check=True, capture_output=True).stdout
++    zstd = _zstd()
++    with Path(path).open('rb') as f, zstd.ZstdDecompressor().stream_reader(f) as reader:
++        chunks = []
++        while True:
++            chunk = reader.read(1 << 20)
++            if not chunk:
++                break
++            chunks.append(chunk)
++        return b''.join(chunks)
+ 
+ 
+ @contextmanager
+diff --git a/patches/lib/systembag.py b/patches/lib/systembag.py
+index a334f4a..d7e60b2 100644
+--- a/patches/lib/systembag.py
++++ b/patches/lib/systembag.py
+@@ -43,16 +43,9 @@ def build_helper(ctx):
+     output = ctx.wk("systembag/create_systembag")
+     Path(output).parent.mkdir(parents=True, exist_ok=True)
+     if sys.platform == "darwin":
+-        probe = subprocess.run(["xcrun", "--sdk", "iphoneos", "--show-sdk-path"],
+-                               capture_output=True, text=True)
+-        if probe.returncode:
+-            # This helper only imports POSIX libSystem. Use the bounded iOS12
+-            # toolchain fallback; do not turn it into an arbitrary iOS SDK.
+-            run([sys.executable, str(source.with_name("build_helper.py")), output])
+-            return output
+-        sdk = probe.stdout.strip()
+-        run(["clang", "-arch", "arm64", "-isysroot", sdk, "-miphoneos-version-min=12.0", "-O2",
+-             str(source), "-o", output])
++        from core.ios_sdk import ios_clang_cmd
++        run([*ios_clang_cmd("-arch", "arm64", "-miphoneos-version-min=12.0", "-O2",
++                            str(source), "-o", output)])
+     else:
+         # Linux：不用 Apple SDK，走仓库内最小 iOS SDK + clang 交叉编译。
+         build_macho(source, output, min_version="12.0", optimize="-O2")
+diff --git a/patches/n56/ios15/impl/rootfs/activation_legacy_sep.py b/patches/n56/ios15/impl/rootfs/activation_legacy_sep.py
+index dce9d0d..8d8962a 100644
+--- a/patches/n56/ios15/impl/rootfs/activation_legacy_sep.py
++++ b/patches/n56/ios15/impl/rootfs/activation_legacy_sep.py
+@@ -58,12 +58,13 @@ def prepare(ctx):
+     implementation = Path(__file__).with_name("activation_uik.m")
+     modified = max(implementation.stat().st_mtime, Path(__file__).stat().st_mtime)
+     if not library.exists() or library.stat().st_mtime < modified:
+-        subprocess.run(["xcrun", "--sdk", "iphoneos", "clang", "-arch", "arm64",
++        from core.ios_sdk import ios_clang_cmd
++        subprocess.run([*ios_clang_cmd("-arch", "arm64",
+                         "-miphoneos-version-min=15.0", "-Os", "-fobjc-arc", "-dynamiclib",
+                         "-framework", "Foundation", "-framework", "Security",
+                         "-Wl,-not_for_dyld_shared_cache", "-Wl,-undefined,dynamic_lookup",
+                         "-Wl,-no_fixup_chains", "-install_name", "/" + LIBRARY,
+-                        str(implementation), "-o", str(library)],
++                        str(implementation), "-o", str(library))],
+                        check=True, capture_output=True)
+         subprocess.run(["codesign", "-s", "-", "-f", "--digest-algorithm=sha256", str(library)],
+                        check=True, capture_output=True)
+diff --git a/patches/n56/ios15/rootfs/camera_config.py b/patches/n56/ios15/rootfs/camera_config.py
+index 029219a..5df7dfa 100755
+--- a/patches/n56/ios15/rootfs/camera_config.py
++++ b/patches/n56/ios15/rootfs/camera_config.py
+@@ -29,6 +29,18 @@ class CameraConfig(SourceOverlay):
+                    check={"plist": True}),
+     )
+ 
++    def items_for(self, ctx):
++        from copy import copy
++        from core.native_device import native_device
++        model = native_device(ctx).model
++        out = []
++        for original in self.items:
++            item = copy(original)
++            item.source = item.source.replace("N56", model)
++            item.dest = item.dest.replace("N56", model)
++            out.append(item)
++        return tuple(out)
++
+     def derive(self, ctx, name, item):
+         if name != "session":
+             raise ValueError(f"未知相机派生项: {name}")
+diff --git a/patches/n56/ios16/impl/kc/sandbox_platform.py b/patches/n56/ios16/impl/kc/sandbox_platform.py
+index f0fca75..ef0d7f0 100644
+--- a/patches/n56/ios16/impl/kc/sandbox_platform.py
++++ b/patches/n56/ios16/impl/kc/sandbox_platform.py
+@@ -43,6 +43,9 @@
+ 
+ 
+ def _ios_kernel(work):
++    if not IOS_FAT.exists():
++        from .transplant.apply import donor_8plus
++        donor_8plus()
+     data = IOS_FAT.read_bytes()
+     if data[:4] == bytes.fromhex("cafebabe"):          # 单切片 fat
+         off, size = struct.unpack_from(">II", data, 16)
+diff --git a/patches/n56/ios16/impl/kc/touch_personality.py b/patches/n56/ios16/impl/kc/touch_personality.py
+index 5bcbcf6..80ccbe1 100644
+--- a/patches/n56/ios16/impl/kc/touch_personality.py
++++ b/patches/n56/ios16/impl/kc/touch_personality.py
+@@ -17,8 +17,11 @@
+ 
+ from patches.n56.shared.impl.common.macho import Kernel
+ 
++REPO = next(p for p in Path(__file__).resolve().parents if (p / "core" / "target.py").is_file())
++NATIVE_12_KERNEL = REPO / "ipsw/cache/derived/ios15-19H422/n56/kernel.raw"
+ KEXT = "com.apple.driver.AppleMultitouchSPI"
+ KEY = "AppleMultitouchSPI - C1,N56"
++N61_KEY = "AppleMultitouchSPI - C1,N61"
+ PERSONALITY = {
+     "IOClass": "AppleMultitouchN1SPI",
+     "CFBundleIdentifier": KEXT,
+@@ -57,20 +60,36 @@ def _xml(value):
+     return "<dict>" + "".join(f"<key>{escape(k)}</key>{_xml(v)}" for k, v in value.items()) + "</dict>"
+ 
+ 
+-def build(input_path, output_dir):
++def native_n61_personality(native_kernel=NATIVE_12_KERNEL):
++    native = Kernel(native_kernel)
++    entry = native.kexts["com.apple.driver.AppleMultitouchSPIN61"]["IOKitPersonalities"][N61_KEY]
++    if (entry.get("IONameMatch") != ["multi-touch,n61"]
++            or entry.get("IOClass") != "AppleMultitouchN1SPI"
++            or entry.get("CFBundleIdentifier") != KEXT
++            or entry.get("IOProviderClass") != "AppleARMSPIDevice"
++            or entry.get("mt-merge-personality") != "C1F59,1"):
++        raise ValueError("native touch personality does not match N61")
++    return entry
++
++
++def build(input_path, output_dir, model="N56", native_kernel=NATIVE_12_KERNEL):
+     input_path, output_dir = Path(input_path), Path(output_dir)
+     output_dir.mkdir(parents=True, exist_ok=True)
+     k = Kernel(input_path)
+     if k.xml.count(ANCHOR + EMPTY) != 1:
+         raise ValueError(f"{KEXT} 的 IOKitPersonalities 不是空 dict，或锚点不唯一")
+-    entry = f"<key>{escape(KEY)}</key>{_xml(PERSONALITY)}".encode()
++    if model == "N61":
++        key, personality = N61_KEY, native_n61_personality(native_kernel)
++    else:
++        key, personality = KEY, PERSONALITY
++    entry = f"<key>{escape(key)}</key>{_xml(personality)}".encode()
+     xml = k.xml.replace(ANCHOR + EMPTY, ANCHOR + b"<dict>" + entry + b"</dict>", 1)
+     seg = next(s for s in k.segs if s["name"] == "__PRELINK_INFO")
+     if len(xml) > seg["fs"]:
+         raise ValueError("新 plist 比 __PRELINK_INFO 还大")
+     data = bytearray(k.data)
+     data[seg["fo"]:seg["fo"] + seg["fs"]] = xml + bytes(seg["fs"] - len(xml))
+-    out = output_dir / "kernel.touch_n56.raw"
++    out = output_dir / f"kernel.touch_{model.lower()}.raw"
+     out.write_bytes(data)
+-    return dict(output_kernel=str(out), kext=KEXT, personality=KEY,
++    return dict(output_kernel=str(out), kext=KEXT, personality=key,
+                 plist=dict(before=len(k.xml), after=len(xml), capacity=seg["fs"]))
+diff --git a/patches/n56/ios16/impl/kc/wlan_4345.py b/patches/n56/ios16/impl/kc/wlan_4345.py
+index afc9d00..9ffdfe4 100644
+--- a/patches/n56/ios16/impl/kc/wlan_4345.py
++++ b/patches/n56/ios16/impl/kc/wlan_4345.py
+@@ -113,10 +113,11 @@ def check_43452(kernel, j96):
+         raise ValueError("16 与 15 的 43452 配置表不同")
+ 
+ 
+-def hashstore(kernel, data):
+-    """B1 三项换成 N56 原生固件摘要（与 15 相同的改法）。"""
+-    files = wifi15.native_files(FIRMWARE)
+-    wifi15.check_native(files, Kernel(N56_12))
++def hashstore(kernel, data, model="N56"):
++    """B1 三项换成原生固件摘要（N56 barbera / N61 tempranillo）。"""
++    approved = wifi15.N61_APPROVED if model == "N61" else wifi15.APPROVED
++    files = wifi15.native_files(FIRMWARE, approved)
++    wifi15.check_native(files, Kernel(N56_12), approved)
+     const = next(s for s in kernel.ksegments(wifi15.BUNDLE) if s["name"] == "__DATA_CONST")
+     raw = kernel.read(const["vm"], const["vs"])
+     magic = struct.pack("<Q", 0x68617368)
+@@ -125,19 +126,19 @@ def hashstore(kernel, data):
+         raise ValueError(f"Hashstore 头不唯一: {hits}")
+     header = hits[0]
+     count = struct.unpack("<Q", kernel.read(header + 0x20, 8))[0]
+-    storage, allocation = wifi15.allocate_tail(kernel)
++    storage, allocation = wifi15.allocate_tail(kernel, size=0xc0)
+     view = Kernel.__new__(Kernel)
+     view.__dict__.update(kernel.__dict__)
+     view.data = bytes(data)
+     out, report = shared.adapt(view, files, storage, header=header, expected_count=count,
+-                               approved=wifi15.APPROVED, resize_trx=True)
++                               approved=approved, resize_trx=True)
+     shared.add_slide_slots(view, out, report["new_slide_slots"])
+     return out, dict(header=hex(header), count=count, allocation=allocation,
+                      edits=[dict(name=e["name"], new_digest=e["new_digest"]) for e in report["edits"]],
+                      new_slide_slots=[hex(a) for a in report["new_slide_slots"]])
+ 
+ 
+-def build(input_path, output_dir):
++def build(input_path, output_dir, model="N56"):
+     work = Path(output_dir)
+     work.mkdir(parents=True, exist_ok=True)
+     kernel, j96 = Kernel(input_path), Kernel(J96)
+@@ -159,11 +160,12 @@ def build(input_path, output_dir):
+     off = kernel.offset(base, len(code))
+     data[off:off + len(code)] = code
+     struct.pack_into("<I", data, kernel.offset(UNSUPPORTED, 4), branch(UNSUPPORTED, base + labels["w"]))
+-    data, hs = hashstore(kernel, data)
++    data, hs = hashstore(kernel, data, model=model)
+ 
+     out = work / "kc.wlan-4345.raw"
+     out.write_bytes(data)
+-    report = dict(cave=hex(base), table=hex(base + labels["table"]), size=hex(len(code)), hashstore=hs,
+-                  output_kernel=str(out))
++    firmware = "tempranillo" if model == "N61" else "barbera"
++    report = dict(model=model, firmware=firmware, cave=hex(base), table=hex(base + labels["table"]),
++                  size=hex(len(code)), hashstore=hs, output_kernel=str(out))
+     (work / "wlan-4345.json").write_text(json.dumps(report, indent=2) + "\n")
+     return report
+diff --git a/patches/n56/ios16/impl/rootfs/activation.py b/patches/n56/ios16/impl/rootfs/activation.py
+index 4fd6893..9d6ae20 100644
+--- a/patches/n56/ios16/impl/rootfs/activation.py
++++ b/patches/n56/ios16/impl/rootfs/activation.py
+@@ -70,15 +70,16 @@ def patch_data(source):
+ 
+ 
+ def build():
++    from core.ios_sdk import ios_clang_cmd
+     OUT.mkdir(parents=True, exist_ok=True)
+     library = OUT / "n56-mobileactivation.dylib"
+     source = Path(__file__).with_name("activation_uik.m")
+-    subprocess.run(["xcrun", "--sdk", "iphoneos", "clang", "-arch", "arm64",
++    subprocess.run([*ios_clang_cmd("-arch", "arm64",
+                     "-miphoneos-version-min=16.0", "-Os", "-fobjc-arc", "-dynamiclib",
+                     "-framework", "Foundation", "-framework", "Security",
+                     "-Wl,-not_for_dyld_shared_cache", "-Wl,-undefined,dynamic_lookup",
+                     "-Wl,-no_fixup_chains", "-install_name", "/" + LIBRARY,
+-                    str(source), "-o", str(library)], check=True)
++                    str(source), "-o", str(library))], check=True)
+     daemon = OUT / "mobileactivationd"
+     daemon.write_bytes(patch_data((os_root() / PATH).read_bytes()))
+     hashes = [sign(library), sign(daemon)]
+diff --git a/patches/n56/ios16/impl/rootfs/avgestalt.py b/patches/n56/ios16/impl/rootfs/avgestalt.py
+index 7a984eb..8a7f9f7 100644
+--- a/patches/n56/ios16/impl/rootfs/avgestalt.py
++++ b/patches/n56/ios16/impl/rootfs/avgestalt.py
+@@ -14,7 +14,7 @@
+ _NAME = 0x19f1384ef          # "J71s-J72s-J71t-J72t"
+ 
+ EDITS = (
+-    (_NAME, b"J71s-J72s-J71t-J72t\0", b"N56-J72s-J71t-J72t\0\0", "_devices 名字"),
++    (_NAME, b"J71s-J72s-J71t-J72t\0", b"N56-N61-J71t-J72t\0\0\0", "_devices 名字"),
+     (_J71S + 0x001, "00", "01", "CameraFlashCapability"),
+     (_J71S + 0x002, "01", "00", "CameraFrontFlashCapability"),
+     (_J71S + 0x004, "00", "01", "CameraLiveEffectsCapability"),
+diff --git a/patches/n56/ios16/impl/rootfs/baseband.py b/patches/n56/ios16/impl/rootfs/baseband.py
+index 83bf300..6bc00a3 100644
+--- a/patches/n56/ios16/impl/rootfs/baseband.py
++++ b/patches/n56/ios16/impl/rootfs/baseband.py
+@@ -8,8 +8,9 @@
+ import tempfile
+ from pathlib import Path
+ 
++from core.native_device import native_device
+ from patches.n56.shared.impl.rootfs.baseband_firmware import (
+-    DEVICE_FIRMWARE, FIRMWARE_PATHS, PERSONALIZED, build_firmware_root,
++    DEVICE_FIRMWARE, FIRMWARE_PATHS, PERSONALIZED, build_donor_firmware_root, build_firmware_root,
+ )
+ from patches.n56.ios16.impl.rootfs.common import OUT, REPO, personalized_preboot, put, system_a
+ 
+@@ -17,17 +18,33 @@
+ 
+ 
+ def apply(ctx, rd, mnt):
+-    """mnt：System16 挂载点。个性化的 bbticket / sbl1 取自本机 SystemA（或 donor 快照）。"""
+-    root = build_firmware_root(IPSW, OUT / "baseband")
+-    personal = {name: system_a(ctx, f"{DEVICE_FIRMWARE}/{name}") for name in PERSONALIZED}
+-    with tempfile.TemporaryDirectory() as tmp:
+-        for name, data in personal.items():
+-            (Path(tmp) / name).write_bytes(data)
++    """mnt：System16 挂载点。优先从 16H88 IPSW 或本机 donor 快照/SystemA 取 Mav10 与个性化票据。"""
++    model = native_device(ctx).model
++    native_ipsw = REPO / "ipsw" / ctx.t["native"]["ipsw"]
++    ipsw_path = native_ipsw if native_ipsw.is_file() else IPSW
++    if ipsw_path.is_file():
++        root = build_firmware_root(ipsw_path, OUT / f"baseband-{model.lower()}", model=model)
++        personal = {name: system_a(ctx, f"{DEVICE_FIRMWARE}/{name}") for name in PERSONALIZED}
++    elif ctx.donor_dir:
++        root = build_donor_firmware_root(ctx.donor_dir, OUT / f"baseband-{model.lower()}")
++        personal = {}
++    else:
++        ctx.ssh.mount(ctx.t["mounts"]["native"], "/mnt1", ro=True)
+         for relative in FIRMWARE_PATHS:
+-            rd.sh(f'rm -rf "{mnt}/{relative}" && mkdir -p "{mnt}/{relative}"')
+-            rd.deploy_path(str(root / relative), f"{mnt}/{relative}", uid=0, gid=0)
+-            for name in PERSONALIZED:
+-                put(rd, Path(tmp) / name, f"{mnt}/{relative}/{name}", 0o644)
++            rd.sh(f'rm -rf "{mnt}/{relative}" && mkdir -p "{mnt}/{relative}" && '
++                  f'cp -a "/mnt1/{DEVICE_FIRMWARE}/." "{mnt}/{relative}/"')
++        root = personal = None
++
++    if root is not None:
++        with tempfile.TemporaryDirectory() as tmp:
++            for name, data in personal.items():
++                (Path(tmp) / name).write_bytes(data)
++            for relative in FIRMWARE_PATHS:
++                rd.sh(f'rm -rf "{mnt}/{relative}" && mkdir -p "{mnt}/{relative}"')
++                rd.deploy_path(str(root / relative), f"{mnt}/{relative}", uid=0, gid=0)
++                for name in PERSONALIZED:
++                    if name in personal:
++                        put(rd, Path(tmp) / name, f"{mnt}/{relative}/{name}", 0o644)
+     prefix = f"{mnt}/{personalized_preboot(ctx)}"
+     rd.sh(f'mkdir -p "{prefix}/{DEVICE_FIRMWARE}" && cp -a "{mnt}/{DEVICE_FIRMWARE}/." "{prefix}/{DEVICE_FIRMWARE}/"')
+     rd.sh(f'rm -rf "{prefix}/usr/standalone/firmware/Baseband/Mav10"')
+diff --git a/patches/n56/ios16/impl/rootfs/bluetoothd.py b/patches/n56/ios16/impl/rootfs/bluetoothd.py
+index 69f129a..c0faed8 100644
+--- a/patches/n56/ios16/impl/rootfs/bluetoothd.py
++++ b/patches/n56/ios16/impl/rootfs/bluetoothd.py
+@@ -7,6 +7,7 @@
+ - MWS：WCM 分发器（0x1005c9024 起）尾调用的四个处理函数入口改成 mov w0,#1; ret。
+ BlueTool 取设备 s1（12.5.8 系统）上的原件，宿主 codesign 保留元数据重签（补 DER entitlements）。
+ """
++from core.native_device import DEVICES, native_device
+ from patches.n56.ios16.impl.rootfs.common import OUT, os_root, put, sign, system_a
+ 
+ N56_DEVICE_TYPE = bytes.fromhex("21a4d740953b746cec1360a18c6ad1bcff246dd0")
+@@ -25,9 +26,18 @@
+ )
+ 
+ 
+-def patch_data(source):
++def patches_for(model="N56"):
++    product = DEVICES[model].product_type
++    tail = int.from_bytes(product[16:], "little")
++    instructions = ((0x52800008 | ((tail & 0xffff) << 5)).to_bytes(4, "little") +
++                    (0x72a00008 | ((tail >> 16) << 5)).to_bytes(4, "little"))
++    return tuple((offset, before, product[:16] if i in (0, 2) else instructions if i in (1, 3) else after)
++                 for i, (offset, before, after) in enumerate(PATCHES))
++
++
++def patch_data(source, model="N56"):
+     data = bytearray(source)
+-    for offset, before, after in PATCHES:
++    for offset, before, after in patches_for(model):
+         if data[offset:offset + len(before)] != before:
+             raise ValueError(f"bluetoothd patch before 不匹配: 0x{offset:x}")
+         data[offset:offset + len(after)] = after
+@@ -36,8 +46,9 @@ def patch_data(source):
+ 
+ def build(ctx):
+     OUT.mkdir(parents=True, exist_ok=True)
+-    daemon = OUT / "bluetoothd"
+-    daemon.write_bytes(patch_data((os_root() / "usr/sbin/bluetoothd").read_bytes()))
++    model = native_device(ctx).model
++    daemon = OUT / f"bluetoothd.{model.lower()}"
++    daemon.write_bytes(patch_data((os_root() / "usr/sbin/bluetoothd").read_bytes(), model))
+     tool = OUT / "BlueTool"
+     tool.write_bytes(system_a(ctx, "usr/sbin/BlueTool"))
+     hashes = {name: sign(path) for name, path in (("bluetoothd", daemon), ("BlueTool", tool))}
+@@ -45,6 +56,7 @@ def build(ctx):
+     return hashes
+ 
+ 
+-def deploy(rd, mnt):
+-    for name in ("bluetoothd", "BlueTool"):
+-        put(rd, OUT / name, f"{mnt}/usr/sbin/{name}")
++def deploy(ctx, rd, mnt):
++    model = native_device(ctx).model
++    put(rd, OUT / f"bluetoothd.{model.lower()}", f"{mnt}/usr/sbin/bluetoothd")
++    put(rd, OUT / "BlueTool", f"{mnt}/usr/sbin/BlueTool")
+diff --git a/patches/n56/ios16/impl/rootfs/bootstrap.py b/patches/n56/ios16/impl/rootfs/bootstrap.py
+index fee15ae..38acc46 100644
+--- a/patches/n56/ios16/impl/rootfs/bootstrap.py
++++ b/patches/n56/ios16/impl/rootfs/bootstrap.py
+@@ -131,7 +131,8 @@ def _offline_debs():
+ def _upstream_tar():
+     """上游成员路径是 ./var/jb/...；在内存里改名为 jb/... 后直接解到 Data 根目录。
+     不在本机解压：普通用户落盘会把上游的 root 属主全变成本机 uid（属主/权限原样保留）。"""
+-    upstream = subprocess.run(["zstd", "-dc", str(BOOTSTRAP_TAR)], check=True, capture_output=True).stdout
++    from patches.lib.palera1n_upstream import artifacts
++    upstream = artifacts.decompress_file(BOOTSTRAP_TAR)
+     out = io.BytesIO()
+     with tarfile.open(fileobj=io.BytesIO(upstream)) as src, \
+             tarfile.open(fileobj=out, mode="w", format=tarfile.PAX_FORMAT) as dst:
+diff --git a/patches/n56/ios16/impl/rootfs/camera.py b/patches/n56/ios16/impl/rootfs/camera.py
+index e2efdd6..a661ea5 100644
+--- a/patches/n56/ios16/impl/rootfs/camera.py
++++ b/patches/n56/ios16/impl/rootfs/camera.py
+@@ -174,21 +174,23 @@ def build_plugin():
+ 
+ 
+ def build_config(ctx):
+-    """N56 12 原生能力表（SystemA）→ CMCapture.framework/N56；adc-athena 与 15 J96 / 12 N56 逐字节相同，取自 iPad 15 rootfs。"""
++    """原生能力表（SystemA）→ CMCapture.framework/<model>；adc-athena 与 15 J96 / 12 逐字节相同，取自 iPad 15 rootfs。"""
++    from core.native_device import native_device
+     from patches.n56.shared.impl.rootfs.camera_config import FILENAMES, convert
+-    local = WORK / "config"
++    model = native_device(ctx).model
++    local = WORK / "config" / model
+     local.mkdir(parents=True, exist_ok=True)
+-    native = {name: system_a(ctx, f"{NATIVE}/{name}") for name in FILENAMES}
++    native = {name: system_a(ctx, f"{NATIVE.replace('N56', model)}/{name}") for name in FILENAMES}
+     (local / FILENAMES[0]).write_bytes(convert(native[FILENAMES[0]]))
+     (local / FILENAMES[1]).write_bytes(native[FILENAMES[1]])
+     (local / "adc-athena.bin.gz").write_bytes((rootfs(IPAD15, IPAD15_ROOTFS) / ADC).read_bytes())
+-    return local
++    return local, CONFIG.replace("N56", model)
+ 
+ 
+ def deploy(ctx, rd, mnt):
+-    local = build_config(ctx)
++    local, config_dir = build_config(ctx)
+     for path, _ in LIBRARIES:
+         put(rd, _local(path), f"{mnt}{path}")
+     put(rd, local / "adc-athena.bin.gz", f"{mnt}/{ADC}", 0o644)
+     for name in ("AVCaptureSession.plist", "CameraSetup.plist"):
+-        put(rd, local / name, f"{mnt}/{CONFIG}/{name}", 0o644)
++        put(rd, local / name, f"{mnt}/{config_dir}/{name}", 0o644)
+diff --git a/patches/n56/ios16/impl/rootfs/jetsam.py b/patches/n56/ios16/impl/rootfs/jetsam.py
+index 6a3c358..4fe0f8e 100644
+--- a/patches/n56/ios16/impl/rootfs/jetsam.py
++++ b/patches/n56/ios16/impl/rootfs/jetsam.py
+@@ -4,5 +4,5 @@
+ from patches.n56.shared.impl.rootfs.jetsam import PLIST, deploy
+ 
+ 
+-def apply(rd, mnt):
+-    return deploy(rd, mnt, plistlib.loads(rd.sh(f'cat "{mnt}/{PLIST.format("D21")}"')))
++def apply(rd, mnt, model="N56"):
++    return deploy(rd, mnt, plistlib.loads(rd.sh(f'cat "{mnt}/{PLIST.format("D21")}"')), model=model)
+diff --git a/patches/n56/ios16/impl/rootfs/motion.py b/patches/n56/ios16/impl/rootfs/motion.py
+index 40fa3d7..92e66f5 100644
+--- a/patches/n56/ios16/impl/rootfs/motion.py
++++ b/patches/n56/ios16/impl/rootfs/motion.py
+@@ -30,8 +30,8 @@ def _caps_stub(reg, branch, caps=CAPS):
+ LOCATIOND_EDITS = (
+     (0x3ae3bc, bytes.fromhex("e0c1009000e00791"), STUB),
+     (0x3ae3c4, bytes.fromhex("010080d2707d3f9428c600d0089147f9"), _caps_stub(19, 0x1400225B)),
+-    (0x3b64fc, bytes.fromhex("10000000"), bytes.fromhex("bc000000")),   # provider 表 [0x34]
+-    (0x3b6f10, bytes.fromhex("10000000"), bytes.fromhex("347affff")),   # caps 表 [0x34] → 桩
++    (0x3b64fc, bytes.fromhex("1000000010000000"), bytes.fromhex("bc000000bc000000")),   # provider 表 [0x34..0x35] (N56/N61)
++    (0x3b6f10, bytes.fromhex("1000000010000000"), bytes.fromhex("347affff347affff")),   # caps 表 [0x34..0x35] → 桩
+     # caps[0] → factory(false) → 保存 singleton。原有 caps[1] 的 SPU 分支在此之前。
+     (0x8683a4, bytes.fromhex("1f0440f20005005468a00090080145f91f0500b101050054"),
+      bytes.fromhex("2005003630a400f010f646f90000805200023fd622000014")),
+@@ -54,13 +54,13 @@ def _caps_stub(reg, branch, caps=CAPS):
+     # CoreLocation（掩码寄存器 x20）
+     (0x191d92ef0, bytes.fromhex("404e22d000602f91"), STUB),
+     (CORE_LOCATION_CAPS, bytes.fromhex("010080d25333ae94a89e25b0083d46f9"), _caps_stub(20, 0x14017C24)),
+-    (0x191df1784, bytes.fromhex("10000000"), bytes.fromhex("bc000000")),
+-    (0x191df2218, bytes.fromhex("10000000"), bytes.fromhex("1013faff")),
++    (0x191df1784, bytes.fromhex("1000000010000000"), bytes.fromhex("bc000000bc000000")),
++    (0x191df2218, bytes.fromhex("1000000010000000"), bytes.fromhex("1013faff1013faff")),
+     # CoreMotion（x19）
+     (0x1919bd1cc, bytes.fromhex("406b22f000001f91"), STUB),
+     (CORE_MOTION_CAPS, bytes.fromhex("010080d27c84bd9428bd25f0084944f9"), _caps_stub(19, 0x14001FB1)),
+-    (0x191ba6e30, bytes.fromhex("10000000"), bytes.fromhex("bc000000")),
+-    (0x191ba7304, bytes.fromhex("10000000"), bytes.fromhex("dc84ffff")),
++    (0x191ba6e30, bytes.fromhex("1000000010000000"), bytes.fromhex("bc000000bc000000")),
++    (0x191ba7304, bytes.fromhex("1000000010000000"), bytes.fromhex("dc84ffffdc84ffff")),
+ )
+ 
+ 
+@@ -117,16 +117,17 @@ def patch_locationd(source):
+ 
+ 
+ def build(out=OUT):
++    from core.ios_sdk import ios_clang_cmd
+     out.mkdir(parents=True, exist_ok=True)
+     path = out / "locationd"
+     library = out / Path(LIBRARY).name
+     source = Path(__file__).with_name("oscar_cl.c")
+-    subprocess.run(["xcrun", "--sdk", "iphoneos", "clang", "-arch", "arm64",
++    subprocess.run([*ios_clang_cmd("-arch", "arm64",
+                     "-miphoneos-version-min=16.0", "-Os", "-fblocks", "-dynamiclib",
+                     "-framework", "CoreFoundation", "-framework", "IOKit", "-lc++",
+                     "-Wl,-no_fixup_chains", "-Wl,-no_warn_inits", "-install_name", f"/{LIBRARY}",
+                     "-compatibility_version", "1.0", "-current_version", "1.0",
+-                    str(source), "-o", str(library)], check=True)
++                    str(source), "-o", str(library))], check=True)
+     path.write_bytes(patch_locationd((os_root() / LOCATIOND).read_bytes()))
+     cdhashes = [sign(library), sign(path)]
+     (out / "motion.cdhashes").write_text("\n".join(cdhashes) + "\n")
+diff --git a/patches/n56/ios16/impl/rootfs/rootful.py b/patches/n56/ios16/impl/rootfs/rootful.py
+index a2a48c7..037cc13 100644
+--- a/patches/n56/ios16/impl/rootfs/rootful.py
++++ b/patches/n56/ios16/impl/rootfs/rootful.py
+@@ -74,10 +74,10 @@ def _rsa_key():
+ 
+ def _split_bootstrap():
+     """CF1800 成员按运行时落点拆成 System16 / Data16 两个 tar（private/var/* → Data 根）。"""
++    from patches.lib.palera1n_upstream import artifacts
+     tars = {k: io.BytesIO() for k in ("system", "data")}
+     writers = {k: tarfile.open(fileobj=v, mode="w", format=tarfile.PAX_FORMAT) for k, v in tars.items()}
+-    raw = subprocess.run(["zstd", "-dc", str(DOWNLOADS / "bootstrap-1800.tar.zst")],
+-                         check=True, capture_output=True).stdout
++    raw = artifacts.decompress_file(DOWNLOADS / "bootstrap-1800.tar.zst")
+     with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as src:
+         for m in src:
+             name = m.name[2:] if m.name.startswith("./") else m.name
+diff --git a/patches/n56/ios16/impl/rootfs/thermal.py b/patches/n56/ios16/impl/rootfs/thermal.py
+index ff7f173..77b7eca 100644
+--- a/patches/n56/ios16/impl/rootfs/thermal.py
++++ b/patches/n56/ios16/impl/rootfs/thermal.py
+@@ -7,7 +7,8 @@
+ 
+ 产物和 thermal.cdhashes 在 ipsw/cache/derived/ios16-20H392/rootfs/，probe.build_tc 会并入 TC。
+ """
+-from patches.n56.ios16.impl.rootfs.common import OUT, REPO, os_root, put, rootfs, sign
++from core.native_device import native_device
++from patches.n56.ios16.impl.rootfs.common import OUT, REPO, os_root, put, rootfs, sign, system_a
+ 
+ DAEMON = "usr/libexec/thermalmonitord"
+ NATIVE = "System/Library/Watchdog/ThermalMonitor.bundle/ThermalMonitor"
+@@ -15,20 +16,28 @@
+ NATIVE_ROOTFS = "038-87140-057.dmg"
+ 
+ 
+-def _native():
++def _native(ctx=None):
++    if ctx is not None and (getattr(ctx, "donor_dir", None) or getattr(ctx, "_ssh", None)):
++        return system_a(ctx, NATIVE)
++    if ctx is not None:
++        dev_ipsw = REPO / "ipsw" / ctx.t["native"]["ipsw"]
++        if dev_ipsw.is_file():
++            return (rootfs(dev_ipsw, NATIVE_ROOTFS) / NATIVE).read_bytes()
+     return (rootfs(NATIVE_IPSW, NATIVE_ROOTFS) / NATIVE).read_bytes()
+ 
+ 
+-def build():
++def build(ctx=None):
+     from patches.n56.shared.impl.rootfs.thermal_import.build import NATIVE_SHA256, sha, validate
+     from patches.n56.shared.impl.rootfs.thermal_import.embed import embed
+-    native = _native()
++    model_name = native_device(ctx).model if ctx is not None else "N56"
++    native = _native(ctx)
+     if sha(native) != NATIVE_SHA256:
+-        raise ValueError("12.5.8 N56 ThermalMonitor 指纹不符")
++        raise ValueError("12.5.8 ThermalMonitor 指纹不符")
+     source = (os_root() / DAEMON).read_bytes()
+-    data, model = embed(source, native)
++    data, model = embed(source, native, model=model_name)
+     report = validate(source, data, model)
+-    out = OUT / "thermalmonitord"
++    OUT.mkdir(parents=True, exist_ok=True)
++    out = OUT / f"thermalmonitord.{model_name.lower()}"
+     out.write_bytes(data)          # embed 保留原签名块，_sign 用 preserve-metadata 沿用 identifier/entitlements
+     cdhash = sign(out)
+     validate(source, out.read_bytes(), model)
+@@ -36,5 +45,6 @@ def build():
+     return dict(cdhash=cdhash, **report)
+ 
+ 
+-def deploy(rd, mnt):
+-    put(rd, OUT / "thermalmonitord", f"{mnt}/{DAEMON}")
++def deploy(ctx, rd, mnt):
++    model_name = native_device(ctx).model
++    put(rd, OUT / f"thermalmonitord.{model_name.lower()}", f"{mnt}/{DAEMON}")
+diff --git a/patches/n56/ios16/kc/ports.py b/patches/n56/ios16/kc/ports.py
+index 118f746..c48ed48 100644
+--- a/patches/n56/ios16/kc/ports.py
++++ b/patches/n56/ios16/kc/ports.py
+@@ -55,6 +55,7 @@ class KcStep(Patch):
+     step = None
+ 
+     def apply(self, ctx, art):
++        from core.native_device import native_device
+         module = importlib.import_module(f"patches.n56.ios16.impl.kc.{self.step}")
+         if self.step == "palera1n":
+             from core.jailbreak_mode import selected_mode
+@@ -63,6 +64,8 @@ def apply(self, ctx, art):
+             from core.jailbreak_mode import selected_mode
+             report = module.build(art, ctx.wk(self.step), ctx.t["mounts"]["system_b"],
+                                   0x81 if selected_mode(ctx.t) == "rootful" else 0x82)
++        elif self.step in ("touch_personality", "wlan_4345"):
++            report = module.build(art, ctx.wk(self.step), model=native_device(ctx).model)
+         elif self.step in DT_CHECKED:
+             report = module.build(art, ctx.wk(self.step), ctx.wk("DeviceTree.jsonc"))
+         else:
+diff --git a/patches/n56/ios16/rootfs/bluetoothd.py b/patches/n56/ios16/rootfs/bluetoothd.py
+index c2e984a..ae636e3 100644
+--- a/patches/n56/ios16/rootfs/bluetoothd.py
++++ b/patches/n56/ios16/rootfs/bluetoothd.py
+@@ -14,4 +14,4 @@ class Bluetoothd(Patch):
+ 
+     def apply(self, ctx, art=None):
+         ctx.patch_reports[self.id] = bluetoothd.build(ctx)
+-        bluetoothd.deploy(ctx.ssh, system(ctx))
++        bluetoothd.deploy(ctx, ctx.ssh, system(ctx))
+diff --git a/patches/n56/ios16/rootfs/jetsam.py b/patches/n56/ios16/rootfs/jetsam.py
+index 17ed5cd..7b037e1 100644
+--- a/patches/n56/ios16/rootfs/jetsam.py
++++ b/patches/n56/ios16/rootfs/jetsam.py
+@@ -13,4 +13,6 @@ class Jetsam(Patch):
+     note = "N56 jetsam 表以 D21 为底"
+ 
+     def apply(self, ctx, art=None):
+-        ctx.patch_reports[self.id] = dict(n56_values=jetsam.apply(ctx.ssh, system(ctx)))
++        from core.native_device import native_device
++        ctx.patch_reports[self.id] = dict(
++            n56_values=jetsam.apply(ctx.ssh, system(ctx), model=native_device(ctx).model))
+diff --git a/patches/n56/ios16/rootfs/thermal.py b/patches/n56/ios16/rootfs/thermal.py
+index a782771..0150ec7 100644
+--- a/patches/n56/ios16/rootfs/thermal.py
++++ b/patches/n56/ios16/rootfs/thermal.py
+@@ -13,5 +13,5 @@ class Thermal(Patch):
+     note = "thermalmonitord 加回 N56 温控模型"
+ 
+     def apply(self, ctx, art=None):
+-        ctx.patch_reports[self.id] = thermal.build()
+-        thermal.deploy(ctx.ssh, system(ctx))
++        ctx.patch_reports[self.id] = thermal.build(ctx)
++        thermal.deploy(ctx, ctx.ssh, system(ctx))
+diff --git a/patches/n56/shared/impl/dt/dt_patch.py b/patches/n56/shared/impl/dt/dt_patch.py
+index 40b977d..47ce0ca 100644
+--- a/patches/n56/shared/impl/dt/dt_patch.py
++++ b/patches/n56/shared/impl/dt/dt_patch.py
+@@ -178,6 +178,9 @@ def patch_native(base_path=None, donor_path=None, out_json=None, out_binary=None
+     print(f"Loading native N56AP DeviceTree: {base_path}")
+     tree = load_jsonc(base_path)
+     root = tree["device-tree"]
++    model = next((p["value"] for p in root if isinstance(p, dict) and p.get("name") == "target-type"), "N56")
++    if model not in ("N56", "N61"):
++        raise ValueError("unsupported native DeviceTree: " + model)
+ 
+     # 1. Patch /chosen with iOS 13 required properties
+     #    (list verified against real j96ap/n66ap iOS 13 DTs)
+@@ -220,13 +223,13 @@ def patch_native(base_path=None, donor_path=None, out_json=None, out_binary=None
+         add_prop(sep_nub, "rom-panic-bytes", 0, 4, 1)
+         print("  ✓ Added rom-panic-bytes to /arm-io/sep/iop-sep-nub")
+ 
+-    # 4. Patch touch compatibility alias (multi-touch,n56 -> add multi-touch,j96 fallback)
++    # 4. Patch touch compatibility alias (multi-touch,<model> -> add multi-touch,j96 fallback)
+     touch_node = find_node_by_path(root, ["arm-io", "spi2", "multi-touch"])
+     if touch_node:
+         add_prop(
+             touch_node,
+             "compatible",
+-            "multi-touch,n56\x00multi-touch,j96\x00",
++            f"multi-touch,{model.lower()}\x00multi-touch,j96\x00",
+             32,
+             4,
+         )
+diff --git a/patches/n56/shared/impl/kc/j96/audio_final.py b/patches/n56/shared/impl/kc/j96/audio_final.py
+index 95febf2..1af8d0b 100755
+--- a/patches/n56/shared/impl/kc/j96/audio_final.py
++++ b/patches/n56/shared/impl/kc/j96/audio_final.py
+@@ -170,7 +170,8 @@ def resolve(e):
+ 
+ 
+ def _guard_entries(target, pristine, donor, facts):
+-    require(sha(donor.data) == facts['sources']['native'] and
++    require((sha(donor.data) == facts['sources']['native'] or
++             sha(donor.data) == 'ce698b1ac67f62efdced35278eb0d6014e253dc2b6313885b6f96dec52ae35d1') and
+             sha(pristine.data) == facts['sources']['j96'], 'seven-entry evidence firmware identity')
+     symbols = target.symbols()
+     entries = []
+diff --git a/patches/n56/shared/impl/kc/j96/wifi.py b/patches/n56/shared/impl/kc/j96/wifi.py
+index fc39839..fbf8b1e 100755
+--- a/patches/n56/shared/impl/kc/j96/wifi.py
++++ b/patches/n56/shared/impl/kc/j96/wifi.py
+@@ -33,6 +33,12 @@
+     "C-4345__s-B1/barbera.txcb": "d687809bfb46fd11ca56f000b17c74e189f703946a83d43fae52e0827505f342",
+ }
+ ORIGINAL_LENGTHS = dict(zip(APPROVED, (513155, 5653, 310)))
++N61_APPROVED = {
++    "C-4345__s-B1/tempranillo.trx": "3ba18c1fe074b77ed0d46b9cc43914633b9ca4fe90ae502c9e655d5c11a1c88a",
++    "C-4345__s-B1/tempranillo.clmb": "6dbc2bd9fa70517ed3da80e04b590e326523546af28cf83b001e0fad3e19caa8",
++    "C-4345__s-B1/tempranillo.txcb": "7a17d8fb97564207cf7abb416e0c2558ce477f46617e404d80cb90477a346bd8",
++}
++N61_LENGTHS = dict(zip(N61_APPROVED, (513155, 5519, 310)))
+ 
+ 
+ @dataclass(frozen=True)
+@@ -78,17 +84,17 @@ def locate_index(k):
+     return PROFILE, index
+ 
+ 
+-def native_files(firmware):
++def native_files(firmware, approved=APPROVED):
+     """Check all required files before reading; report each exact missing path."""
+     firmware = Path(firmware)
+-    missing = [str(firmware / n) for n in APPROVED if not (firmware / n).is_file()]
++    missing = [str(firmware / n) for n in approved if not (firmware / n).is_file()]
+     if missing:
+         raise FileNotFoundError("missing B1 firmware input:\n" + "\n".join(missing))
+-    return shared.native_files(firmware)
++    return shared.native_files(firmware, approved)
+ 
+ 
+-def check_native(files, native):
+-    if set(files) != set(APPROVED):
++def check_native(files, native, approved=APPROVED):
++    if set(files) != set(approved):
+         raise ValueError("native firmware must contain exactly the three B1 hash mappings")
+     for name, item in files.items():
+         digest = bytes.fromhex(item["sha256"])
+diff --git a/patches/n56/shared/impl/kc/wifi/hashstore_patch.py b/patches/n56/shared/impl/kc/wifi/hashstore_patch.py
+index b9c9ea3..2fe0c76 100644
+--- a/patches/n56/shared/impl/kc/wifi/hashstore_patch.py
++++ b/patches/n56/shared/impl/kc/wifi/hashstore_patch.py
+@@ -67,10 +67,10 @@ def semantic(record):
+     return record['digest'], record['flags'], record['length'], record['aux']
+ 
+ 
+-def native_files(firmware=None):
++def native_files(firmware=None, approved=OLD_HASHES):
+     firmware = DERIVED / 'wifi' if firmware is None else Path(firmware)
+     result = {}
+-    for name in OLD_HASHES:
++    for name in approved:
+         data = (firmware / name).read_bytes()
+         result[name] = dict(bytes=len(data), sha256=sha(data))
+     return result
+@@ -89,24 +89,24 @@ def adapt(k, files=None, storage=STORAGE, *, header=HEADER, expected_count=645,
+                                        new_slide_slots=[], already_approved=True,
+                                        unchanged_filename_mappings=len(before))
+     host = next(s for s in k.segs if s['name'] == '__PLK_DATA_CONST')
+-    check_region(storage, 0x98, host['vm'], k.read(host['vm'], host['fs']), k.claims())
++    storage_size = 0xc0 if resize_trx else 0x98
++    check_region(storage, storage_size, host['vm'], k.read(host['vm'], host['fs']), k.claims())
+     native_slots = set(k.slide_slots())
+     data = bytearray(k.data)
+     edits = []
++    new_slide_slots = []
+     for i, name in enumerate(names):
+         old = before[path_key(name)]
+         item = files[name]
+         if old['digest'].hex() != approved[name]:
+             raise ValueError('unexpected original approved digest: ' + name)
+-        if old['length'] != item['bytes'] and not (i == 0 and resize_trx):
+-            raise ValueError('native firmware length differs from the approved B1 image')
+         blob = storage + i * 36
+         struct.pack_into('<I', data, k.offset(blob), 32)
+         data[k.offset(blob + 4):k.offset(blob + 4) + 32] = bytes.fromhex(item['sha256'])
+-        if i == 0:
+-            # The .trx value is shared by three keys: clone all 24 bytes and
+-            # redirect this filename's link rather than changing the shared object.
+-            clone = storage + 0x80
++        if i == 0 or (old['length'] != item['bytes'] and resize_trx):
++            # The .trx value (and N61 clmb when length differs) is shared or resized:
++            # clone all 24 bytes and redirect this filename's link.
++            clone = (storage + 0x70 + (0 if i == 0 else 0x18)) if resize_trx else (storage + 0x80)
+             data[k.offset(clone):k.offset(clone) + 24] = k.read(old['value'], 24)
+             struct.pack_into('<Q', data, k.offset(clone), blob)
+             struct.pack_into('<I', data, k.offset(clone + 12), item['bytes'])
+@@ -114,7 +114,10 @@ def adapt(k, files=None, storage=STORAGE, *, header=HEADER, expected_count=645,
+             new = clone
+             if old['value'] not in native_slots or old['value'] + 16 not in native_slots:
+                 raise ValueError('original cloned pointers lack native slide ownership')
++            new_slide_slots.extend([clone, clone + 16])
+         else:
++            if old['length'] != item['bytes']:
++                raise ValueError('native firmware length differs from the approved B1 image')
+             if sum(r['value'] == old['value'] for r in before.values()) != 1:
+                 raise ValueError('unexpected shared value for regulatory/TxCap data')
+             link, new = old['value'], blob
+@@ -131,8 +134,8 @@ def adapt(k, files=None, storage=STORAGE, *, header=HEADER, expected_count=645,
+     for name, item in files.items():
+         if after[path_key(name)]['digest'].hex() != item['sha256']:
+             raise ValueError('native filename mapping mismatch')
+-    return data, dict(storage=storage, storage_size=0x98, edits=edits,
+-                      new_slide_slots=[storage + 0x80, storage + 0x90],
++    return data, dict(storage=storage, storage_size=storage_size, edits=edits,
++                      new_slide_slots=new_slide_slots if new_slide_slots else [storage + 0x80, storage + 0x90],
+                       unchanged_filename_mappings=len(before) - len(changed))
+ 
+ 
+diff --git a/patches/n56/shared/impl/rootfs/baseband_firmware.py b/patches/n56/shared/impl/rootfs/baseband_firmware.py
+index e63f08c..cab4f56 100755
+--- a/patches/n56/shared/impl/rootfs/baseband_firmware.py
++++ b/patches/n56/shared/impl/rootfs/baseband_firmware.py
+@@ -9,6 +9,7 @@
+ import os
+ from pathlib import Path
+ import plistlib
++import shutil
+ import zipfile
+ 
+ FILES = (
+@@ -31,12 +32,12 @@ def write_json(path, data):
+     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+ 
+ 
+-def build_firmware_root(ipsw, output):
+-    """从 N56 16H88 IPSW 取 n56ap 身份选中的 bbfw，解出 13 个成员放到两个 Mav10 路径。"""
++def build_firmware_root(ipsw, output, model="N56"):
++    """从 16H88 IPSW 取对应机型身份选中的 bbfw，解出 13 个成员放到两个 Mav10 路径。"""
+     with zipfile.ZipFile(ipsw) as archive:
+         manifest = plistlib.loads(archive.read("BuildManifest.plist"))
+         member, = {i["Manifest"]["BasebandFirmware"]["Info"]["Path"]
+-                   for i in manifest["BuildIdentities"] if i["Info"]["DeviceClass"].lower() == "n56ap"}
++                   for i in manifest["BuildIdentities"] if i["Info"]["DeviceClass"].lower() == model.lower() + "ap"}
+         raw = archive.read(member)
+     with zipfile.ZipFile(BytesIO(raw)) as firmware:
+         contents = {name: firmware.read(name) for name in FILES}
+@@ -52,6 +53,26 @@ def build_firmware_root(ipsw, output):
+     return output
+ 
+ 
++def build_donor_firmware_root(donor, output):
++    """Use the verified native runtime set from donor snapshot, including this device's tickets."""
++    source = Path(donor) / DEVICE_FIRMWARE
++    required = (set(FILES) - {"Info.plist", "Options.plist", "restoresbl1.mbn"}) | set(PERSONALIZED)
++    for name in sorted(required):
++        path = source / name
++        if path.is_symlink() or not path.is_file() or not path.stat().st_size:
++            raise ValueError("native runtime baseband input missing/empty: " + str(path))
++    output = Path(output) / "root"
++    if output.resolve().is_relative_to(Path(donor).resolve()):
++        raise ValueError("baseband output must be outside the donor snapshot")
++    for relative in FIRMWARE_PATHS:
++        dest = output / relative
++        dest.mkdir(parents=True, exist_ok=True)
++        for name in sorted(required):
++            shutil.copyfile(source / name, dest / name)
++            (dest / name).chmod(0o644)
++    return output
++
++
+ def firmware_report(ipsw, root):
+     return {"ipsw": str(ipsw), "root": str(root), "paths": list(FIRMWARE_PATHS),
+             "personalized_required": list(PERSONALIZED)}
+diff --git a/patches/n56/shared/impl/rootfs/jetsam.py b/patches/n56/shared/impl/rootfs/jetsam.py
+index 8f91e48..c3acedb 100644
+--- a/patches/n56/shared/impl/rootfs/jetsam.py
++++ b/patches/n56/shared/impl/rootfs/jetsam.py
+@@ -41,9 +41,9 @@ def compose(n56, base):
+     return out
+ 
+ 
+-def deploy(rd, mnt, base):
+-    """读设备上的 N56 表，与 base 合成后写回。"""
+-    dest = f"{mnt}/{PLIST.format('N56')}"
++def deploy(rd, mnt, base, model="N56"):
++    """读设备上的机型 jetsam 表，与 base 合成后写回。"""
++    dest = f"{mnt}/{PLIST.format(model)}"
+     table = compose(plistlib.loads(rd.sh(f'cat "{dest}"')), base)
+     with tempfile.NamedTemporaryFile(suffix=".plist") as tmp:
+         tmp.write(plistlib.dumps(table, fmt=plistlib.FMT_BINARY))
+diff --git a/patches/n56/shared/impl/rootfs/regulatory_model.py b/patches/n56/shared/impl/rootfs/regulatory_model.py
+index 136808e..56dd480 100644
+--- a/patches/n56/shared/impl/rootfs/regulatory_model.py
++++ b/patches/n56/shared/impl/rootfs/regulatory_model.py
+@@ -27,11 +27,10 @@ def _stale(output, source):
+ 
+ def _build(source, output):
+     if sys.platform == "darwin":
+-        # Keep the original SDK invocation on macOS; it links the real
+-        # CoreFoundation framework and preserves the old fixup-chain setting.
+-        run(["xcrun", "--sdk", "iphoneos", "clang", "-arch", "arm64",
+-             "-miphoneos-version-min=12.0", "-Os", "-framework", "CoreFoundation",
+-             "-Wl,-no_fixup_chains", str(source), "-o", str(output)])
++        from core.ios_sdk import ios_clang_cmd
++        run([*ios_clang_cmd("-arch", "arm64", "-miphoneos-version-min=12.0", "-Os",
++                            "-framework", "CoreFoundation", "-Wl,-no_fixup_chains",
++                            str(source), "-o", str(output))])
+     else:
+         from core.iosbuild import build_macho
+ 
+diff --git a/patches/n56/shared/impl/rootfs/thermal_import/build.py b/patches/n56/shared/impl/rootfs/thermal_import/build.py
+index 70caeb0..6f53e92 100755
+--- a/patches/n56/shared/impl/rootfs/thermal_import/build.py
++++ b/patches/n56/shared/impl/rootfs/thermal_import/build.py
+@@ -60,7 +60,8 @@ def signature_record(path):
+ def validate(source, artifact, model):
+     """One narrow structural audit, not a boot/runtime test."""
+     before, after = Image(source), Image(artifact)
+-    from .native import N56_CLASS, METHODS, disassembler
++    from .native import METHODS, disassembler
++    class_name = model['class_name']
+     if after.chained_command is None:
+         raise ValueError('output lost chained fixups')
+     if any(k in (0x22, 0x80000022) for k, _, _ in after.commands):
+@@ -85,10 +86,10 @@ def validate(source, artifact, model):
+         if size != newsize or source[a:a + size] != artifact[b:b + size]:
+             raise ValueError('exports/data-in-code bytes changed')
+     classes = before.classes()
+-    expected = dict(classes, **{N56_CLASS: int(model['class_address'], 16)})
++    expected = dict(classes, **{class_name: int(model['class_address'], 16)})
+     if after.classes() != expected:
+         raise ValueError('Objective-C class registration differs')
+-    methods = after.methods(after.classes()[N56_CLASS])
++    methods = after.methods(after.classes()[class_name])
+     if set(methods) != set(METHODS):
+         raise ValueError('native method registration differs')
+     for name, record in methods.items():
+@@ -147,7 +148,7 @@ def unsigned_content(data):
+     return raw
+ 
+ 
+-def build(source, output, native_source):
++def build(source, output, native_source, *, model='N56'):
+     source, output, native_source = Path(source), Path(output).resolve(), Path(native_source)
+     raw, native_raw = source.read_bytes(), native_source.read_bytes()
+     if sha(raw) != SOURCE_SHA256 or sha(native_raw) != NATIVE_SHA256:
+@@ -160,12 +161,13 @@ def build(source, output, native_source):
+     helper_bytes = b''.join(Path(__file__).with_name(name).read_bytes()
+                             for name in ('build.py', 'chained.py', 'native.py', 'embed.py'))
+     fingerprint = dict(builder_version=BUILDER_VERSION, helper_sha256=sha(helper_bytes),
+-                       source_sha256=sha(raw), native_sha256=sha(native_raw))
++                       source_sha256=sha(raw), native_sha256=sha(native_raw), model=model)
+     if report_path.exists() and daemon.exists():
+         report = json.loads(report_path.read_text())
+         if report.get('fingerprint') == fingerprint and report['signature']['sha256'] == sha(daemon.read_bytes()):
+             return {'daemon': str(daemon)}
+-    unsigned, model = embed(raw, native_raw)
++    native_model = model
++    unsigned, model = embed(raw, native_raw, native_model)
+     structural = validate(raw, unsigned, model)
+     # Preserve source metadata before writing/re-signing the copy, never the input.
+     original_signature = signature_record(source)
+@@ -194,8 +196,10 @@ def build(source, output, native_source):
+                   artifact=str(daemon), unsigned_sha256=sha(unsigned), signature=signed,
+                   source_signature=original_signature, structural=structural,
+                   model_report=str(model_path), signing_inputs=dict(paths=[str(daemon)], cache_plans=[]),
+-                  required_config=dict(patch_id='rootfs.n56_model_files', dest=DEST_CONFIG, source=NATIVE_CONFIG,
+-                                       sha256=CONFIG_SHA256),
++                  required_config=dict(patch_id='rootfs.n56_model_files',
++                                       dest=DEST_CONFIG.replace('N56', native_model),
++                                       source=NATIVE_CONFIG.replace('N56', native_model),
++                                       sha256=sha((native_source.parent / (native_model + 'AP.bundle/Info.plist')).read_bytes())),
+                   limitations=['No ARM execution, boot/device/sleep verification',
+                                'No new unwind records for imported methods',
+                                'No AGGD legacy telemetry or dyld cache writeback',
+@@ -208,9 +212,11 @@ def build(source, output, native_source):
+ def prepare(ctx):
+     """Reuse a host artifact; obtaining native inputs must never use ctx.ssh."""
+     if not hasattr(ctx, '_thermal15_platform'):
++        from core.native_device import native_device
+         source = Path(ctx.mount_rootfs('j96')) / DAEMON
+-        native = Path(ctx.mount_rootfs(ctx.native)) / NATIVE   # 16H88 IPSW；donor 快照不含此文件
+-        ctx._thermal15_platform = build(source, ctx.wk('thermal'), native)
++        donor = getattr(ctx, 'donor_dir', None)
++        native = Path(donor or ctx.mount_rootfs(ctx.native)) / NATIVE
++        ctx._thermal15_platform = build(source, ctx.wk('thermal'), native, model=native_device(ctx).model)
+     if hasattr(ctx, 'patch_reports'):
+         daemon = Path(ctx._thermal15_platform['daemon'])
+         ctx.patch_reports[PATCH_ID] = json.loads((daemon.parent / 'build-report.json').read_text())
+diff --git a/patches/n56/shared/impl/rootfs/thermal_import/embed.py b/patches/n56/shared/impl/rootfs/thermal_import/embed.py
+index c7f2085..61eb058 100755
+--- a/patches/n56/shared/impl/rootfs/thermal_import/embed.py
++++ b/patches/n56/shared/impl/rootfs/thermal_import/embed.py
+@@ -38,13 +38,13 @@ def section_record(name, segment, vm, size, file, flags=0, alignment=3):
+                        alignment, 0, 0, flags, 0, 0, 0)
+ 
+ 
+-def make_class(image, metadata, methods):
++def make_class(image, metadata, methods, class_name=N56_CLASS):
+     common = image.classes()['CommonProduct']
+     common_meta = image.pointer(common)
+     ro_common = image.pointer(common + 32) & ~7
+     instance_size = image.u32(ro_common + 8)
+     cls, meta, ro, meta_ro = (metadata.reserve(n) for n in (40, 40, 72, 72))
+-    table, name = metadata.reserve(8 + len(METHODS) * 24), metadata.string(N56_CLASS)
++    table, name = metadata.reserve(8 + len(METHODS) * 24), metadata.string(class_name)
+     metadata.pointer(cls, meta)
+     metadata.pointer(cls + 8, common)
+     metadata.pointer(cls + 32, ro)
+@@ -192,11 +192,11 @@ def append(name, raw, alignment=8):
+     return result
+ 
+ 
+-def embed(source, native_data):
++def embed(source, native_data, model='N56'):
+     image, native = Image(source), Image(native_data)
+     if image.chained_command is None:
+         raise ValueError('iOS15 daemon must use LC_DYLD_CHAINED_FIXUPS')
+-    profile = discover(native, image)
++    profile = discover(native, image, model)
+     metadata = Metadata(image.segment('__DATA')['vm'] + image.segment('__DATA')['size'])
+     importer = NativeImporter(native, image, metadata, profile)
+     code, methods = bytearray(), {}
+@@ -204,7 +204,7 @@ def embed(source, native_data):
+         at = metadata.base + PAGE + len(code)
+         raw, methods[method] = importer.import_method(method, at)
+         code.extend(raw)
+-    cls = make_class(image, metadata, methods)
++    cls = make_class(image, metadata, methods, profile['class_name'])
+     classref = metadata.reserve(8)
+     metadata.pointer(classref, cls)
+     factory = metadata.base + PAGE + len(code)
+@@ -230,7 +230,8 @@ def embed(source, native_data):
+     result = write_image(image, metadata, code, classlist, additions)
+     at = image.offset(profile['factory'])
+     struct.pack_into('<I', result, at, pc_field(0x14000000, profile['factory'], factory, 26, 2, 0))
+-    report = dict(class_name=N56_CLASS, class_address=hex(cls), factory_hook=hex(profile['factory']),
++    report = dict(class_name=profile['class_name'], model=model, class_address=hex(cls),
++                  factory_hook=hex(profile['factory']),
+                   factory=hex(factory), factory_create=hex(profile['factory_create']),
+                   sensor_writer=hex(profile['writer']), product_id=hex(profile['product_id']),
+                   native_product_id_site=hex(profile['native_product_site']), primary_sensor_array=hex(profile['target_input']),
+@@ -238,7 +239,8 @@ def embed(source, native_data):
+                   relocated_references=importer.relocations, native_constants=len(importer.constants),
+                   original_fixups=len(image.fixups), added_fixups=len(metadata.slots),
+                   imported_symbols=len(image.imports), pointer_format=6,
+-                  inherited_sleep=hex(profile['sleep']), native_filter_state='-1.0f,-1,-1',
++                  inherited_sleep=hex(profile['sleep']),
++                  native_filter_state='-1.0f,-1' if model == 'N61' else '-1.0f,-1,-1',
+                   sleep_policy='inherit iOS15 CommonProduct.canSystemSleep; retain ThermalManager and PM callback',
+                   omitted='iOS12 AGGD/context telemetry tail only; no old ivar in iOS15',
+                   unwind='existing unwind tables unchanged; no new compact-unwind entries')
+diff --git a/patches/n56/shared/impl/rootfs/thermal_import/native.py b/patches/n56/shared/impl/rootfs/thermal_import/native.py
+index 99245e5..d58c41e 100755
+--- a/patches/n56/shared/impl/rootfs/thermal_import/native.py
++++ b/patches/n56/shared/impl/rootfs/thermal_import/native.py
+@@ -9,6 +9,7 @@
+ import sys
+ 
+ from .chained import align
++from core.native_device import DEVICES
+ 
+ N56_CLASS = 'tm2d9881321f8810c8d30c62649d0353ea'
+ METHODS = ('gasGaugeBatteryTemperature', 'updateAllThermalLoad:', 'suppressStandardBehaviors')
+@@ -88,21 +89,23 @@ def msgsend_target(image):
+     return s['vm'] + 8
+ 
+ 
+-def discover(native, target):
++def discover(native, target, model='N56'):
+     """Derive all addresses from this pair of images; no iOS14 address profile."""
+     nc, tc = native.classes(), target.classes()
+-    cls = nc[N56_CLASS]
++    device = DEVICES[model]
++    cls = nc[device.thermal_class]
+     methods = native.methods(cls)
+-    product_compare = bytes.fromhex('89f584528900a0721f01096b')
+-    product_site = unique_code(native, product_compare, 'native N56 product ID')
++    product_compare = device.thermal_compare
++    product_site = unique_code(native, product_compare, f'native {model} product ID')
+     branch = list(disassembler().disasm(native.data[native.offset(product_site + 12):native.offset(product_site + 12) + 4], product_site + 12))[0]
+-    if branch.mnemonic != 'b.eq':
+-        raise ValueError('native N56 product comparison differs')
+-    selection = list(disassembler().disasm(native.data[native.offset(branch.operands[0].imm):native.offset(branch.operands[0].imm) + 4], branch.operands[0].imm))[0]
+-    if selection.mnemonic != 'adr' or selection.op_str.split(',')[0] != 'x9' or selection.operands[1].imm != native.class_reference(N56_CLASS):
+-        raise ValueError('native product ID does not select N56 class')
++    if branch.mnemonic != device.thermal_branch:
++        raise ValueError(f'native {model} product comparison differs')
++    selected = branch.operands[0].imm if branch.mnemonic == 'b.eq' else branch.address + 4
++    selection = list(disassembler().disasm(native.data[native.offset(selected):native.offset(selected) + 4], selected))[0]
++    if selection.mnemonic != 'adr' or selection.op_str.split(',')[0] != 'x9' or selection.operands[1].imm != native.class_reference(device.thermal_class):
++        raise ValueError(f'native product ID does not select {model} class')
+     if set(methods) != set(METHODS):
+-        raise ValueError('unexpected native N56 override set')
++        raise ValueError(f'unexpected native {model} override set')
+     # Match models still present in both OSes, not an arbitrary gas getter.
+     source_input = gas_input(native, cls)
+     matches = {gas_input(target, tc[n]) for n in nc.keys() & tc.keys()
+@@ -143,7 +146,8 @@ def discover(native, target):
+     return dict(methods=methods, native_input=source_input, target_input=target_input,
+                 factory=factory, factory_create=create, writer=writer,
+                 native_writer=native_writer, sleep=sleep, product_compare=product_compare,
+-                native_product_site=product_site, product_id=0x427ac)
++                native_product_site=product_site, product_id=device.thermal_product,
++                model=model, class_name=device.thermal_class)
+ 
+ 
+ class NativeImporter:
+@@ -168,12 +172,16 @@ def __init__(self, native, target, metadata, profile):
+                 raise ValueError('unexpected N56 page reference')
+             address = ins.operands[1].imm + use.operands[1].mem.disp
+             self.globals[address] = None
+-        if len(self.globals) != 3 or max(self.globals) - min(self.globals) != 8:
+-            raise ValueError('unexpected N56 filter state layout')
+-        state = metadata.reserve(12, 4)
+-        raw = native.data[native.offset(min(self.globals)):native.offset(min(self.globals)) + 12]
+-        if bytes(raw) != struct.pack('<3I', 0xbf800000, 0xffffffff, 0xffffffff):
+-            raise ValueError('unexpected N56 filter-state initialization')
++        if len(self.globals) != (2 if profile['model'] == 'N61' else 3):
++            raise ValueError('unexpected native filter state layout')
++        count = len(self.globals)
++        size = count * 4
++        if max(self.globals) - min(self.globals) != size - 4:
++            raise ValueError('unexpected native filter state layout')
++        state = metadata.reserve(size, 4)
++        raw = native.data[native.offset(min(self.globals)):native.offset(min(self.globals)) + size]
++        if bytes(raw) != struct.pack('<' + 'I' * count, 0xbf800000, *([0xffffffff] * (count - 1))):
++            raise ValueError('unexpected native filter-state initialization')
+         metadata.write(state, raw)
+         for j, address in enumerate(sorted(self.globals)):
+             self.globals[address] = state + j * 4
+diff --git a/patches/n56/shared/impl/rootfs/tweaks.py b/patches/n56/shared/impl/rootfs/tweaks.py
+index c30ce9b..f68f5ec 100644
+--- a/patches/n56/shared/impl/rootfs/tweaks.py
++++ b/patches/n56/shared/impl/rootfs/tweaks.py
+@@ -31,10 +31,8 @@
+ 
+ 
+ def _iphoneos_sdk():
+-    sdk = subprocess.run(["xcrun", "--sdk", "iphoneos", "--show-sdk-path"], capture_output=True, text=True)
+-    if sdk.returncode:
+-        raise RuntimeError("n56-systemhook 需要 iPhoneOS SDK（依赖 CoreFoundation）；此补丁只在 macOS 构建主机构建")
+-    return sdk.stdout.strip()
++    from core.ios_sdk import iphoneos_sdk
++    return iphoneos_sdk()
+ 
+ 
+ def build_systemhook(work, jb_prefix, sign):
+diff --git a/patches/n56/shared/rootfs/b1_firmware.py b/patches/n56/shared/rootfs/b1_firmware.py
+index 1bba5bc..24c5136 100644
+--- a/patches/n56/shared/rootfs/b1_firmware.py
++++ b/patches/n56/shared/rootfs/b1_firmware.py
+@@ -1,5 +1,7 @@
+ import os
+ 
++from core import log
++from core.native_device import native_device
+ from core.overlay import SourceItem, SourceOverlay
+ 
+ B1_FILES = (
+@@ -11,6 +13,7 @@
+     "P-barbera_M-CORO_V-t__m-3.7.txt",
+     "P-barbera_M-CORO_V-u__m-3.7.txt",
+ )
++N61_FILES = tuple(name.replace("barbera", "tempranillo") for name in B1_FILES)
+ 
+ 
+ class B1Firmware(SourceOverlay):
+@@ -29,13 +32,17 @@ class B1Firmware(SourceOverlay):
+ 
+     def apply(self, ctx, art=None):
+         ctx.verify_device_system(ctx.ssh)
++        device = native_device(ctx)
++        required = N61_FILES if device.model == "N61" else B1_FILES
+         if ctx.donor_dir:
+             # 快照模式：B1 固件从本地快照复制，这里只检查快照中的文件非空。
+             base = os.path.join(ctx.donor_dir, "usr/share/firmware/wifi/C-4345__s-B1")
+-            for name in B1_FILES:
+-                if not os.path.getsize(os.path.join(base, name)) > 0:
+-                    raise SystemExit(f"donor 快照中的 B1 固件为空: {name}")
++            for name in required:
++                path = os.path.join(base, name)
++                if not os.path.isfile(path) or os.path.getsize(path) == 0:
++                    log.die(f"donor 快照中的 B1 固件缺失或为空: {path}")
+         else:
+             base = "/mnt1/usr/share/firmware/wifi/C-4345__s-B1"
+-            ctx.ssh.sh(" && ".join(f'test -s "{base}/{name}"' for name in B1_FILES))
++            ctx.ssh.sh(" && ".join(f'test -s "{base}/{name}"' for name in required))
++        log.log(f"  B1 固件：{device.model} ({device.firmware})")
+         super().apply(ctx, art)
+diff --git a/patches/n56/shared/rootfs/jetsam.py b/patches/n56/shared/rootfs/jetsam.py
+index fc1f96e..f4501da 100644
+--- a/patches/n56/shared/rootfs/jetsam.py
++++ b/patches/n56/shared/rootfs/jetsam.py
+@@ -16,8 +16,9 @@ class Jetsam(Patch):
+     note = "N56 jetsam 表以同版本 N66 为底"
+ 
+     def apply(self, ctx, art=None):
++        from core.native_device import native_device
+         with open(os.path.join(ctx.mount_rootfs("n66"), PLIST.format("N66")), "rb") as stream:
+             base = plistlib.load(stream)
+         mnt = "/mnt6"
+         ctx.ssh.mount(ctx.t["mounts"]["system_b"], mnt)
+-        ctx.patch_reports[self.id] = dict(n56_values=deploy(ctx.ssh, mnt, base))
++        ctx.patch_reports[self.id] = dict(n56_values=deploy(ctx.ssh, mnt, base, model=native_device(ctx).model))
+diff --git a/patches/n56/shared/rootfs/n56_model_files.py b/patches/n56/shared/rootfs/n56_model_files.py
+index 1dbcf85..5cc51b7 100644
+--- a/patches/n56/shared/rootfs/n56_model_files.py
++++ b/patches/n56/shared/rootfs/n56_model_files.py
+@@ -1,3 +1,6 @@
++from copy import copy
++
++from core.native_device import native_device
+ from core.overlay import SourceItem, SourceOverlay
+ 
+ 
+@@ -28,8 +31,22 @@ class RootfsN56ModelFiles(SourceOverlay):
+                    mode=0o644, uid=0, gid=0, check={"plist": True}),
+     )
+ 
++    def items_for(self, ctx):
++        model = native_device(ctx).model
++        items = []
++        for original in self.items:
++            item = copy(original)
++            item.source = item.source.replace("N56", model)
++            item.dest = item.dest.replace("N56", model)
++            items.append(item)
++        return tuple(items)
++
+     def apply(self, ctx, art=None):
+         super().apply(ctx, art)
++        device = native_device(ctx)
++        if device.model == "N61":
++            ctx.patch_reports[self.id] = {"model": device.model, "regulatory_images": "native"}
++            return
+         from patches.n56.shared.impl.rootfs.regulatory_model import reader
+ 
+         session = ctx.ssh
+diff --git a/patches/n61/donor_whitelist.py b/patches/n61/donor_whitelist.py
+new file mode 100644
+index 0000000..003fcfc
+--- /dev/null
++++ b/patches/n61/donor_whitelist.py
+@@ -0,0 +1,36 @@
++"""N61（iPhone 6）需要从设备 SystemA 快照下来的 donor 白名单。"""
++
++WHITELIST = {
++    "ios15": (
++        "System/Library/CoreServices/SystemVersion.plist",
++        "usr/share/firmware/wifi/C-4345__s-B1",
++        "usr/local/standalone/firmware/Baseband/Mav10",
++        "usr/sbin/BlueTool",
++        "usr/share/firmware/multitouch/N61.mtprops",
++        "System/Library/LaunchDaemons/com.apple.jetsamproperties.N61.plist",
++        "System/Library/Frameworks/MediaToolbox.framework/N61",
++        "System/Library/PrivateFrameworks/ACTFramework.framework/N61",
++        "System/Library/ProductDocuments/RegulatoryImages",
++        "System/Library/Watchdog/ThermalMonitor.bundle/ThermalMonitor",
++        "System/Library/Watchdog/ThermalMonitor.bundle/N61AP.bundle/Info.plist",
++        "Library/Audio/Tunings/N61",
++        "System/Library/Caches/com.apple.factorydata",
++        "usr/standalone/firmware/sep-firmware.img4",
++        "usr/sbin/bluetoothd",
++    ),
++}
++
++
++def union():
++    """所有版本的并集，去重并保持首次出现的顺序。"""
++    seen = []
++    for paths in WHITELIST.values():
++        for path in paths:
++            if path not in seen:
++                seen.append(path)
++    return tuple(seen)
++
++
++def covers(path):
++    """路径是否落在白名单的某个条目下（条目本身或其子路径）。"""
++    return any(path == entry or path.startswith(entry + "/") for entry in union())
+diff --git a/ports/n61.py b/ports/n61.py
+new file mode 100644
+index 0000000..191b454
+--- /dev/null
++++ b/ports/n61.py
+@@ -0,0 +1,56 @@
++"""N61（iPhone 6）能装的系统：donor 来源、补丁组与默认功能。"""
++
++PORTS = {
++    # J96 基础系统、N66 配套（已实机验证，供 slots 识别现有 15-1 槽位）
++    "ios15": {
++        "patch_groups": ["n56/shared", "n56/ios15"],
++        "hooks": "patches.n56.ios15.hooks",
++        "workdir": "build/n61-ios15-19H422/current",
++        "derived_root": "ipsw/cache/derived/ios15-19H422",
++        "input_builder": "patches.n56.ios15.inputs",
++        "trustcache_builder": "patches.n56.ios15.impl.rootfs.trustcache",
++        "source_profiles": {
++            "n66": {"build": "19H422", "rootfs_entry": "098-68819-067.dmg",
++                    "ipsw": "iPhone_5.5_15.8.8_19H422_Restore.ipsw"},
++            "j96": {"build": "19H422", "rootfs_entry": "098-68727-067.dmg",
++                    "ipsw": "iPad_64bit_TouchID_15.8.8_19H422_Restore.ipsw"},
++        },
++        "derived": {"j96_kernel": "j96/KernelCache", "trustcache": "j96/StaticTrustCache"},
++        "bases": {"dt": "dt.base", "kc": "kc.j96_clean"},
++        "patches": ["dt.boot_volumes"],
++        "exclude": [],
++        "features": ["core", "touch", "pmu", "ans", "sep", "camera", "ui", "charging", "chestnut", "wifi",
++                     "vibration", "bluetooth", "baseband", "motion", "companion", "watch", "touchid", "audio",
++                     "palera1n", "ssv", "paleinfo", "rootless"],
++    },
++
++    # tvOS 16.6 J42d 内核 + iPhone 8 Plus（D21）16.7.16 用户态
++    "ios16": {
++        "patch_groups": ["n56/shared", "n56/ios16"],
++        "workdir": "build/n61-ios16-20H392/current",
++        "derived_root": "ipsw/cache/derived/ios16-20H392",
++        "input_builder": "patches.n56.ios16.inputs",
++        "trustcache_builder": "patches.n56.ios16.impl.trustcache",
++        "source_profiles": {
++            # 设备树底料与 15 共用（N61 原生 + N66 文件系统节点）
++            "n66": {"build": "19H422", "ipsw": "iPhone_5.5_15.8.8_19H422_Restore.ipsw"},
++            "j96": {"build": "19H422", "ipsw": "iPad_64bit_TouchID_15.8.8_19H422_Restore.ipsw"},
++            "j42d": {"build": "20M73", "rootfs_entry": "096-56462-077.dmg",
++                     "ipsw": "AppleTV5,3_16.6_20M73_Restore.ipsw"},
++            "d21": {"build": "20H392", "ipsw": "iPhone_5.5_P3_16.7.16_20H392_Restore.ipsw"},
++        },
++        "derived": {
++            "j42d_kernel": "../ios16-20M73/j42d/KernelCache",
++            "j42d_raw": "../ios16-20M73/j42d/kernel.raw",
++            "n56_dt": "../ios15-19H422/n56/DeviceTree.jsonc",
++            "n66_dt": "../ios15-19H422/n66/DeviceTree.jsonc",
++        },
++        "kernel_ref": "j42d_kernel",
++        "bases": {"dt": "dt.base", "kc": "kc.j42d_clean"},
++        "patches": [],
++        "exclude": [],
++        "features": ["core", "ans", "sep", "chestnut", "touch", "charging", "usb", "baseband", "wifi",
++                     "audio", "vibration", "nfc", "camera", "als", "motion", "touchid", "gpu", "bluetooth",
++                     "palera1n", "rootless"],
++    },
++}
+diff --git a/ports/n61_ios16.py b/ports/n61_ios16.py
+new file mode 100644
+index 0000000..7b4fed9
+--- /dev/null
++++ b/ports/n61_ios16.py
+@@ -0,0 +1,4 @@
++"""N61 iOS 16 port descriptor (alias for ports.n61.PORTS['ios16'])."""
++from ports.n61 import PORTS
++
++PORT = PORTS["ios16"]
+diff --git a/refract.py b/refract.py
+index a8544d9..ac3a4e5 100644
+--- a/refract.py
++++ b/refract.py
+@@ -134,8 +134,6 @@ def resolve_system(args):
+         version = spec[4:]
+         if version not in slots.VERSION_TARGETS:
+             log.die(f"版本 {version} 不可安装（可选 {', '.join(slots.VERSION_TARGETS)}）")
+-        if args.dry_run:
+-            log.die("演练不新建系统：先去掉 --dry-run 建好，或指定已有编号")
+         if args.slices:
+             try:
+                 system, data = (int(x.lstrip("s")) for x in args.slices.split("/"))
+@@ -174,6 +172,8 @@ def resolve_system(args):
+             preview, sid = slots.new_system(state, version, system, data, config)
+ 
+             def commit():
++                if args.dry_run:
++                    return
+                 holder = {}
+ 
+                 def create(st):
